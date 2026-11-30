@@ -22,10 +22,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/landing/monogram.svg">
   <link rel="preload" as="font" href="assets/instrument.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/inter-latin-var.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/looki/base.css?v=v12">
-  <link rel="stylesheet" href="assets/looki/hero.css?v=v12">
-  <link rel="stylesheet" href="assets/looki/hardware.css?v=v12">
-  <link rel="stylesheet" href="assets/looki/research.css?v=v12">
+  <link rel="stylesheet" href="assets/looki/base.css?v=v13">
+  <link rel="stylesheet" href="assets/looki/hero.css?v=v13">
+  <link rel="stylesheet" href="assets/looki/hardware.css?v=v13">
+  <link rel="stylesheet" href="assets/looki/research.css?v=v13">
 </head>
 <body id="top">
   <a class="r1-skip" href="#value">Skip to content</a>
@@ -68,8 +68,8 @@
 
     <article class="r1-slide" data-shot="0" role="group" aria-label="1 of 2">
       <picture>
-        <source media="(max-width: 700px)" srcset="assets/looki/hero-r1-twilight-portrait.webp?v=v12">
-        <img src="assets/looki/hero-r1-twilight-wide.webp?v=v12" width="1920" height="880" fetchpriority="high" alt="R1 plugged flush into the USB-C port of a MacBook Pro in a studio.">
+        <source media="(max-width: 700px)" srcset="assets/looki/hero-r1-twilight-portrait.webp?v=v13">
+        <img src="assets/looki/hero-r1-twilight-wide.webp?v=v13" width="1920" height="880" fetchpriority="high" alt="R1 plugged flush into the USB-C port of a MacBook Pro in a studio.">
       </picture>
       <div class="r1-hero-panel">
         <h1 data-headline data-i18n="hero.h1.a">What your team says becomes what your team knows.</h1>
@@ -195,7 +195,7 @@
       <div class="r1-val-bento" aria-label="Core value of R1">
         <!-- 1. Editorial Photographic Feature Card -->
         <article class="r1-vb r1-vb--photo">
-          <img class="r1-vb-bg" src="assets/looki/value-decisions-editorial.webp?v=v12" width="1280" height="960" loading="lazy" alt="Two teammates talking beside a MacBook with R1 plugged into the side in warm afternoon studio light.">
+          <img class="r1-vb-bg" src="assets/looki/value-decisions-editorial.webp?v=v13" width="1280" height="960" loading="lazy" alt="Two teammates talking beside a MacBook with R1 plugged into the side in warm afternoon studio light.">
           <div class="r1-vb-top">
             <span class="r1-vb-pill r1-vb-pill--dark" data-i18n="vb.tag1">Auto-captured</span>
             <span class="r1-vb-stamp" data-i18n="vb.chip1">2:15 PM · Maya · Confirmed</span>
@@ -462,139 +462,102 @@
         <header class="r1-heading">
           <h2 id="workflow-title" data-i18n="wf.h2">Plug it in once. Your team just keeps working.</h2>
         </header>
-        <!-- Interactive Top Stepper + Wide 2-Column Editorial Spotlight (zero overlap with scenario cards above) -->
-        <div class="r1-wf-story" data-wf-story="0">
-          <div class="r1-wf-tabs" role="tablist" aria-label="How R1 works">
-            <button type="button" class="r1-wf-tab is-active" role="tab" aria-selected="true" aria-controls="wf-pane-0" data-wf-tab="0">
-              <span class="r1-wf-tnum">01</span><span data-i18n="wf.1.t">Plug in</span>
-            </button>
-            <button type="button" class="r1-wf-tab" role="tab" aria-selected="false" aria-controls="wf-pane-1" data-wf-tab="1">
-              <span class="r1-wf-tnum">02</span><span data-i18n="wf.2.t">Enroll</span>
-            </button>
-            <button type="button" class="r1-wf-tab" role="tab" aria-selected="false" aria-controls="wf-pane-2" data-wf-tab="2">
-              <span class="r1-wf-tnum">03</span><span data-i18n="wf.3.t">Work as usual</span>
-            </button>
-            <button type="button" class="r1-wf-tab" role="tab" aria-selected="false" aria-controls="wf-pane-3" data-wf-tab="3">
-              <span class="r1-wf-tnum">04</span><span data-i18n="wf.4.t">Confirm</span>
-            </button>
-            <button type="button" class="r1-wf-tab" role="tab" aria-selected="false" aria-controls="wf-pane-4" data-wf-tab="4">
-              <span class="r1-wf-tnum">05</span><span data-i18n="wf.5.t">Flow</span>
-            </button>
-          </div>
+        <!-- Kinetic Staggered Floating Journey: 5 tactile floating vignettes linked by a live flowing light curve -->
+        <div class="r1-wf-flow" data-wf-flow>
+          <svg class="r1-wf-curve" viewBox="0 0 1240 240" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="wfFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0ea5e9"/>
+                <stop offset="32%" stop-color="#6366f1"/>
+                <stop offset="66%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#ff6b35"/>
+              </linearGradient>
+            </defs>
+            <path class="r1-wf-curve-base" d="M 95 92 C 210 92, 235 168, 355 168 C 475 168, 500 78, 620 78 C 740 78, 765 168, 885 168 C 1005 168, 1030 92, 1145 92"/>
+            <path class="r1-wf-curve-pulse" d="M 95 92 C 210 92, 235 168, 355 168 C 475 168, 500 78, 620 78 C 740 78, 765 168, 885 168 C 1005 168, 1030 92, 1145 92"/>
+          </svg>
 
-          <div class="r1-wf-deck">
-            <!-- Step 01: Plug in -->
-            <div class="r1-wf-pane" id="wf-pane-0" role="tabpanel" data-wf-pane="0">
-              <div class="r1-wf-info">
-                <span class="r1-wf-big-num" aria-hidden="true">01</span>
+          <ol class="r1-wf-nodes" aria-label="How R1 works">
+            <!-- 01. Plug in (High — Tactile Hardware Photo + Breathing Green Pulse) -->
+            <li class="r1-wf-node r1-wf-node--hi" tabindex="0">
+              <div class="r1-wf-orb r1-wf-orb--photo">
+                <img src="assets/looki/hero-r1-twilight-wide.webp?v=v13" width="1920" height="880" loading="lazy" alt="R1 plugged flush into a MacBook USB-C port.">
+                <span class="r1-wf-led" aria-hidden="true"></span>
+                <span class="r1-wf-step-pill">01</span>
+              </div>
+              <div class="r1-wf-meta">
                 <h3 data-i18n="wf.1.t">Plug in</h3>
                 <p data-i18n="wf.1.p">Plug R1 into your Mac. It’s on whenever your Mac is.</p>
-                <span class="r1-wf-chip" data-i18n="wa.plug.tag">USB-C powered · No battery</span>
               </div>
-              <div class="r1-wf-media r1-wf-media--photo">
-                <img src="assets/looki/hero-r1-twilight-wide.webp?v=v12" width="1920" height="880" loading="lazy" alt="R1 plugged flush into a MacBook USB-C port.">
-              </div>
-            </div>
+            </li>
 
-            <!-- Step 02: Enroll -->
-            <div class="r1-wf-pane" id="wf-pane-1" role="tabpanel" data-wf-pane="1" hidden>
-              <div class="r1-wf-info">
-                <span class="r1-wf-big-num" aria-hidden="true">02</span>
-                <h3 data-i18n="wf.2.t">Enroll</h3>
-                <p data-i18n="wf.2.p">Each teammate records a short voice sample once. Leave anytime.</p>
-                <span class="r1-wf-chip r1-wf-chip--indigo" data-i18n="wa.enrolled">Voice enrolled</span>
-              </div>
-              <div class="r1-wf-media r1-wf-media--enroll" aria-hidden="true">
-                <div class="r1-wf-enroll-box">
-                  <div class="r1-wf-avatars">
+            <!-- 02. Enroll (Low — Pastel Glass Floating Avatars + Live Animated Voice Wave) -->
+            <li class="r1-wf-node r1-wf-node--lo" tabindex="0">
+              <div class="r1-wf-orb r1-wf-orb--enroll">
+                <span class="r1-wf-step-pill r1-wf-step-pill--light">02</span>
+                <div class="r1-wf-enroll-vis" aria-hidden="true">
+                  <div class="r1-wf-av-stack">
                     <span class="r1-av r1-av--a">M</span>
                     <span class="r1-av r1-av--b">S</span>
                     <span class="r1-av r1-av--c">A</span>
-                    <em data-i18n="wa.enrolled">Voice enrolled</em>
                   </div>
-                  <svg class="r1-wf-eq" viewBox="0 0 380 124" fill="none">
-                    <defs>
-                      <linearGradient id="wfEq" x1="0" y1="62" x2="380" y2="62" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#0ea5e9"/><stop offset="48%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#ff6b35"/>
-                      </linearGradient>
-                      <linearGradient id="wfEqFill" x1="0" y1="0" x2="0" y2="124" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#8b5cf6" stop-opacity=".26"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M0 86 C42 84, 62 24, 104 48 C148 72, 170 16, 212 52 C250 84, 278 30, 318 60 C346 80, 364 70, 380 66 L380 124 L0 124 Z" fill="url(#wfEqFill)"/>
-                    <path d="M0 86 C42 84, 62 24, 104 48 C148 72, 170 16, 212 52 C250 84, 278 30, 318 60 C346 80, 364 70, 380 66" stroke="url(#wfEq)" stroke-width="3" stroke-linecap="round"/>
-                  </svg>
+                  <div class="r1-wf-livebars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <span class="r1-wf-mini-tag" data-i18n="wa.enrolled">Voice enrolled</span>
                 </div>
               </div>
-            </div>
+              <div class="r1-wf-meta">
+                <h3 data-i18n="wf.2.t">Enroll</h3>
+                <p data-i18n="wf.2.p">Each teammate records a short voice sample once. Leave anytime.</p>
+              </div>
+            </li>
 
-            <!-- Step 03: Work as usual -->
-            <div class="r1-wf-pane" id="wf-pane-2" role="tabpanel" data-wf-pane="2" hidden>
-              <div class="r1-wf-info">
-                <span class="r1-wf-big-num" aria-hidden="true">03</span>
+            <!-- 03. Work as usual (High Centerpiece — Sunlit Editorial Desk + Floating Tag) -->
+            <li class="r1-wf-node r1-wf-node--hi r1-wf-node--center" tabindex="0">
+              <div class="r1-wf-orb r1-wf-orb--photo r1-wf-orb--desk">
+                <img src="assets/looki/wf-work-editorial.webp?v=v13" width="960" height="1280" loading="lazy" alt="Sunlit studio desk with MacBook and R1 ready during team discussion.">
+                <span class="r1-wf-step-pill">03</span>
+                <span class="r1-wf-float-chip" data-i18n="vb.tag1">Auto-captured</span>
+              </div>
+              <div class="r1-wf-meta">
                 <h3 data-i18n="wf.3.t">Work as usual</h3>
                 <p data-i18n="wf.3.p">Talk at your desk or in the meeting room. Nothing to start or stop.</p>
-                <span class="r1-wf-chip" data-i18n="vb.tag1">Auto-captured</span>
               </div>
-              <div class="r1-wf-media r1-wf-media--photo r1-wf-media--desk">
-                <img src="assets/looki/wf-work-editorial.webp?v=v12" width="960" height="1280" loading="lazy" alt="Sunlit studio desk with MacBook and R1 ready during team discussion.">
-              </div>
-            </div>
+            </li>
 
-            <!-- Step 04: Confirm -->
-            <div class="r1-wf-pane" id="wf-pane-3" role="tabpanel" data-wf-pane="3" hidden>
-              <div class="r1-wf-info">
-                <span class="r1-wf-big-num" aria-hidden="true">04</span>
+            <!-- 04. Confirm (Low — Floating Obsidian Glass Private Confirmation Popover) -->
+            <li class="r1-wf-node r1-wf-node--lo" tabindex="0">
+              <div class="r1-wf-orb r1-wf-orb--confirm">
+                <span class="r1-wf-step-pill">04</span>
+                <div class="r1-wf-confirm-vis" aria-hidden="true">
+                  <span class="r1-wf-c-tag" data-i18n="wa.private">Participants only</span>
+                  <strong data-i18n="wa.item">Launch date → Dec 10</strong>
+                  <span class="r1-wf-c-btn" data-i18n="wa.btn">Confirm sync</span>
+                </div>
+              </div>
+              <div class="r1-wf-meta">
                 <h3 data-i18n="wf.4.t">Confirm</h3>
                 <p data-i18n="wf.4.p">Only the people in the conversation see the note first. Once someone confirms, it goes to the team.</p>
-                <span class="r1-wf-chip r1-wf-chip--indigo" data-i18n="wa.private">Participants only</span>
               </div>
-              <div class="r1-wf-media r1-wf-media--confirm" aria-hidden="true">
-                <div class="r1-wf-sheet">
-                  <span class="r1-wf-sheet-tag" data-i18n="wa.private">Participants only</span>
-                  <p data-i18n="wa.item">Launch date → Dec 10</p>
-                  <small data-i18n="vb.task.t">Send revised quote Monday</small>
-                  <span class="r1-wf-sheet-btn" data-i18n="wa.btn">Confirm sync</span>
+            </li>
+
+            <!-- 05. Flow (High — Warm Ivory Floating Tool Constellation) -->
+            <li class="r1-wf-node r1-wf-node--hi" tabindex="0">
+              <div class="r1-wf-orb r1-wf-orb--flow">
+                <span class="r1-wf-step-pill r1-wf-step-pill--light">05</span>
+                <div class="r1-wf-constellation" aria-hidden="true">
+                  <span class="r1-wf-chip-float is-f1">Notion</span>
+                  <span class="r1-wf-chip-float is-f2">Linear</span>
+                  <span class="r1-wf-r-core">R</span>
+                  <span class="r1-wf-chip-float is-f3">Slack</span>
+                  <span class="r1-wf-chip-float is-f4">Agent</span>
                 </div>
               </div>
-            </div>
-
-            <!-- Step 05: Flow -->
-            <div class="r1-wf-pane" id="wf-pane-4" role="tabpanel" data-wf-pane="4" hidden>
-              <div class="r1-wf-info">
-                <span class="r1-wf-big-num" aria-hidden="true">05</span>
+              <div class="r1-wf-meta">
                 <h3 data-i18n="wf.5.t">Flow</h3>
                 <p data-i18n="wf.5.p">Decisions go to your knowledge base, tasks to your tracker with owners, and Agents can look it all up.</p>
-                <span class="r1-wf-chip" data-i18n="stage.syn.chip">Synced via MCP, API &amp; CLI</span>
               </div>
-              <div class="r1-wf-media r1-wf-media--flow" aria-hidden="true">
-                <div class="r1-wf-hub">
-                  <span class="r1-wf-hub-r">R</span>
-                  <svg class="r1-wf-hub-lines" viewBox="0 0 88 160" fill="none">
-                    <path d="M2 80 C44 80, 44 22, 86 22" stroke="#6366f1" stroke-width="1.8" opacity=".6"/>
-                    <path d="M2 80 C44 80, 44 60, 86 60" stroke="#0ea5e9" stroke-width="1.8" opacity=".65"/>
-                    <path d="M2 80 C44 80, 44 100, 86 100" stroke="#ff6b35" stroke-width="1.8" opacity=".65"/>
-                    <path d="M2 80 C44 80, 44 138, 86 138" stroke="#10b981" stroke-width="1.8" opacity=".65"/>
-                  </svg>
-                  <div class="r1-wf-hub-col">
-                    <span>Notion</span><span>Linear</span><span>Slack</span><span>Claude &amp; Agents</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="r1-wf-controls">
-              <span class="r1-wf-counter" data-wf-counter>01 / 05</span>
-              <div class="r1-wf-navbtns">
-                <button type="button" class="r1-wf-navbtn" data-wf-prev aria-label="Previous step">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg>
-                </button>
-                <button type="button" class="r1-wf-navbtn" data-wf-next aria-label="Next step">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
+            </li>
+          </ol>
         </div>
 
         <div class="r1-apps">
@@ -780,7 +743,7 @@
 
         <div class="r1-privacy-media">
           <div class="r1-privacy-stage" data-pstate="mute">
-            <img id="privacy-photo" src="assets/looki/privacy-r1-mute.webp?v=v12" width="1600" height="900" loading="lazy" alt="Three-quarter studio view of R1 muted beside a MacBook USB-C port: top light off and physical switch slid back to show an orange marker.">
+            <img id="privacy-photo" src="assets/looki/privacy-r1-mute.webp?v=v13" width="1600" height="900" loading="lazy" alt="Three-quarter studio view of R1 muted beside a MacBook USB-C port: top light off and physical switch slid back to show an orange marker.">
           </div>
           <div class="r1-privacy-bar">
             <div class="r1-privacy-states" role="group" aria-label="Preview R1 status">
@@ -832,7 +795,7 @@
 
           <!-- 4. Macro Hardware Photo — Physical mute and a visible light -->
           <li class="r1-pv-card r1-pv-card--photo">
-            <img class="r1-pv-bg" src="assets/looki/privacy-r1-mute.webp?v=v12" width="1600" height="900" loading="lazy" alt="Close-up of R1 physical mute switch showing orange indicator.">
+            <img class="r1-pv-bg" src="assets/looki/privacy-r1-mute.webp?v=v13" width="1600" height="900" loading="lazy" alt="Close-up of R1 physical mute switch showing orange indicator.">
             <span class="r1-pv-pill"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="9" rx="4.5"/><circle cx="8.5" cy="12" r="2.5"/></svg></i><span data-i18n="pv.4.h">Physical mute and a visible light</span></span>
             <p data-i18n="pv.4.p">A real switch on the side, and a light everyone at the table can see.</p>
           </li>
@@ -1083,7 +1046,7 @@
     <section class="r1-closing-band" id="final-cta" aria-labelledby="closing-title">
       <div class="r1-closing-inner">
         <div class="r1-closing-photo">
-          <img src="assets/landing/r1-closing-mac.webp?v=v12" width="1200" height="800" loading="lazy" alt="Rutta Bar · R1 seated flush into the USB-C port of a closed silver MacBook.">
+          <img src="assets/landing/r1-closing-mac.webp?v=v13" width="1200" height="800" loading="lazy" alt="Rutta Bar · R1 seated flush into the USB-C port of a closed silver MacBook.">
         </div>
         <div class="r1-closing-copy">
           <p class="r1-closing-eyebrow" data-i18n="close.eyebrow">RUTTA BAR · R1</p>
@@ -1182,12 +1145,12 @@ Team notes ready.</h2>
     </div>
   </dialog>
 
-  <script defer src="assets/looki/i18n.js?v=v12"></script>
-  <script defer src="assets/looki/hero.js?v=v12"></script>
-  <script defer src="assets/looki/sections.js?v=v12"></script>
-  <script defer src="assets/looki/hardware.js?v=v12"></script>
-  <script defer src="assets/landing/switch.js?v=v12"></script>
-  <script defer src="assets/landing/explore.js?v=v12"></script>
-  <script defer src="assets/looki/research.js?v=v12"></script>
+  <script defer src="assets/looki/i18n.js?v=v13"></script>
+  <script defer src="assets/looki/hero.js?v=v13"></script>
+  <script defer src="assets/looki/sections.js?v=v13"></script>
+  <script defer src="assets/looki/hardware.js?v=v13"></script>
+  <script defer src="assets/landing/switch.js?v=v13"></script>
+  <script defer src="assets/landing/explore.js?v=v13"></script>
+  <script defer src="assets/looki/research.js?v=v13"></script>
 </body>
 </html>

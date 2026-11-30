@@ -103,36 +103,6 @@
     syncArrows();
   });
 
-  /* 3b. Workflow interactive top stepper + wide 2-column spotlight */
-  document.querySelectorAll('[data-wf-story]').forEach(story => {
-    const tabs = [...story.querySelectorAll('[data-wf-tab]')];
-    const panes = [...story.querySelectorAll('[data-wf-pane]')];
-    const counter = story.querySelector('[data-wf-counter]');
-    const prev = story.querySelector('[data-wf-prev]');
-    const next = story.querySelector('[data-wf-next]');
-    let cur = 0;
-    const go = idx => {
-      cur = (idx + tabs.length) % tabs.length;
-      story.dataset.wfStory = String(cur);
-      tabs.forEach((t, i) => {
-        const active = i === cur;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      panes.forEach((p, i) => { p.hidden = i !== cur; });
-      if (counter) counter.textContent = `0${cur + 1} / 0${tabs.length}`;
-    };
-    tabs.forEach((t, idx) => {
-      t.addEventListener('click', () => go(idx));
-      t.addEventListener('keydown', e => {
-        if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); tabs[(idx + 1) % tabs.length].focus(); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); tabs[(idx + tabs.length - 1) % tabs.length].focus(); }
-      });
-    });
-    prev?.addEventListener('click', () => go(cur - 1));
-    next?.addEventListener('click', () => go(cur + 1));
-  });
-
   /* 3c. Long-term vision interactive split live workspace preview */
   document.querySelectorAll('[data-vision-stage]').forEach(stage => {
     const tabs = [...stage.querySelectorAll('[data-vis-tab]')];
