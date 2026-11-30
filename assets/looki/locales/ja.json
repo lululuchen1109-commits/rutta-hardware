@@ -364,5 +364,6 @@
   "vis.ui.w.open": "担当者未定 2 件",
   "vis.ui.w.u1": "オンボーディング資料の更新",
   "vis.ui.w.u2": "セキュリティレビュー日程調整",
-  "vis.ui.w.assign": "割り当て"
+  "vis.ui.w.assign": "割り当て",
+  "wa.plug.tag": "USB-C 給電 · 充電不要"
 }

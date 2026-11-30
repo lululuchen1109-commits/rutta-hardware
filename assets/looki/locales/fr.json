@@ -364,5 +364,6 @@
   "vis.ui.w.open": "2 sans responsable",
   "vis.ui.w.u1": "Mettre à jour le deck onboarding",
   "vis.ui.w.u2": "Planifier la revue sécurité",
-  "vis.ui.w.assign": "Assigner"
+  "vis.ui.w.assign": "Assigner",
+  "wa.plug.tag": "Alimenté par USB-C · Sans batterie"
 }

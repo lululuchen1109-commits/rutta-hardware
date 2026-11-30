@@ -364,5 +364,6 @@
   "vis.ui.w.open": "2 项待明确负责人",
   "vis.ui.w.u1": "更新新同事入职介绍文档",
   "vis.ui.w.u2": "预约客户安全评审会议",
-  "vis.ui.w.assign": "去指派"
+  "vis.ui.w.assign": "去指派",
+  "wa.plug.tag": "USB-C 直接供电 · 无需充电"
 }

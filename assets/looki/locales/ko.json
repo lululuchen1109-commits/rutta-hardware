@@ -364,5 +364,6 @@
   "vis.ui.w.open": "담당자 미정 2건",
   "vis.ui.w.u1": "온보딩 소개 자료 업데이트",
   "vis.ui.w.u2": "보안 리뷰 미팅 예약",
-  "vis.ui.w.assign": "지정"
+  "vis.ui.w.assign": "지정",
+  "wa.plug.tag": "USB-C 전원 · 배터리 불필요"
 }

@@ -364,5 +364,6 @@
   "vis.ui.w.open": "2 ohne Zuständigen",
   "vis.ui.w.u1": "Onboarding-Deck aktualisieren",
   "vis.ui.w.u2": "Security-Review vereinbaren",
-  "vis.ui.w.assign": "Zuweisen"
+  "vis.ui.w.assign": "Zuweisen",
+  "wa.plug.tag": "USB-C-Strom · Kein Akku"
 }

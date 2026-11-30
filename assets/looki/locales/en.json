@@ -364,5 +364,6 @@
   "vis.ui.w.open": "2 without an owner",
   "vis.ui.w.u1": "Update onboarding deck",
   "vis.ui.w.u2": "Book security review call",
-  "vis.ui.w.assign": "Assign"
+  "vis.ui.w.assign": "Assign",
+  "wa.plug.tag": "USB-C powered · No battery"
 }
