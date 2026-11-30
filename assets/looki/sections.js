@@ -117,6 +117,33 @@
     });
   });
 
+  /* 3c. Long-term vision interactive split live workspace preview */
+  document.querySelectorAll('[data-vision-stage]').forEach(stage => {
+    const tabs = [...stage.querySelectorAll('[data-vis-tab]')];
+    const panels = [...stage.querySelectorAll('[data-vis-panel]')];
+    const select = idx => {
+      stage.dataset.visionStage = String(idx);
+      tabs.forEach((tab, i) => {
+        const active = i === idx;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p, i) => { p.hidden = i !== idx; });
+    };
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => select(idx));
+      tab.addEventListener('mouseenter', () => { if (window.innerWidth > 940) select(idx); });
+      tab.addEventListener('keydown', e => {
+        const next = e.key === 'ArrowDown' ? (idx + 1) % tabs.length
+          : e.key === 'ArrowUp' ? (idx + tabs.length - 1) % tabs.length : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        select(next);
+        tabs[next].focus();
+      });
+    });
+  });
+
   /* 4. Privacy status preview — pure transparent R1 hardware macro + volumetric studio state aura */
   const privacyPhoto = document.getElementById('privacy-photo');
   const privacyStage = document.querySelector('.r1-privacy-stage');
