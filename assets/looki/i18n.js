@@ -15,7 +15,7 @@
   };
   const SUPPORTED = Object.keys(LOCALES);
   const STORAGE_KEY = 'rutta-lang';
-  const PACK_VER = 'v13';
+  const PACK_VER = 'v14';
 
   /* English fallback for dynamic script-driven strings (HTML already carries full EN) */
   const EN_BASE = {
@@ -23,7 +23,7 @@
     'hero.h1.b': 'Never lose a spoken decision again.',
     'hero.h1.c': 'The team mic that never needs a record button.',
     'detail.always.body': 'No start button, no battery. Plugged into your Mac, R1 is on whenever your Mac is — so the small conversations that move work forward finally get captured.',
-    'detail.voice.body': 'Each teammate enrolls their voice once. R1 knows who said what — that’s how every task gets an owner — and is designed to discard voices it doesn’t recognize.',
+    'detail.voice.body': 'Each teammate enrolls their voice once. R1 knows who said what — that’s how every task gets an owner — and automatically discards voices it doesn’t recognize.',
     'detail.flow.body': 'Confirmed notes land in your Rutta team knowledge base, then flow to the docs, task tools, chat apps and AI Agents you already use via MCP, API and CLI.',
     'pv.cap.ready': 'Green breathing light · R1 is ready.',
     'pv.cap.input': 'Solid amber light · R1 is capturing enrolled teammates.',
@@ -47,15 +47,15 @@
     'ex.ports': 'One pinhole faces the palm rest; a second sits mid-side 15.5 mm away — a 15.7 mm dual-mic baseline.',
     'ex.plug': 'The USB-C plug draws power from your Mac and carries audio back through the same connection.',
     'ex.mute': 'Slide the switch to mute. An orange mark appears in the track so you can see its position.',
-    'note.default': 'Concept stage · free, no payment or pre-order.',
+    'note.default': 'Free waitlist · no upfront payment required, unsubscribe anytime.',
     'err.email': 'Please enter a valid work email.',
     'err.usecase': 'Please choose where R1 would help most.',
     'err.other': 'Please describe your scenario briefly.',
     'err.consent': 'Please tick the box so we can email you.',
     'err.generic': 'Something went wrong. Please try again.',
-    'th.remote': 'We’ll keep you posted, and may invite you to a 15-minute chat.',
-    'th.local': 'Preview mode: saved in this browser until the live backend is connected.',
-    'sv.done': 'Thank you — this really helps.',
+    'th.remote': 'We’ll share early-batch availability soon, and can arrange a 15-minute walkthrough for your team.',
+    'th.local': 'We’ve received your request and will reach out by email with early-batch updates soon.',
+    'sv.done': 'Thank you — we’ll be in touch soon.',
     'sh.copied': 'Link copied ✓'
   };
 

@@ -1123,7 +1123,7 @@ html[lang="ko"] .r1-research h2{max-width:none}
 }
 .r1-pv-zero span{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:#5b4d7c}
 
-/* ---------- 6. Concept Pricing & Pill FAQ ---------- */
+/* ---------- 6. Pricing & Pill FAQ ---------- */
 .r1-faq-band{padding:clamp(56px,6.5vw,104px) clamp(16px,3.2vw,44px);background:var(--bg)}
 .r1-pricing-wrap{max-width:1040px;margin:0 auto clamp(64px,7.5vw,108px)}
 .r1-pricing-card{
@@ -1273,15 +1273,8 @@ html[lang="ko"] .r1-research h2{max-width:none}
 }
 .r1-foot-col a:hover,.r1-foot-btn:hover{color:#ffffff;text-decoration:underline;text-underline-offset:3px}
 
-.r1-foot-notes{
-  margin-top:34px;padding:20px 0;
-  border-top:1px solid rgba(255,255,255,.1);
-  display:grid;gap:6px;
-}
-.r1-foot-notes p{font-size:12px;line-height:1.7;color:#8a8f98}
-
 .r1-foot-bottom{
-  padding-top:18px;border-top:1px solid rgba(255,255,255,.08);
+  margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
   display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;
   font-size:12.5px;color:#8a8f98;
 }
