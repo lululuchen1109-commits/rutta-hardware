@@ -174,6 +174,20 @@
           if (i !== deckIdx) setDeck(i);
           else setDeck(deckIdx + 1);
         });
+        card.addEventListener('pointermove', e => {
+          if (card.dataset.pos !== '0' || window.innerWidth <= 960) return;
+          const r = card.getBoundingClientRect();
+          const dx = (e.clientX - r.left) / r.width - 0.5;
+          const dy = (e.clientY - r.top) / r.height - 0.5;
+          card.classList.add('is-tilting');
+          card.style.setProperty('--rx', (-dy * 6).toFixed(2) + 'deg');
+          card.style.setProperty('--ry', (dx * 7).toFixed(2) + 'deg');
+        });
+        card.addEventListener('pointerleave', () => {
+          card.classList.remove('is-tilting');
+          card.style.removeProperty('--rx');
+          card.style.removeProperty('--ry');
+        });
       });
       tabs.forEach((tab, i) => tab.addEventListener('click', () => setDeck(i)));
       prevBtn?.addEventListener('click', () => setDeck(deckIdx - 1));
