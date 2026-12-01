@@ -1047,8 +1047,9 @@ html[lang="ko"] .r1-research h2{max-width:none}
 }
 .r1-pricing-grid dd span{
   display:inline-block;font-family:var(--font-body);font-size:14px;font-weight:450;
-  color:#666666;letter-spacing:0;margin-left:4px;
+  color:#666666;letter-spacing:0;margin-left:4px;line-height:1.4;
 }
+.r1-pricing-grid>div:last-child dd span{display:block;margin:8px 0 0;font-size:13.5px}
 
 .r1-faq-wrap{max-width:920px;margin:0 auto}
 .r1-faq-wrap h2{
