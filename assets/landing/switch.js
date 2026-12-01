@@ -21,7 +21,7 @@
   ["track", "knob"].forEach(part => {
     const image = new Image();
     image.alt = "";
-    image.src = "assets/landing/switch-" + part + ".webp";
+    image.src = "assets/landing/switch-" + part + ".webp?v=v17";
     image.className = "rb-switch-" + part;
     mechanism.append(image);
   });

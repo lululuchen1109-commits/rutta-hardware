@@ -140,22 +140,60 @@
     });
   });
 
-  /* 3d. Waitlist live 4-finish hardware showcase */
+  /* 3d. Waitlist Apple-style interactive stacked card deck + live 4-finish sync */
   document.querySelectorAll('[data-wl-showcase]').forEach(box => {
     const img = box.querySelector('[data-wl-photo]');
     const label = box.querySelector('[data-wl-label]');
     const swatches = [...box.querySelectorAll('[data-wl-tone]')];
     const prefix = box.dataset.finishPrefix || 'assets/landing/hero-';
+    const root = box.closest('.r1-wl-grid, .ct-stage') || document;
+    const syncedLabel = root.querySelector('[data-wl-selected-finish]');
+    const syncedDot = root.querySelector('[data-wl-selected-dot]');
+
+    const cards = [...box.querySelectorAll('[data-deck-card]')];
+    const tabs = [...box.querySelectorAll('[data-deck-tab]')];
+    const prevBtn = box.querySelector('[data-deck-prev]');
+    const nextBtn = box.querySelector('[data-deck-next]');
+    let deckIdx = 0;
+
+    function setDeck(index) {
+      if (!cards.length) return;
+      deckIdx = ((index % cards.length) + cards.length) % cards.length;
+      cards.forEach((card, i) => {
+        const rel = (i - deckIdx + cards.length) % cards.length;
+        card.dataset.pos = String(rel);
+        card.setAttribute('aria-hidden', String(rel !== 0));
+      });
+      tabs.forEach((tab, i) => tab.setAttribute('aria-selected', String(i === deckIdx)));
+    }
+    if (cards.length) {
+      setDeck(0);
+      cards.forEach((card, i) => {
+        card.addEventListener('click', e => {
+          if (e.target.closest('button')) return;
+          if (i !== deckIdx) setDeck(i);
+          else setDeck(deckIdx + 1);
+        });
+      });
+      tabs.forEach((tab, i) => tab.addEventListener('click', () => setDeck(i)));
+      prevBtn?.addEventListener('click', () => setDeck(deckIdx - 1));
+      nextBtn?.addEventListener('click', () => setDeck(deckIdx + 1));
+    }
+
     if (!img || !swatches.length) return;
     swatches.forEach(btn => {
       const tone = btn.dataset.wlTone;
       const url = prefix + tone + '.webp?v=studio-v7';
       btn.addEventListener('pointerenter', () => { const i = new Image(); i.src = url; }, { once: true });
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
         img.src = url;
         box.dataset.finish = tone;
+        if (syncedDot) syncedDot.dataset.tone = tone;
         swatches.forEach(s => s.setAttribute('aria-pressed', String(s === btn)));
         SET(label, 'finish.' + tone);
+        if (syncedLabel) SET(syncedLabel, 'finish.' + tone);
+        if (cards.length && deckIdx !== 0) setDeck(0);
       });
     });
   });
