@@ -22,10 +22,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/landing/monogram.svg">
   <link rel="preload" as="font" href="assets/instrument.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/inter-latin-var.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/looki/base.css?v=v14">
-  <link rel="stylesheet" href="assets/looki/hero.css?v=v14">
-  <link rel="stylesheet" href="assets/looki/hardware.css?v=v14">
-  <link rel="stylesheet" href="assets/looki/research.css?v=v14">
+  <link rel="stylesheet" href="assets/looki/base.css?v=v15">
+  <link rel="stylesheet" href="assets/looki/hero.css?v=v15">
+  <link rel="stylesheet" href="assets/looki/hardware.css?v=v15">
+  <link rel="stylesheet" href="assets/looki/research.css?v=v15">
 </head>
 <body id="top">
   <a class="r1-skip" href="#value">Skip to content</a>
@@ -122,21 +122,24 @@
           </div>
 
           <div class="r1-stage-cards" id="st-panel-capture" role="tabpanel" aria-labelledby="st-tab-capture" data-stage-panel="capture">
-            <div class="r1-ui-card">
-              <div class="r1-ui-head">
-                <span class="r1-ui-pill" data-i18n="stage.cap.chip">Tuesday 2:15 PM · Desk</span>
-                <span class="r1-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+            <div class="r1-ui-card r1-ui-card--moment">
+              <div class="r1-moment-frame">
+                <img src="assets/looki/stage-desk-moment.webp?v=v15" width="1120" height="630" loading="lazy" alt="Maya and Sam smiling beside a MacBook during a sunlit afternoon desk discussion.">
+                <div class="r1-moment-bar">
+                  <span class="r1-moment-chip" data-i18n="stage.cap.chip">Tuesday 2:15 PM · Desk</span>
+                  <span class="r1-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                </div>
               </div>
               <ul class="r1-dialogue">
                 <li>
-                  <span class="r1-av r1-av--a" aria-hidden="true">M</span>
+                  <img class="r1-av-img" src="assets/looki/av-maya.webp?v=v15" width="64" height="64" loading="lazy" alt="Maya">
                   <div>
                     <b data-i18n="stage.cap.s1.n">Maya · Enrolled</b>
                     <p data-i18n="stage.cap.s1.t">“Let’s push launch from Dec 3 to Dec 10 so QA has the weekend.”</p>
                   </div>
                 </li>
                 <li>
-                  <span class="r1-av r1-av--b" aria-hidden="true">S</span>
+                  <img class="r1-av-img" src="assets/looki/av-sam.webp?v=v15" width="64" height="64" loading="lazy" alt="Sam">
                   <div>
                     <b data-i18n="stage.cap.s2.n">Sam · Enrolled</b>
                     <p data-i18n="stage.cap.s2.t">“Sounds good — I’ll send the revised quote Monday morning.”</p>
@@ -146,6 +149,10 @@
             </div>
             <div class="r1-ui-foot">
               <span data-i18n="stage.cap.foot">Voiceprint matched · no one pressed record</span>
+              <span class="r1-av-pair" aria-hidden="true">
+                <img src="assets/looki/av-maya.webp?v=v15" width="48" height="48" loading="lazy" alt="">
+                <img src="assets/looki/av-sam.webp?v=v15" width="48" height="48" loading="lazy" alt="">
+              </span>
             </div>
           </div>
 
@@ -153,6 +160,10 @@
             <div class="r1-ui-card r1-ui-card--ai">
               <div class="r1-ui-head">
                 <span class="r1-ui-pill r1-ui-pill--indigo" data-i18n="stage.cnf.chip">Only Maya &amp; Sam see this first</span>
+                <span class="r1-av-pair" aria-hidden="true">
+                  <img src="assets/looki/av-maya.webp?v=v15" width="48" height="48" loading="lazy" alt="">
+                  <img src="assets/looki/av-sam.webp?v=v15" width="48" height="48" loading="lazy" alt="">
+                </span>
               </div>
               <dl class="r1-extract-list">
                 <div>
@@ -181,7 +192,7 @@
                 <li><i class="r1-sync-check" aria-hidden="true">✓</i><span data-i18n="stage.syn.r2">Quote task assigned to Sam for Monday</span></li>
               </ul>
             </div>
-            <div class="r1-ui-card r1-ui-card--ai">
+            <div class="r1-ui-card r1-ui-card--agent">
               <div class="r1-agent-head" data-i18n="stage.syn.agent">Team Agent</div>
               <div class="r1-agent-chat">
                 <p class="r1-chat-q" data-i18n="stage.syn.ask">“When are we launching now?”</p>
@@ -191,7 +202,7 @@
           </div>
         </div>
       </div>
-      <!-- Core Value 5-Card Rich Visual Bento (editorial photo + warm ivory + generative graphics) -->
+      <!-- Core Value 5-Card Cohesive Editorial Photography + Obsidian Studio Gallery -->
       <div class="r1-val-bento" aria-label="Core value of R1">
         <!-- 1. Editorial Photographic Feature Card -->
         <article class="r1-vb r1-vb--photo">
@@ -206,21 +217,22 @@
           </div>
         </article>
 
-        <!-- 2. Warm Ivory-Sand Card + Floating Task Ownership Micro-UI -->
-        <article class="r1-vb r1-vb--sand">
-          <div class="r1-vb-copy">
-            <h3 data-i18n="value.2.h">Commitments get owners</h3>
-            <p data-i18n="value.2.p">What people promise turns into tasks with an owner and a due date, instead of being forgotten after the conversation.</p>
-          </div>
-          <div class="r1-vb-task" aria-hidden="true">
-            <div class="r1-vb-task-row">
-              <span class="r1-av r1-av--b">S</span>
+        <!-- 2. Sunlit Editorial Commitment Photo + Floating Dark-Glass Task Pill -->
+        <article class="r1-vb r1-vb--photo r1-vb--commit">
+          <img class="r1-vb-bg" src="assets/looki/value-commitments-editorial.webp?v=v15" width="1200" height="900" loading="lazy" alt="Teammate nodding with a warm smile across an oak desk beside an open silver MacBook in golden studio light.">
+          <div class="r1-vb-top">
+            <div class="r1-vb-task-glass" aria-hidden="true">
+              <img class="r1-av-img" src="assets/looki/av-sam.webp?v=v15" width="64" height="64" loading="lazy" alt="">
               <div>
                 <strong data-i18n="vb.task.t">Send revised quote Monday</strong>
                 <small data-i18n="vb.task.m">Owner: Sam · Auto-assigned</small>
               </div>
               <span class="r1-vb-check">✓</span>
             </div>
+          </div>
+          <div class="r1-vb-foot">
+            <h3 data-i18n="value.2.h">Commitments get owners</h3>
+            <p data-i18n="value.2.p">What people promise turns into tasks with an owner and a due date, instead of being forgotten after the conversation.</p>
           </div>
         </article>
 
@@ -253,27 +265,11 @@
           </div>
         </article>
 
-        <!-- 4. Crisp White + Generative Radial Coral-Indigo Stream Graphic -->
-        <article class="r1-vb r1-vb--stream">
-          <div class="r1-vb-art r1-vb-art--stream" aria-hidden="true">
-            <svg viewBox="0 0 360 132" fill="none">
-              <defs>
-                <linearGradient id="vbStr" x1="48" y1="66" x2="340" y2="66" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#6366f1"/>
-                  <stop offset="52%" stop-color="#ff6b35"/>
-                  <stop offset="100%" stop-color="#f59e0b" stop-opacity=".2"/>
-                </linearGradient>
-              </defs>
-              <g stroke="url(#vbStr)" stroke-width="1.25" opacity=".78">
-                <path d="M52 66 Q165 66 346 12"/><path d="M52 66 Q165 66 346 26"/><path d="M52 66 Q165 66 346 40"/>
-                <path d="M52 66 Q165 66 346 54"/><path d="M52 66 Q165 66 346 66"/><path d="M52 66 Q165 66 346 78"/>
-                <path d="M52 66 Q165 66 346 92"/><path d="M52 66 Q165 66 346 106"/><path d="M52 66 Q165 66 346 120"/>
-              </g>
-              <circle cx="52" cy="66" r="22" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
-              <circle cx="52" cy="66" r="14" fill="#eef2ff"/>
-              <text x="52" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="#1e1b4b" font-family="Instrument Sans,sans-serif">R</text>
-            </svg>
-            <div class="r1-vb-tools"><span>Notion</span><span>Linear</span><span>Slack</span><span>Agents</span></div>
+        <!-- 4. Deep Obsidian Optical Stream 3D Hardware Card -->
+        <article class="r1-vb r1-vb--photo r1-vb--stream">
+          <img class="r1-vb-bg" src="assets/looki/value-tools-obsidian.webp?v=v15" width="1200" height="900" loading="lazy" alt="Machined aluminum optical module emitting fine copper-amber and sapphire light streams across dark glass.">
+          <div class="r1-vb-top">
+            <div class="r1-vb-tools" aria-hidden="true"><span>Notion</span><span>Linear</span><span>Slack</span><span>Agents</span></div>
           </div>
           <div class="r1-vb-foot">
             <h3 data-i18n="value.4.h">Flows to your own tools</h3>
@@ -281,19 +277,14 @@
           </div>
         </article>
 
-        <!-- 5. Cool Ice-Mint Card + Voiceprint Filter Graphic -->
-        <article class="r1-vb r1-vb--mint">
-          <div class="r1-vb-vp" aria-hidden="true">
-            <div class="r1-vb-vp-row is-on">
-              <span class="r1-vb-vp-tag" data-i18n="vb.vp.on">Enrolled</span>
-              <span class="r1-vb-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="r1-vb-vp-mark">✓</span>
-            </div>
-            <div class="r1-vb-vp-row is-off">
-              <span class="r1-vb-vp-tag" data-i18n="vb.vp.off">Guest · Discarded</span>
-              <span class="r1-vb-dash"></span>
-              <span class="r1-vb-vp-mark">×</span>
-            </div>
+        <!-- 5. Sunlit Architectural Fluted-Glass Boundary Photo Card -->
+        <article class="r1-vb r1-vb--photo r1-vb--optin">
+          <img class="r1-vb-bg" src="assets/looki/value-optin-editorial.webp?v=v15" width="1200" height="900" loading="lazy" alt="Two opted-in teammates working closely at a sunlit oak desk while a hallway passerby remains separated behind fluted glass.">
+          <div class="r1-vb-top">
+            <span class="r1-vb-vp-pill" aria-hidden="true">
+              <span data-i18n="vb.vp.on">Enrolled</span>
+              <span class="r1-wave r1-wave--light"><span></span><span></span><span></span><span></span></span>
+            </span>
           </div>
           <div class="r1-vb-foot">
             <h3 data-i18n="value.5.h">Only people who opted in</h3>
@@ -755,71 +746,50 @@
           </div>
         </div>
 
-        <!-- 6 Tinted Visual Privacy Feature Cards -->
+        <!-- 6 Cohesive Obsidian & Studio-Photography Hardware Privacy Cards -->
         <ol class="r1-pv-cards">
-          <!-- 1. Ice Periwinkle — People in conversation see it first -->
-          <li class="r1-pv-card r1-pv-card--ice">
+          <!-- 1. Private Twilight Editorial Review -->
+          <li class="r1-pv-card r1-pv-card--photo r1-pv-card--twilight">
+            <img class="r1-pv-bg" src="assets/looki/privacy-team-private.webp?v=v15" width="1120" height="840" loading="lazy" alt="Two teammates privately reviewing a laptop screen in quiet twilight studio light.">
             <span class="r1-pv-pill"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg></i><span data-i18n="pv.1.h">People in the conversation see it first</span></span>
-            <div class="r1-pv-vis" aria-hidden="true">
-              <div class="r1-pv-gate">
-                <div class="r1-pv-gate-box is-open"><span class="r1-av r1-av--a">M</span><span class="r1-av r1-av--b">S</span><em data-i18n="pv.ui.priv">Maya &amp; Sam only</em></div>
-                <div class="r1-pv-gate-box is-lock"><span>🔒</span><em data-i18n="pv.ui.team">Team space · Locked</em></div>
-              </div>
-            </div>
             <p data-i18n="pv.1.p">Notes are visible only to the people who spoke. Nothing reaches the team until one of them shares it.</p>
           </li>
 
-          <!-- 2. Ice Mint — Only enrolled voices -->
-          <li class="r1-pv-card r1-pv-card--mint">
+          <!-- 2. Precision CNC Acoustic Boundary Rings -->
+          <li class="r1-pv-card r1-pv-card--photo r1-pv-card--acoustic">
+            <img class="r1-pv-bg" src="assets/looki/privacy-voiceprint-studio.webp?v=v15" width="1120" height="840" loading="lazy" alt="Precision aluminum acoustic pinhole surrounded by focused golden-silver and sapphire boundary rings in dark matte obsidian.">
             <span class="r1-pv-pill"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12v-2m4 5V9m4 7V8m4 6v-4m4 3v-2"/></svg></i><span data-i18n="pv.2.h">Only enrolled voices</span></span>
-            <div class="r1-pv-vis" aria-hidden="true">
-              <div class="r1-pv-waves">
-                <div class="r1-pv-wrow is-keep"><b data-i18n="pv.ui.keep">Enrolled · Kept</b><span class="r1-vb-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-                <div class="r1-pv-wrow is-drop"><b data-i18n="pv.ui.drop">Unknown · Dropped</b><span class="r1-vb-dash"></span></div>
-              </div>
-            </div>
             <p data-i18n="pv.2.p">Keeps only enrolled teammates’ speech. Visitors and unrecognized voices are discarded — never transcribed, never saved.</p>
           </li>
 
-          <!-- 3. Deep Obsidian — Admins never get raw audio -->
-          <li class="r1-pv-card r1-pv-card--dark">
+          <!-- 3. CNC Obsidian Titanium Shutter Vault -->
+          <li class="r1-pv-card r1-pv-card--photo r1-pv-card--vault">
+            <img class="r1-pv-bg" src="assets/looki/privacy-vault-obsidian.webp?v=v15" width="1120" height="840" loading="lazy" alt="Machined dark titanium privacy shutter sealed behind frosted sapphire glass.">
             <span class="r1-pv-pill"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span data-i18n="pv.3.h">Admins never get raw audio</span></span>
-            <div class="r1-pv-vis" aria-hidden="true">
-              <div class="r1-pv-acl">
-                <div><span data-i18n="pv.ui.adm1">Members &amp; tools</span><em class="is-ok">✓</em></div>
-                <div><span data-i18n="pv.ui.adm2">Raw audio files</span><em class="is-no" data-i18n="pv.ui.no">No access</em></div>
-              </div>
-            </div>
             <p data-i18n="pv.3.p">Admins can manage members and settings, but can’t access recordings.</p>
           </li>
 
-          <!-- 4. Macro Hardware Photo — Physical mute and a visible light -->
-          <li class="r1-pv-card r1-pv-card--photo">
+          <!-- 4. Real Hardware Mute Macro Photo -->
+          <li class="r1-pv-card r1-pv-card--photo r1-pv-card--mute">
             <img class="r1-pv-bg" src="assets/looki/privacy-r1-mute.webp?v=v14" width="1600" height="900" loading="lazy" alt="Close-up of R1 physical mute switch showing orange indicator.">
             <span class="r1-pv-pill"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="9" rx="4.5"/><circle cx="8.5" cy="12" r="2.5"/></svg></i><span data-i18n="pv.4.h">Physical mute and a visible light</span></span>
             <p data-i18n="pv.4.p">A real switch on the side, and a light everyone at the table can see.</p>
           </li>
 
-          <!-- 5. Warm Sand-Ivory — Audio stays on your Mac -->
-          <li class="r1-pv-card r1-pv-card--sand">
+          <!-- 5. Low-Key Mac Aluminum Corner Macro -->
+          <li class="r1-pv-card r1-pv-card--photo r1-pv-card--mac">
+            <img class="r1-pv-bg" src="assets/looki/privacy-mac-local.webp?v=v15" width="1120" height="840" loading="lazy" alt="Brushed silver aluminum laptop corner resting on matte obsidian stone representing local on-device processing.">
             <span class="r1-pv-pill"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></i><span data-i18n="pv.5.h">Audio stays on your Mac</span></span>
-            <div class="r1-pv-vis" aria-hidden="true">
-              <div class="r1-pv-mac">
-                <div class="r1-pv-mac-chip"><span>Mac</span><small data-i18n="pv.ui.mac">Audio stays local</small></div>
-                <span class="r1-pv-mac-arr">→</span>
-                <div class="r1-pv-mac-txt" data-i18n="pv.ui.txt">Confirmed text only</div>
-              </div>
-            </div>
             <p data-i18n="pv.5.p">Audio is processed on your Mac and not uploaded — only text from enrolled teammates syncs. Anyone can delete records they’re in.</p>
           </li>
 
-          <!-- 6. Soft Lavender — Never used to train models -->
-          <li class="r1-pv-card r1-pv-card--lilac">
+          <!-- 6. Anodized Matte Obsidian Sculpted 0% Plate -->
+          <li class="r1-pv-card r1-pv-card--zero">
             <span class="r1-pv-pill"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.6 3 8.1 7 9.5 4-1.4 7-4.9 7-9.5V6l-7-3z"/><path d="m9.5 12 1.8 1.8 3.5-3.8"/></svg></i><span data-i18n="pv.6.h">Never used to train models</span></span>
             <div class="r1-pv-vis" aria-hidden="true">
               <div class="r1-pv-zero">
                 <strong>0%</strong>
-                <span data-i18n="pv.ui.zero">0% model training</span>
+                <span data-i18n="pv.ui.zero">Used for model training</span>
               </div>
             </div>
             <p data-i18n="pv.6.p">Your team’s content is never used to train AI models.</p>
