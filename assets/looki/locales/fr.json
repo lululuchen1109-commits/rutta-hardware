@@ -17,7 +17,7 @@
   "hero.sub": "R1 se branche en USB-C sur votre Mac et reste actif pendant le travail. Il reconnaît vos collègues inscrits par la voix, capture décisions, tâches et informations clés dites à l’oral, et les envoie vers vos outils et agents — sans que personne n’appuie sur enregistrer.",
   "hero.cta": "Rejoindre la liste d’attente",
   "hero.link": "Voir les usages",
-  "hero2.h2": "Personne n’appuie sur enregistrer. Rien ne s’échappe.",
+  "hero2.h2": "Toujours présent. Chaque décision préservée.",
   "hero2.sub": "Discussions de deux minutes au bureau, mots échangés avant et après une réunion, un rapide « Je m’en charge » en standup — R1 suit votre Mac et capte les échanges qui font avancer le travail.",
   "value.h2": "Le plus utile dans une équipe se dit à l’oral, pas à l’écrit.",
   "value.lead": "Les décisions se prennent au vol, les tâches s’attribuent en une phrase, le contexte circule entre deux bureaux. R1 le capture sans geste supplémentaire et le rend immédiatement exploitable.",
@@ -363,5 +363,14 @@
   "vis.ui.w.u1": "Mettre à jour le deck onboarding",
   "vis.ui.w.u2": "Planifier la revue sécurité",
   "vis.ui.w.assign": "Assigner",
-  "wa.plug.tag": "Alimenté par USB-C · Sans batterie"
+  "wa.plug.tag": "Alimenté par USB-C · Sans batterie",
+  "wl.badge": "Accès anticipé · Priorité équipes 3–15",
+  "wl.step1": "Scénario principal",
+  "wl.step2": "Contact et taille d’équipe",
+  "wl.step3": "Contexte ou notes",
+  "wl.spec.body": "Aluminium 32,0 × 5,4 mm",
+  "wl.spec.power": "Alimenté USB-C · Sans batterie",
+  "wl.spec.mute": "Interrupteur physique + LED",
+  "wl.price.tag": "Prévu 79 $ / appareil + 12 $ / membre / mois",
+  "vis.ui.w.assigned": "Assigné ✓"
 }

@@ -99,6 +99,15 @@
       setNote('note.default');
     }));
 
+    const teamPills = [...form.querySelectorAll('[data-team-pill]')];
+    if (teamPills.length && form.elements.teamSize) {
+      teamPills.forEach(pill => pill.addEventListener('click', () => {
+        const already = pill.getAttribute('aria-pressed') === 'true';
+        teamPills.forEach(p => p.setAttribute('aria-pressed', String(!already && p === pill)));
+        form.elements.teamSize.value = already ? '' : pill.dataset.teamPill;
+      }));
+    }
+
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (!email.value.trim() || !email.checkValidity()) { setNote('err.email', 'error'); email.focus(); return; }

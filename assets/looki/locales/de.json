@@ -17,7 +17,7 @@
   "hero.sub": "R1 steckt per USB-C im Mac und bleibt während der Arbeit aktiv. Es erkennt registrierte Teammitglieder an der Stimme, erfasst gesprochene Entscheidungen, Aufgaben und Fakten und sendet sie an eure bestehenden Tools und KI-Agenten — ganz ohne Starttaste.",
   "hero.cta": "Auf die Warteliste",
   "hero.link": "Wie Teams es nutzen",
-  "hero2.h2": "Niemand drückt auf Aufnahme. Nichts geht verloren.",
+  "hero2.h2": "Immer präsent. Jede Entscheidung bewahrt.",
   "hero2.sub": "Zwei Minuten am Schreibtisch, die Sätze vor und nach dem Meeting, ein kurzes „Übernehme ich“ im Standup — R1 begleitet deinen Mac und fängt genau die Gespräche ein, die Arbeit voranbringen.",
   "value.h2": "Das Wichtigste, was euer Team weiß, wird gesagt — nicht aufgeschrieben.",
   "value.lead": "Entscheidungen fallen nebenbei, Aufgaben werden mündlich übernommen, Kontext wird am Schreibtisch geteilt. R1 hält das fest, ohne dass jemand auf Aufnahme drückt.",
@@ -363,5 +363,14 @@
   "vis.ui.w.u1": "Onboarding-Deck aktualisieren",
   "vis.ui.w.u2": "Security-Review vereinbaren",
   "vis.ui.w.assign": "Zuweisen",
-  "wa.plug.tag": "USB-C-Strom · Kein Akku"
+  "wa.plug.tag": "USB-C-Strom · Kein Akku",
+  "wl.badge": "Early Access · Priorität für Teams von 3–15",
+  "wl.step1": "Hauptszenario",
+  "wl.step2": "Kontakt & Teamgröße",
+  "wl.step3": "Kontext & Hinweise",
+  "wl.spec.body": "32,0 × 5,4 mm Aluminium",
+  "wl.spec.power": "USB-C Strom · Kein Akku",
+  "wl.spec.mute": "Physischer Schalter + LED",
+  "wl.price.tag": "Voraussichtlich 79 $ / Gerät + 12 $ / Monat",
+  "vis.ui.w.assigned": "Zugewiesen ✓"
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f7f8fa">
   <title data-i18n-title="ct.title">Contact &amp; Waitlist | Rutta R1</title>
   <meta name="description" data-i18n-meta="ct.desc" content="Join the Rutta R1 waitlist, tell us how your team handles spoken decisions, or get in touch.">
   <meta property="og:title" data-i18n-meta="ct.title" content="Contact &amp; Waitlist | Rutta R1">
@@ -22,9 +22,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/landing/monogram.svg">
   <link rel="preload" as="font" href="assets/instrument.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/inter-latin-var.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/looki/base.css?v=v15">
-  <link rel="stylesheet" href="assets/looki/research.css?v=v15">
-  <link rel="stylesheet" href="assets/looki/contact.css?v=v15">
+  <link rel="stylesheet" href="assets/looki/base.css?v=v16">
+  <link rel="stylesheet" href="assets/looki/research.css?v=v16">
+  <link rel="stylesheet" href="assets/looki/contact.css?v=v16">
 </head>
 <body id="top" class="r1-contact-body">
   <a class="r1-skip" href="#contact-main">Skip to form</a>
@@ -59,38 +59,71 @@
   </header>
 
   <main id="contact-main" class="ct-main">
-    <section class="ct-stage" aria-labelledby="contact-title">
-      <div class="ct-info">
+    <!-- Top Editorial Configurator Header -->
+    <header class="ct-hero">
+      <div class="ct-hero-copy">
+        <span class="r1-wl-eyebrow"><i aria-hidden="true"></i><span data-i18n="wl.badge">Early access · Priority batch for teams of 3–15</span></span>
         <h1 id="contact-title" data-i18n="wl.h2">Is R1 right for your team?</h1>
         <p class="ct-lead" data-i18n="ct.lead">R1 turns what your team says at work into team knowledge and tasks that get followed up — captured automatically, confirmed by the people who said it, and sent to the tools and Agents you already use.</p>
-
-        <figure class="ct-hardware-card">
-          <img src="assets/looki/r1-waitlist-3d.webp?v=v7" width="1040" height="780" fetchpriority="high" alt="Rutta R1 machined aluminum microphone at a three-quarter floating studio angle.">
-        </figure>
-
-        <dl class="ct-facts">
-          <div><dt data-i18n="ct.f1.t">Built for</dt><dd data-i18n="ct.f1.d">Co-located teams of 3–15 who move fast through desk chats, standups and quick decisions.</dd></div>
-          <div><dt data-i18n="ct.f2.t">Expected pricing</dt><dd data-i18n="ct.f2.d">Expected at <strong>$79 per device</strong> + <strong>$12 per member per month</strong> (about $1,115 in year one for a 5-person team). No upfront payment to join the waitlist.</dd></div>
-          <div><dt data-i18n="ct.f3.t">Press, partners &amp; other questions</dt><dd data-i18n="ct.f3.d">Choose <strong>Others</strong> in the form and tell us in the notes — we read every message.</dd></div>
-          <div><dt data-i18n="ct.f4.t">Hardware details</dt><dd data-i18n="ct.f4.d">See every angle in the <a href="https://lululuchen1109-commits.github.io/rutta-bar-studio/product.html?v=28" target="_blank" rel="noopener">product gallery ↗</a>.</dd></div>
-        </dl>
       </div>
+      <div class="ct-hero-meta">
+        <div class="ct-price-pill">
+          <strong data-i18n-usd="79">$79</strong>
+          <span data-i18n="close.unit">/ device (expected price)</span>
+        </div>
+        <ul class="r1-research-points">
+          <li data-i18n="wl.pt1">Free · no upfront payment</li>
+          <li data-i18n="wl.pt2">Optional 15-min walkthrough</li>
+          <li data-i18n="wl.pt3">Unsubscribe anytime</li>
+        </ul>
+      </div>
+    </header>
 
-      <div class="ct-card-shell" id="ct-form">
+    <!-- Main 12-Col Architectural Hardware Configurator Stage -->
+    <section class="ct-stage" aria-labelledby="contact-title">
+      <aside class="r1-wl-showcase ct-sticky-showcase" data-wl-showcase data-finish="silver" data-finish-prefix="assets/landing/hero-">
+        <div class="r1-wl-stage">
+          <img data-wl-photo src="assets/landing/hero-silver.webp?v=studio-v7" width="1783" height="673" fetchpriority="high" alt="Rutta R1 machined aluminum microphone in silver.">
+          <div class="r1-wl-stage-bar">
+            <strong data-wl-label data-i18n="finish.silver">R1 · Silver</strong>
+            <div class="r1-wl-swatches" role="group" aria-label="R1 finishes">
+              <button type="button" data-wl-tone="silver" aria-label="Silver" aria-pressed="true"></button>
+              <button type="button" data-wl-tone="sky" aria-label="Sky Blue" aria-pressed="false"></button>
+              <button type="button" data-wl-tone="starlight" aria-label="Starlight" aria-pressed="false"></button>
+              <button type="button" data-wl-tone="midnight" aria-label="Midnight" aria-pressed="false"></button>
+            </div>
+          </div>
+        </div>
+
+        <ul class="r1-wl-specs" aria-label="Key hardware specs">
+          <li data-i18n="wl.spec.body">32.0 × 5.4 mm Aluminum</li>
+          <li data-i18n="wl.spec.power">USB-C Powered · No Battery</li>
+          <li data-i18n="wl.spec.mute">Physical Mute + LED</li>
+        </ul>
+
+        <div class="ct-editorial-preview">
+          <img src="assets/looki/stage-desk-moment.webp?v=v15" width="1120" height="630" loading="lazy" alt="Two teammates smiling beside a MacBook during a desk discussion.">
+          <div class="ct-editorial-cap">
+            <span class="r1-av-pair" aria-hidden="true">
+              <img src="assets/looki/av-maya.webp?v=v15" width="48" height="48" loading="lazy" alt="">
+              <img src="assets/looki/av-sam.webp?v=v15" width="48" height="48" loading="lazy" alt="">
+            </span>
+            <p data-i18n="stage.cap.foot">Voiceprint matched · no one pressed record</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="ct-form-col" id="ct-form">
         <div class="r1-research-card ct-card">
           <form class="r1-research-form" data-research-form data-endpoint="" novalidate>
-            <label class="r1-research-field r1-field-first"><span><span data-i18n="f.email">Work email</span> <b aria-hidden="true">*</b></span>
-              <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
-            </label>
-
-            <fieldset class="r1-scenario-group">
-              <legend data-i18n="f.scenario">Where would R1 help your team most?</legend>
+            <fieldset class="r1-wl-step r1-scenario-group">
+              <legend class="r1-step-legend"><span>01</span><em data-i18n="f.scenario">Where would R1 help your team most?</em></legend>
               <div class="r1-research-choices" role="group">
-                <button type="button" data-use-case="Desk-side decisions" aria-pressed="false" data-i18n="f.sc1">Desk-side decisions</button>
-                <button type="button" data-use-case="Standups & follow-ups" aria-pressed="false" data-i18n="f.sc2">Standups &amp; follow-ups</button>
-                <button type="button" data-use-case="Team knowledge & handoffs" aria-pressed="false" data-i18n="f.sc3">Team knowledge &amp; handoffs</button>
-                <button type="button" data-use-case="Keeping AI Agents in sync" aria-pressed="false" data-i18n="f.sc4">Keeping AI Agents in sync</button>
-                <button type="button" data-use-case="Others" aria-pressed="false" data-i18n="f.sc5">Others</button>
+                <button type="button" data-use-case="Desk-side decisions" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 13h14M5 13V6.5A1.5 1.5 0 0 1 6.5 5h7A1.5 1.5 0 0 1 15 6.5V13"/></svg></i><span data-i18n="f.sc1">Desk-side decisions</span></button>
+                <button type="button" data-use-case="Standups & follow-ups" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M4 6h8M4 14h6"/><circle cx="15" cy="14" r="2"/></svg></i><span data-i18n="f.sc2">Standups &amp; follow-ups</span></button>
+                <button type="button" data-use-case="Team knowledge & handoffs" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3.5" y="4" width="13" height="12" rx="2"/><path d="M7 8h6M7 11.5h4"/></svg></i><span data-i18n="f.sc3">Team knowledge &amp; handoffs</span></button>
+                <button type="button" data-use-case="Keeping AI Agents in sync" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3"/><path d="M10 3v2.5M10 14.5V17M3 10h2.5M14.5 10H17"/></svg></i><span data-i18n="f.sc4">Keeping AI Agents in sync</span></button>
+                <button type="button" class="r1-choice-full" data-use-case="Others" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="5.5" cy="10" r="1.2"/><circle cx="10" cy="10" r="1.2"/><circle cx="14.5" cy="10" r="1.2"/></svg></i><span data-i18n="f.sc5">Others</span></button>
               </div>
               <input type="hidden" name="useCase" required>
               <label class="r1-research-field r1-other-wrap" data-other-wrap hidden><span data-i18n="f.other">Describe your scenario</span>
@@ -98,29 +131,38 @@
               </label>
             </fieldset>
 
-            <div class="r1-two-col">
-              <label class="r1-research-field"><span><span data-i18n="f.name">Name</span> <small class="r1-opt" data-i18n="f.opt">(optional)</small></span>
-                <input type="text" name="name" autocomplete="name" placeholder="Alex" data-i18n-ph="f.name.ph">
-              </label>
-              <label class="r1-research-field"><span data-i18n="f.team">Team size</span>
-                <select name="teamSize">
-                  <option value="" data-i18n="f.team.0">Choose team size</option>
-                  <option value="1-2" data-i18n="f.team.1">1–2 people</option>
-                  <option value="3-15" data-i18n="f.team.2">3–15 people</option>
-                  <option value="16-50" data-i18n="f.team.3">16–50 people</option>
-                  <option value="50+" data-i18n="f.team.4">50+ people</option>
-                </select>
-              </label>
+            <div class="r1-wl-step">
+              <div class="r1-step-legend"><span>02</span><em data-i18n="wl.step2">Team &amp; contact</em></div>
+              <div class="r1-two-col">
+                <label class="r1-research-field r1-field-first"><span><span data-i18n="f.email">Work email</span> <b aria-hidden="true">*</b></span>
+                  <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+                </label>
+                <label class="r1-research-field r1-field-first"><span><span data-i18n="f.name">Name</span> <small class="r1-opt" data-i18n="f.opt">(optional)</small></span>
+                  <input type="text" name="name" autocomplete="name" placeholder="Alex" data-i18n-ph="f.name.ph">
+                </label>
+              </div>
+              <div class="r1-research-field">
+                <span data-i18n="f.team">Team size</span>
+                <div class="r1-team-pills" role="group" aria-label="Team size">
+                  <button type="button" data-team-pill="1-2" aria-pressed="false" data-i18n="f.team.1">1–2 people</button>
+                  <button type="button" data-team-pill="3-15" aria-pressed="false" data-i18n="f.team.2">3–15 people</button>
+                  <button type="button" data-team-pill="16-50" aria-pressed="false" data-i18n="f.team.3">16–50 people</button>
+                  <button type="button" data-team-pill="50+" aria-pressed="false" data-i18n="f.team.4">50+ people</button>
+                </div>
+                <input type="hidden" name="teamSize" value="">
+              </div>
             </div>
 
-            <label class="r1-research-field"><span><span data-i18n="f.notes">Suggestions, or the last decision your team lost</span> <small class="r1-opt" data-i18n="f.opt">(optional)</small></span>
-              <textarea name="notes" rows="4" placeholder="e.g. “We agreed at someone’s desk to move the launch, and half the team never heard about it.”" data-i18n-ph="f.notes.ph"></textarea>
-            </label>
-
-            <label class="r1-research-check">
-              <input type="checkbox" name="consent" required>
-              <span><span data-i18n="f.consent">Email me R1 availability updates and an optional 15-minute product walkthrough.</span> <button type="button" class="r1-inline-link" data-open-privacy data-i18n="f.privacy">Privacy Notice</button></span>
-            </label>
+            <div class="r1-wl-step">
+              <div class="r1-step-legend"><span>03</span><em data-i18n="wl.step3">Context or notes</em></div>
+              <label class="r1-research-field r1-field-first"><span><span data-i18n="f.notes">Suggestions, or the last decision your team lost</span> <small class="r1-opt" data-i18n="f.opt">(optional)</small></span>
+                <textarea name="notes" rows="4" placeholder="e.g. “We agreed at someone’s desk to move the launch, and half the team never heard about it.”" data-i18n-ph="f.notes.ph"></textarea>
+              </label>
+              <label class="r1-research-check">
+                <input type="checkbox" name="consent" required>
+                <span><span data-i18n="f.consent">Email me R1 availability updates and an optional 15-minute product walkthrough.</span> <button type="button" class="r1-inline-link" data-open-privacy data-i18n="f.privacy">Privacy Notice</button></span>
+              </label>
+            </div>
 
             <button class="r1-research-submit" type="submit"><span data-i18n="f.submit">Join the waitlist</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></button>
             <p class="r1-research-note" data-research-note role="status" aria-live="polite" data-i18n="note.default">Free waitlist · no upfront payment required, unsubscribe anytime.</p>
@@ -159,6 +201,14 @@
         </div>
       </div>
     </section>
+
+    <!-- Bottom 4-Column Architectural Spec & Trust Strip -->
+    <dl class="ct-facts-grid">
+      <div><dt data-i18n="ct.f1.t">Built for</dt><dd data-i18n="ct.f1.d">Co-located teams of 3–15 who move fast through desk chats, standups and quick decisions.</dd></div>
+      <div><dt data-i18n="ct.f2.t">Expected pricing</dt><dd data-i18n="ct.f2.d">Expected at <strong>$79 per device</strong> + <strong>$12 per member per month</strong> (about $1,115 in year one for a 5-person team). No upfront payment to join the waitlist.</dd></div>
+      <div><dt data-i18n="ct.f3.t">Press, partners &amp; other questions</dt><dd data-i18n="ct.f3.d">Choose <strong>Others</strong> in the form and tell us in the notes — we read every message.</dd></div>
+      <div><dt data-i18n="ct.f4.t">Hardware details</dt><dd data-i18n="ct.f4.d">See every angle in the <a href="https://lululuchen1109-commits.github.io/rutta-bar-studio/product.html?v=28" target="_blank" rel="noopener">product gallery ↗</a>.</dd></div>
+    </dl>
   </main>
 
   <section class="r1-closing-band" id="final-cta" aria-labelledby="closing-title">
@@ -256,8 +306,8 @@ Team notes ready.</h2>
     </div>
   </dialog>
 
-  <script defer src="assets/looki/i18n.js?v=v14"></script>
-  <script defer src="assets/looki/sections.js?v=v14"></script>
-  <script defer src="assets/looki/research.js?v=v14"></script>
+  <script defer src="assets/looki/i18n.js?v=v16"></script>
+  <script defer src="assets/looki/sections.js?v=v16"></script>
+  <script defer src="assets/looki/research.js?v=v16"></script>
 </body>
 </html>

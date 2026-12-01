@@ -1,7 +1,7 @@
 /* Rutta R1 · Multi-Region i18n Engine (v7)
    - Supported locales: en, zh-CN, zh-TW, ja, ko, de, fr, es
    - Detection order: ?lang= query -> localStorage('rutta-lang') -> navigator.languages -> 'en'
-   - Loads modular JSON packs from /assets/locales/<locale>.json with in-memory caching. */
+   - Loads modular JSON packs from assets/looki/locales/<locale>.json with in-memory caching. */
 (() => {
   const LOCALES = {
     'en':    { short: 'EN',    name: 'English',  dir: 'ltr', intl: 'en-US' },
@@ -15,7 +15,7 @@
   };
   const SUPPORTED = Object.keys(LOCALES);
   const STORAGE_KEY = 'rutta-lang';
-  const PACK_VER = 'v14';
+  const PACK_VER = 'v16';
 
   /* English fallback for dynamic script-driven strings (HTML already carries full EN) */
   const EN_BASE = {

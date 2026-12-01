@@ -24,6 +24,9 @@
         tabs[nextIdx].focus();
       });
     });
+    stage.querySelectorAll('[data-stage-go]').forEach(btn => {
+      btn.addEventListener('click', () => select(btn.dataset.stageGo));
+    });
   });
 
   /* 2. Kinetic 3-word principle strip */
@@ -128,13 +131,40 @@
         tabs[next].focus();
       });
     });
+    stage.querySelectorAll('[data-vis-assign]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const assigned = btn.classList.toggle('is-assigned');
+        btn.setAttribute('aria-pressed', String(assigned));
+        SET(btn, assigned ? 'vis.ui.w.assigned' : 'vis.ui.w.assign');
+      });
+    });
+  });
+
+  /* 3d. Waitlist live 4-finish hardware showcase */
+  document.querySelectorAll('[data-wl-showcase]').forEach(box => {
+    const img = box.querySelector('[data-wl-photo]');
+    const label = box.querySelector('[data-wl-label]');
+    const swatches = [...box.querySelectorAll('[data-wl-tone]')];
+    const prefix = box.dataset.finishPrefix || 'assets/landing/hero-';
+    if (!img || !swatches.length) return;
+    swatches.forEach(btn => {
+      const tone = btn.dataset.wlTone;
+      const url = prefix + tone + '.webp?v=studio-v7';
+      btn.addEventListener('pointerenter', () => { const i = new Image(); i.src = url; }, { once: true });
+      btn.addEventListener('click', () => {
+        img.src = url;
+        box.dataset.finish = tone;
+        swatches.forEach(s => s.setAttribute('aria-pressed', String(s === btn)));
+        SET(label, 'finish.' + tone);
+      });
+    });
   });
 
   /* 4. Privacy status preview — pure transparent R1 hardware macro + volumetric studio state aura */
   const privacyPhoto = document.getElementById('privacy-photo');
   const privacyStage = document.querySelector('.r1-privacy-stage');
   const privacyCaption = document.getElementById('privacy-caption');
-  const privacyButtons = [...document.querySelectorAll('[data-pstate]')];
+  const privacyButtons = [...document.querySelectorAll('.r1-privacy-states [data-pstate]')];
   const privacySrc = {
     ready: 'assets/looki/privacy-r1-ready.webp?v=v9',
     input: 'assets/looki/privacy-r1-input.webp?v=v9',

@@ -17,7 +17,7 @@
   "hero.sub": "R1 plugs into your Mac and stays on through the workday. It recognizes your teammates by voice, captures the decisions, to-dos and key facts you say out loud, and sends them to the tools and Agents your team already uses — no one has to press record.",
   "hero.cta": "Join the waitlist",
   "hero.link": "See how teams use it",
-  "hero2.h2": "No one presses record. Nothing slips through.",
+  "hero2.h2": "Always present. Every decision preserved.",
   "hero2.sub": "Two-minute desk chats, the words before and after a meeting, a quick “I’ll take it” at standup — R1 follows your Mac from desk to meeting room, so the conversations that move work forward get captured.",
   "value.h2": "The most useful things your team knows are said, not written.",
   "value.lead": "Decisions are made in passing, tasks are claimed out loud, context is shared at the desk. R1 captures it without anyone pressing record — and turns it into something your team can use.",
@@ -363,5 +363,14 @@
   "vis.ui.w.u1": "Update onboarding deck",
   "vis.ui.w.u2": "Book security review call",
   "vis.ui.w.assign": "Assign",
-  "wa.plug.tag": "USB-C powered · No battery"
+  "wa.plug.tag": "USB-C powered · No battery",
+  "wl.badge": "Early access · Priority batch for teams of 3–15",
+  "wl.step1": "Primary scenario",
+  "wl.step2": "Team & contact",
+  "wl.step3": "Context or notes",
+  "wl.spec.body": "32.0 × 5.4 mm Aluminum",
+  "wl.spec.power": "USB-C Powered · No Battery",
+  "wl.spec.mute": "Physical Mute + LED",
+  "wl.price.tag": "Expected $79 / device + $12 / member / mo",
+  "vis.ui.w.assigned": "Assigned ✓"
 }
