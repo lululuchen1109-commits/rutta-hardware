@@ -366,8 +366,7 @@
     });
   }
 
-  const heroPlayBtn = document.querySelector('[data-hero-play-demo]');
-  if (heroPlayBtn) {
+  document.querySelectorAll('[data-hero-play-demo]').forEach(heroPlayBtn => {
     heroPlayBtn.addEventListener('click', () => {
       const target = document.getElementById('apps');
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -375,6 +374,6 @@
         if (typeof window.ruttaPlayCurrentDemo === 'function') window.ruttaPlayCurrentDemo();
       }, 360);
     });
-  }
+  });
 
 })();
