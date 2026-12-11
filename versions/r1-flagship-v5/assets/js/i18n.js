@@ -16,9 +16,12 @@
   };
   const SUPPORTED = Object.keys(LOCALES);
   const SESSION_KEY = 'rutta_region';
-  const PACK_VER = 'v5';
+  const PACK_VER = 'v5b';
 
   const EN_BASE = {
+    'v5.pv.cap.mute': 'Top light off · Orange physical marker visible — mic circuit cut at hardware level.',
+    'v5.pv.cap.ready': 'Soft green breathing light on top · R1 is plugged in and ready.',
+    'v5.pv.cap.input': 'Steady amber light on top · R1 is capturing enrolled teammates.',
     'finish.silver': 'R1 · Silver',
     'finish.sky': 'R1 · Sky Blue',
     'finish.starlight': 'R1 · Starlight',

@@ -2,87 +2,86 @@
   const ASSET_BASE = (document.documentElement.dataset.assetBase || 'assets/').replace(/\/?$/, '/');
   const SET = (el, key) => { if (el && window.ruttaSet) window.ruttaSet(el, key); };
 
-  /* 1. Horizontal expandable 4-card story gallery */
-  document.querySelectorAll('[data-story-rail]').forEach(rail => {
-    const track = rail.querySelector('.r1-story-track');
-    const cards = [...rail.querySelectorAll('.r1-story')];
-    const prev = rail.querySelector('.r1-story-arrow--prev');
-    const next = rail.querySelector('.r1-story-arrow--next');
-    const dots = [...rail.querySelectorAll('.r1-story-dots button')];
-    if (!track || !cards.length) return;
-
-    let current = 0;
-
-    function syncArrows() {
-      if (!prev || !next) return;
-      prev.disabled = current <= 0;
-      next.disabled = current >= cards.length - 1;
-    }
-
-    function openCard(index, shouldScroll) {
-      current = (index + cards.length) % cards.length;
-      cards.forEach((card, i) => {
-        const open = i === current;
-        card.classList.toggle('is-open', open);
-        const btn = card.querySelector('.r1-story-toggle');
-        if (btn) btn.setAttribute('aria-expanded', String(open));
-      });
-      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
-      syncArrows();
-      if (shouldScroll && window.innerWidth <= 1080) {
-        const target = cards[current];
-        target?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-    }
-
-    cards.forEach((card, idx) => {
-      const toggle = card.querySelector('.r1-story-toggle');
-      card.addEventListener('click', e => {
-        if (e.target.closest('a, [data-jump-app]')) return;
-        if (!card.classList.contains('is-open')) openCard(idx, true);
-      });
-      toggle?.addEventListener('click', e => {
-        e.stopPropagation();
-        if (card.classList.contains('is-open')) openCard((idx + 1) % cards.length, true);
-        else openCard(idx, true);
-      });
-    });
-
-    prev?.addEventListener('click', () => openCard(Math.max(0, current - 1), true));
-    next?.addEventListener('click', () => openCard(Math.min(cards.length - 1, current + 1), true));
-    dots.forEach((dot, idx) => dot.addEventListener('click', () => openCard(idx, true)));
-    syncArrows();
-  });
-
-  /* 2. Hero & Story-card jump buttons -> Live Audio App Demo */
+  /* 1. Hero & Bridge jump buttons -> Live Audio App Demo */
   document.querySelectorAll('[data-jump-app]').forEach(btn => {
     btn.addEventListener('click', e => {
       e.preventDefault();
       e.stopPropagation();
       const targetApp = btn.dataset.jumpApp || 'hubspot';
-      const autoPlay = btn.dataset.autoplay !== 'false';
+      const autoPlay = btn.dataset.autoplay === 'true';
       const appsSec = document.getElementById('apps');
       if (typeof window.ruttaSelectApp === 'function') {
         window.ruttaSelectApp(targetApp, { autoPlay });
       }
-      if (appsSec) {
-        appsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      appsSec?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
-  /* 3. Hero Slide 2 -> Physical Mute Switch tab shortcut */
-  document.querySelectorAll('[data-open-hw]').forEach(link => {
-    link.addEventListener('click', e => {
-      const tabId = link.dataset.openHw;
-      if (!tabId) return;
-      e.preventDefault();
-      if (typeof window.ruttaOpenHardwareTab === 'function') {
-        window.ruttaOpenHardwareTab(tabId);
-      }
-      document.getElementById('hardware')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  /* 2. Physical Privacy MacBook-Mounted Cinema Stage (Muted / Ready / Active) */
+  const privacyPhoto = document.getElementById('privacy-photo');
+  const privacyStage = document.querySelector('.r1-privacy-stage');
+  const privacyCaption = document.getElementById('privacy-caption');
+  const privacyButtons = [...document.querySelectorAll('.r1-privacy-states [data-pstate]')];
+  const privacyOrder = ['mute', 'ready', 'input'];
+  const privacySrc = {
+    mute: `${ASSET_BASE}media/privacy-r1-mute.webp`,
+    ready: `${ASSET_BASE}media/privacy-r1-ready.webp`,
+    input: `${ASSET_BASE}media/privacy-r1-input.webp`
+  };
+
+  if (privacyPhoto && privacyButtons.length) {
+    const warm = () => Object.values(privacySrc).forEach(src => { const i = new Image(); i.src = src; });
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { warm(); obs.disconnect(); }
+      }, { rootMargin: '250px' });
+      obs.observe(privacyPhoto);
+    } else warm();
+
+    function applyPrivacyState(state) {
+      if (!privacySrc[state]) return;
+      privacyButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pstate === state)));
+      privacyPhoto.src = privacySrc[state];
+      if (privacyStage) privacyStage.dataset.pstate = state;
+      SET(privacyCaption, 'v5.pv.cap.' + state);
+    }
+
+    privacyButtons.forEach(btn => btn.addEventListener('click', () => applyPrivacyState(btn.dataset.pstate)));
+    privacyStage?.addEventListener('click', () => {
+      const cur = privacyStage.dataset.pstate || 'mute';
+      const next = privacyOrder[(privacyOrder.indexOf(cur) + 1) % privacyOrder.length];
+      applyPrivacyState(next);
     });
-  });
+  }
+
+  /* 3. Light-Surface 1:1 CAD Angle Switcher inside Privacy Card 1 */
+  const cadPhoto = document.getElementById('r1-pv-cad-photo');
+  const cadBtns = [...document.querySelectorAll('[data-pv-cad]')];
+  const cadMap = {
+    portmacro: `${ASSET_BASE}media/cad/portmacro-2000.webp`,
+    closedside: `${ASSET_BASE}media/cad/closedside-2000.webp`,
+    overhead: `${ASSET_BASE}media/cad/overhead-2000.webp`,
+    acoustic: `${ASSET_BASE}media/cad/acoustic-2000.webp`
+  };
+  if (cadPhoto && cadBtns.length) {
+    const warmCad = () => Object.values(cadMap).forEach(src => { const i = new Image(); i.src = src; });
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { warmCad(); obs.disconnect(); }
+      }, { rootMargin: '250px' });
+      obs.observe(cadPhoto);
+    } else warmCad();
+
+    cadBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const angle = btn.dataset.pvCad;
+        if (!cadMap[angle]) return;
+        cadPhoto.src = cadMap[angle];
+        cadPhoto.dataset.angle = angle;
+        cadBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+  }
 
   /* 4. Waitlist 3-Card Metallic Deck + Live 4-Finish Sync */
   document.querySelectorAll('[data-wl-showcase]').forEach(box => {
@@ -150,7 +149,7 @@
     if (initialSwatch) applyTone(initialSwatch);
   });
 
-  /* 5. Specs opener, 3D opener & Privacy notice modal */
+  /* 5. Specs opener, 3D opener & Privacy notice dialog */
   document.querySelectorAll('[data-open-specs]').forEach(a => a.addEventListener('click', () => {
     const specs = document.getElementById('specs');
     if (specs) specs.open = true;
