@@ -16,7 +16,7 @@
   };
   const SUPPORTED = Object.keys(LOCALES);
   const SESSION_KEY = 'rutta_region';
-  const PACK_VER = 'v5b';
+  const PACK_VER = 'v5c';
 
   const EN_BASE = {
     'v5.pv.cap.mute': 'Top light off · Orange physical marker visible — mic circuit cut at hardware level.',
@@ -51,7 +51,9 @@
     'th.remote': 'We’ll share early-batch availability soon, and can arrange a 15-minute walkthrough for your team.',
     'th.local': 'We’ve received your request and will reach out by email with early-batch updates soon.',
     'sv.done': 'Thank you — we’ll be in touch soon.',
-    'sh.copied': 'Link copied ✓'
+    'sh.copied': 'Link copied ✓',
+    'vis.ui.w.assign': 'Assign',
+    'vis.ui.w.assigned': 'Assigned'
   };
 
   function normalizeLocale(raw) {

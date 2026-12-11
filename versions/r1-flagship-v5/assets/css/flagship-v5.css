@@ -1,8 +1,13 @@
 /* ==========================================================================
-   Rutta Bar R1 — Flagship v5 (Cohesive 5-Act Consumer Hardware Narrative)
-   Unified Braun / Apple / Leica visual palette:
-   Warm Obsidian (#090b10) · Architectural White (#ffffff) · Warm Stone (#f6f6f7)
-   Single signature accent: Hardware Safety Orange (#ea580c / #f97316)
+   Rutta Bar R1 — Flagship v5c (Built directly atop live bar.rutta.io)
+   Preserves all 4 vibrant live interactive modules:
+     - Classic Apps stage w/ warm wooden desk backdrop + 14 MP3 voice demos
+     - Expandable Horizontal Story Rail w/ original 326px / 700px right-peek
+     - Interactive Vision Stage + Tool Ecosystem Icon Strip
+     - 3-Card Metallic Deck Waitlist + Full 3-Step Reservation Form
+   Unified Braun / Apple / Leica palette:
+   Warm Obsidian (#090b10) · Architectural White (#ffffff) · Warm Stone (#fafafa)
+   Signature accent: Hardware Safety Orange (#f97316)
    ========================================================================== */
 
 :root {
@@ -40,7 +45,7 @@ html, body {
 }
 
 /* ==========================================================================
-   ACT 1 — RESTRAINED CINEMATIC DUAL-ANGLE HERO
+   SCREEN 1 — CINEMATIC DUAL-ANGLE HERO
    ========================================================================== */
 .r1-brand {
   gap: 10px;
@@ -76,7 +81,7 @@ html, body {
 
 html[dir="rtl"] .r1-hero-scrim {
   background:
-    linear-gradient(270deg, rgba(6, 7, 11, .90) 0%, rgba(6, 7, 11, .62) 36%, rgba(6, 7, 11, .14) 58%, transparent 76%),
+    linear-gradient(270deg, rgba(6, 7, 11, .95) 0%, rgba(6, 7, 11, .76) 38%, rgba(6, 7, 11, .28) 60%, transparent 80%),
     linear-gradient(to top, rgba(6, 7, 11, .46) 0%, transparent 22%);
 }
 
@@ -199,137 +204,18 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
   transform: translateY(-1px);
 }
 
-/* Monochrome pagination active indicator (replaces rainbow spectrum) */
+/* Monochrome pagination active indicator */
 .r1-pagination button[aria-pressed="true"]::after {
   background: #ffffff;
 }
 
 /* ==========================================================================
-   ACT 2 — RIGOROUS 3-STEP MECHANISM (BORDERLESS SUNLIT EDITORIAL PHOTOGRAPHY)
-   ========================================================================== */
-.r1-how {
-  padding: clamp(80px, 8.5vw, 132px) clamp(20px, 3.6vw, 52px) clamp(76px, 8vw, 120px);
-  background: #ffffff;
-}
-
-.r1-how-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-}
-
-.r1-how-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 40px);
-}
-
-.r1-how-step {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.r1-how-media {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: #f3f3f5;
-}
-
-.r1-how-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 32%;
-  transition: transform .65s var(--ease);
-}
-
-.r1-how-step:hover .r1-how-media img {
-  transform: scale(1.03);
-}
-
-.r1-how-body {
-  padding: 0 2px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.r1-how-num {
-  font-family: var(--font-display);
-  font-size: 11.5px;
-  font-weight: 650;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: #71717a;
-}
-
-.r1-how-body h3 {
-  font-family: var(--font-display);
-  font-size: clamp(18.5px, 1.45vw, 21.5px);
-  font-weight: 620;
-  letter-spacing: -.022em;
-  line-height: 1.28;
-  color: #0b0d14;
-  text-wrap: balance;
-}
-
-.r1-how-body p {
-  font-size: 14.5px;
-  line-height: 1.66;
-  color: #525866;
-  text-wrap: pretty;
-}
-
-.r1-how-bridge {
-  margin-top: clamp(44px, 5vw, 68px);
-  padding-top: 24px;
-  border-top: 1px solid rgba(11, 13, 20, .09);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
-  flex-wrap: wrap;
-}
-
-.r1-how-bridge p {
-  font-size: 14.5px;
-  color: #525866;
-  line-height: 1.55;
-}
-
-.r1-how-bridge-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 620;
-  color: #0b0d14;
-  text-decoration: none;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: #f4f4f6;
-  transition: background-color .18s, transform .18s;
-}
-
-.r1-how-bridge-link:hover {
-  background: #e8e9ee;
-  transform: translateY(-1px);
-}
-
-/* ==========================================================================
-   ACT 3 — 15s LIVE VOICE DEMO -> 100% CRISP NATIVE MACOS APPS
+   SCREEN 2 — LIVE VOICE DEMO IN CLASSIC APPS (Restored Warm Studio Backdrop)
    ========================================================================== */
 .r1-appcases {
-  background: #f8f8f9;
-  padding: clamp(76px, 8vw, 120px) clamp(16px, 3vw, 40px);
-  border-top: 1px solid rgba(11, 13, 20, .06);
+  background: #fafafa;
+  padding: clamp(76px, 8vw, 118px) clamp(16px, 3vw, 40px);
+  border-top: 0;
   border-bottom: 1px solid rgba(11, 13, 20, .06);
 }
 
@@ -344,7 +230,7 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
 }
 
 .r1-ac-tab--secondary .r1-ac-tab-ico {
-  opacity: .62;
+  opacity: .64;
 }
 
 .r1-ac-tab[aria-selected="true"] {
@@ -356,21 +242,14 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
   opacity: 1;
 }
 
-.r1-ac-right {
-  background: radial-gradient(circle at 22% 18%, #f8fafc 0%, #edf0f5 58%, #e5e9f0 100%) !important;
-}
-
-.r1-ac-right-bg {
-  display: none !important;
-}
-
+/* Voice player inside the left transcript card */
 .r1-ac-player {
   display: flex;
   align-items: center;
   gap: 11px;
   padding: 10px 12px;
-  margin-bottom: 12px;
-  border-radius: 14px;
+  margin-bottom: 2px;
+  border-radius: 13px;
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, .085);
   box-shadow: 0 6px 18px -12px rgba(15, 23, 42, .16);
@@ -551,7 +430,7 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
   transform: translateY(0);
 }
 
-/* ABSOLUTE GUARANTEE: Right macOS UI stays 100% razor-sharp at ALL times */
+/* ABSOLUTE GUARANTEE: Right macOS UI stays 100% razor-sharp over warm oak desk */
 .r1-ac-stage .r1-ac-right-inner,
 .r1-ac-stage.is-audio-listening .r1-ac-right-inner,
 .r1-ac-stage.is-audio-synced .r1-ac-right-inner {
@@ -569,11 +448,104 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
 }
 
 /* ==========================================================================
-   ACT 4 — VISIBLE PHYSICAL PRIVACY (PHOTOGRAPHIC CENTERPIECE) + CRAFT STUDIO
+   SCREEN 3 — EXPANDABLE HORIZONTAL STORY RAIL (Live bar.rutta.io Proportions)
+   ========================================================================== */
+.r1-scenarios {
+  padding: clamp(76px, 8vw, 118px) 0 clamp(60px, 6.5vw, 96px);
+  background: #ffffff;
+}
+
+.r1-story-tag {
+  white-space: nowrap;
+}
+
+.r1-story-dots button[aria-current="true"] {
+  background: #0b0d14;
+}
+
+.r1-story-play {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 13, 20, .14);
+  background: #f5f6f8;
+  color: #0b0d14;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 620;
+  cursor: pointer;
+  transition: background-color .16s, color .16s, border-color .16s, transform .16s;
+}
+
+.r1-story-play:hover {
+  background: #0b0d14;
+  border-color: #0b0d14;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+html[dir="rtl"] .r1-story-toggle {
+  right: auto;
+  left: 20px;
+}
+
+html[dir="rtl"] .r1-story-top {
+  padding-right: 0;
+  padding-left: 44px;
+}
+
+html[dir="rtl"] .r1-story.is-open .r1-story-top {
+  padding-left: 0;
+}
+
+/* ==========================================================================
+   SCREEN 4 — TOOL ECOSYSTEM STRIP + INTERACTIVE VISION STAGE (Live bar.rutta.io)
+   ========================================================================== */
+.r1-vision-band {
+  padding: clamp(20px, 3vw, 44px) clamp(20px, 3.6vw, 52px) clamp(80px, 8.5vw, 124px);
+  background: #ffffff;
+}
+
+.r1-vision-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.r1-vision-band .r1-apps {
+  margin-top: 0;
+  padding-top: clamp(32px, 3.6vw, 48px);
+}
+
+.r1-vision-band .r1-vision-card {
+  margin-top: clamp(64px, 7.5vw, 108px);
+}
+
+html[dir="rtl"] .r1-vis-item {
+  text-align: right;
+  padding: 2px 24px 2px 0;
+}
+
+html[dir="rtl"] .r1-vis-item::before {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .r1-vis-overlay {
+  right: auto;
+  left: 20px;
+}
+
+/* ==========================================================================
+   SCREEN 5 — VISIBLE PHYSICAL PRIVACY (ORANGE-MARKER CENTERPIECE) + CRAFT
    ========================================================================== */
 .r1-privacy {
-  padding: clamp(80px, 8.5vw, 132px) clamp(20px, 3.6vw, 52px) clamp(56px, 6vw, 84px);
-  background: #ffffff;
+  padding: clamp(80px, 8.5vw, 128px) clamp(20px, 3.6vw, 52px) clamp(56px, 6vw, 84px);
+  background: #fafafa;
+  border-top: 1px solid rgba(11, 13, 20, .06);
 }
 
 .r1-privacy-inner {
@@ -602,7 +574,7 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
 }
 
 .r1-privacy-states {
-  background: #f3f4f6;
+  background: #efefef;
   border: 1px solid rgba(11, 13, 20, .07);
 }
 
@@ -628,7 +600,7 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
   font-weight: 480;
 }
 
-/* 3 Borderless High-Trust Visual Proof Cards (Clean White Architectural Grid) */
+/* 3 Borderless High-Trust Visual Proof Cards */
 .r1-pv-cards {
   gap: clamp(28px, 3.2vw, 40px) clamp(24px, 2.8vw, 36px);
 }
@@ -688,10 +660,11 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
   color: #525866;
 }
 
-/* Compact Dark-Plinth Craft Explorer (Finishes + 3D ONLY — 100% surface-harmonized!) */
+/* Compact Dark-Plinth Craft Studio (Finishes + 3D ONLY) */
 .r1-hardware--craft {
-  padding: clamp(24px, 3vw, 40px) clamp(20px, 3.6vw, 52px) clamp(76px, 8vw, 116px);
-  background: #ffffff;
+  padding: clamp(28px, 3.5vw, 48px) clamp(20px, 3.6vw, 52px) clamp(76px, 8vw, 116px);
+  background: #fafafa;
+  border-bottom: 1px solid rgba(11, 13, 20, .06);
 }
 
 .r1-hardware--craft .r1-hw-heading {
@@ -725,12 +698,11 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
 }
 
 /* ==========================================================================
-   ACT 5 — PRICING + ORIGINAL 3-CARD DECK WAITLIST + 4 HAIRLINE FAQS + CLOSING
+   SCREEN 6 — PRICING + ORIGINAL 3-CARD DECK WAITLIST + 4 HAIRLINE FAQS + CLOSING
    ========================================================================== */
 .r1-pricing-band {
   padding: clamp(72px, 7.5vw, 112px) clamp(20px, 3.6vw, 52px) clamp(36px, 4vw, 52px);
   background: #ffffff;
-  border-top: 1px solid rgba(11, 13, 20, .06);
 }
 
 .r1-pricing-wrap {
@@ -802,7 +774,7 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
   color: #4b5563;
 }
 
-/* Unified Monochrome Obsidian Closing Band (eliminates jarring navy/teal clash!) */
+/* Unified Monochrome Obsidian Closing Band */
 .r1-closing-band {
   background: radial-gradient(ellipse 80% 60% at 50% 0%, #171a24 0%, #0b0d14 62%, #090b10 100%);
   border-top: 1px solid rgba(255, 255, 255, .08);
@@ -844,13 +816,6 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
 /* ==========================================================================
    RESPONSIVE REFINEMENTS (TABLET -> MOBILE 390x844)
    ========================================================================== */
-@media (max-width: 940px) {
-  .r1-how-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-}
-
 @media (max-width: 760px) {
   .r1-hero {
     height: clamp(720px, 188vw, 830px);
@@ -940,5 +905,11 @@ html[lang="ko"] .r1-hero-open :is(h1, h2) {
 
   .r1-wl-grid {
     grid-template-columns: 1fr;
+  }
+
+  html[lang^="zh"] .r1-heading h2,
+  html[lang^="zh"] .r1-vision-card h2 {
+    font-size: clamp(25px, 6.6vw, 30px);
+    line-height: 1.24;
   }
 }

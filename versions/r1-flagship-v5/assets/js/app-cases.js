@@ -57,7 +57,7 @@
     {
       id: 'claude',
       scope: 'personal',
-      backdrop: '',
+      backdrop: ASSET_BASE + 'media/wf-work-editorial.webp',
       dockName: { zh: 'Claude', en: 'Claude' },
       context: {
         zh: '14:20 · 工位旁 · 自动串联上午 10:15 思路',
@@ -213,7 +213,7 @@
     {
       id: 'gmail',
       scope: 'personal',
-      backdrop: '',
+      backdrop: ASSET_BASE + 'media/vision-05-weekly.webp',
       dockName: { zh: 'Gmail & 日历', en: 'Gmail & Cal' },
       context: {
         zh: '11:15 · 站立 45 秒口头承诺',
@@ -367,7 +367,7 @@
     {
       id: 'apple',
       scope: 'personal',
-      backdrop: '',
+      backdrop: ASSET_BASE + 'media/privacy-05-localmac.webp',
       dockName: { zh: 'Apple 备忘录', en: 'Apple Notes' },
       context: {
         zh: '09:42 · 独处 28 秒自言自语 · 本机直写',
@@ -496,7 +496,7 @@
     {
       id: 'notion',
       scope: 'team',
-      backdrop: '',
+      backdrop: ASSET_BASE + 'media/value-tools-editorial.webp',
       dockName: { zh: 'Notion', en: 'Notion' },
       context: {
         zh: '16:40 · 白板旁 2 分钟改期 · 多台 R1 合并去重',
@@ -646,7 +646,7 @@
     {
       id: 'hubspot',
       scope: 'team',
-      backdrop: '',
+      backdrop: ASSET_BASE + 'media/value-decisions-editorial.webp',
       dockName: { zh: 'HubSpot', en: 'HubSpot' },
       context: {
         zh: '15:04 · Zoom 挂断后 40 秒桌边复盘',
@@ -785,7 +785,7 @@
     {
       id: 'slack',
       scope: 'team',
-      backdrop: '',
+      backdrop: ASSET_BASE + 'media/stage-sync-moment.webp',
       dockName: { zh: 'Slack', en: 'Slack' },
       context: {
         zh: '16:42 · 白板讨论结束 2 分钟后 · 同步远程同事',
@@ -955,7 +955,7 @@
     {
       id: 'cursor',
       scope: 'team',
-      backdrop: '',
+      backdrop: ASSET_BASE + 'media/hero-r1-twilight-wide.webp',
       dockName: { zh: 'Cursor & Linear', en: 'Cursor & Linear' },
       context: {
         zh: '17:15 · 工程工位 90 秒评审 · 本机 MCP 直连',
@@ -1122,7 +1122,7 @@
         </button>
         <div class="r1-ac-player-mid">
           <div class="r1-ac-player-top">
-            <span class="r1-ac-player-status"><i class="r1-ac-player-dot" aria-hidden="true"></i><span data-ac-status-txt>${zh ? '试听真实对话 · 看结果实时落位' : 'Hear real dialogue · Watch live sync'}</span></span>
+            <span class="r1-ac-player-status"><i class="r1-ac-player-dot" aria-hidden="true"></i><span data-ac-status-txt>${zh ? '试听真声 · 看实时落位' : 'Hear dialogue · Watch sync'}</span></span>
             <span class="r1-ac-player-time" data-ac-time>0:00 / ${fmtSec(audioInfo.duration)}</span>
           </div>
           <div class="r1-ac-progress-track" data-ac-scrub>
@@ -1175,8 +1175,12 @@
   }
 
   function buildRightColumn(c, zh) {
+    const bgHtml = c.backdrop
+      ? `<img class="r1-ac-right-bg" src="${c.backdrop}" alt="" aria-hidden="true" decoding="sync">`
+      : '';
     return `
       <div class="r1-ac-right r1-ac-right--${c.id}">
+        ${bgHtml}
         <div class="r1-ac-live-banner" aria-live="polite"><i aria-hidden="true"></i><span data-ac-live-banner>${zh ? 'R1 正在识别声纹并整理…' : 'R1 matching voiceprint…'}</span></div>
         <div class="r1-ac-right-inner">
           ${c.renderMock(zh)}
