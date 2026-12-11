@@ -582,5 +582,16 @@
   "v4.ed.sp3.v": "Blockiert kein MagSafe",
   "v4.ed.hw2.k": "02 · DUAL-MIKROFON & LOKALE STIMMEN",
   "v4.ed.hw2.p": "Zwei Ø 0,40 mm Akustik-Pinholes und lokale Mac-Stimmprofile trennen registrierte Teammitglieder sauber und verwerfen Gäste automatisch.",
-  "v4.ed.hw3.k": "03 · ECHTER CNC-ALUMINIUM-SCHIEBESCHALTER"
+  "v4.ed.hw3.k": "03 · ECHTER CNC-ALUMINIUM-SCHIEBESCHALTER",
+  "v4.ha.cap": "Sam & Maya · 40 Sek. nach dem Auflegen",
+  "v4.ha.dim": "32,0 × 5,4 mm · CNC-Aluminium",
+  "v4.ha.route": "Lokale Stimmprofile → Direkt in die App",
+  "v4.ha.lock": "$1.330 Betrag gesperrt",
+  "v4.ha.k1": "Echter Blocker",
+  "v4.ha.v1": "Dem CTO geht es um lokale Audioverarbeitung statt Cloud-Upload.",
+  "v4.ha.k2": "Nächster Schritt",
+  "v4.ha.v2": "Dienstag Mac-Lokalverarbeitung + Mute zeigen; 3-Monats-Pilot anbieten.",
+  "v4.ha.foot": "Audio bleibt auf dem Mac · Von Sam & Maya bestätigt",
+  "v4.ha.play": "▶ 15-Sek.-Clip anhören",
+  "v4.ed.hw2.foot": "Zwei Ø 0,40 mm Pinholes · 15,7 mm Abstand · Gäste verworfen"
 }

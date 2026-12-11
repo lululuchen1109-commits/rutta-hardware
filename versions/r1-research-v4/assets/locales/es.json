@@ -582,5 +582,16 @@
   "v4.ed.sp3.v": "No bloquea MagSafe",
   "v4.ed.hw2.k": "02 · DOBLE MICRÓFONO + HUELLA LOCAL",
   "v4.ed.hw2.p": "Dos orificios acústicos Ø 0,40 mm junto con huella vocal local en Mac separan a cada miembro registrado y descartan visitantes.",
-  "v4.ed.hw3.k": "03 · INTERRUPTOR DESLIZANTE DE ALUMINIO CNC"
+  "v4.ed.hw3.k": "03 · INTERRUPTOR DESLIZANTE DE ALUMINIO CNC",
+  "v4.ha.cap": "Sam y Maya · 40 s tras colgar la llamada",
+  "v4.ha.dim": "32,0 × 5,4 mm · Aluminio CNC",
+  "v4.ha.route": "Huella vocal local → Directo a la app",
+  "v4.ha.lock": "Monto $1,330 bloqueado",
+  "v4.ha.k1": "Objeción real",
+  "v4.ha.v1": "Al CTO le preocupa que el audio original suba a la nube.",
+  "v4.ha.k2": "Siguiente paso",
+  "v4.ha.v2": "Mostrar audio local en Mac + silencio físico el martes; piloto de 3 meses.",
+  "v4.ha.foot": "Audio solo en Mac · Confirmado por Sam y Maya",
+  "v4.ha.play": "▶ Escuchar clip de 15 s",
+  "v4.ed.hw2.foot": "Dos orificios Ø 0,40 mm · 15,7 mm · Visitantes descartados"
 }
