@@ -580,7 +580,7 @@
   "v4.ed.sp2.v": "USB-C directo · Sin batería",
   "v4.ed.sp3.k": "Puertos",
   "v4.ed.sp3.v": "No bloquea MagSafe",
-  "v4.ed.hw2.k": "02 · DOBLE MICRÓFONO + HUELLA LOCAL",
+  "v4.ed.hw2.k": "03 · DOBLE ORIFICIO · HUELLA VOCAL LOCAL",
   "v4.ed.hw2.p": "Dos orificios acústicos Ø 0,40 mm junto con huella vocal local en Mac separan a cada miembro registrado y descartan visitantes.",
   "v4.ed.hw3.k": "03 · INTERRUPTOR DESLIZANTE DE ALUMINIO CNC",
   "v4.ha.cap": "Sam y Maya · 40 s tras colgar la llamada",
@@ -593,5 +593,13 @@
   "v4.ha.v2": "Mostrar audio local en Mac + silencio físico el martes; piloto de 3 meses.",
   "v4.ha.foot": "Audio solo en Mac · Confirmado por Sam y Maya",
   "v4.ha.play": "▶ Escuchar clip de 15 s",
-  "v4.ed.hw2.foot": "Dos orificios Ø 0,40 mm · 15,7 mm · Visitantes descartados"
+  "v4.ed.hw2.foot": "Dos orificios Ø 0,40 mm · 15,7 mm · Visitantes descartados",
+  "v4.lux.sub": "Se conecta al ras del Mac sin batería ni botón de grabar. Tus promesas llegan directo a HubSpot, Gmail y Claude — desliza al naranja para cortar el circuito.",
+  "v4.gal.m.k": "01 · CONFIANZA FÍSICA VISIBLE",
+  "v4.gal.m.h": "Desliza al naranja. Corta el micrófono en el circuito.",
+  "v4.gal.m.p": "A diferencia de grabadores ocultos o apps que capturan pantalla, toda la mesa ve la luz de estado — un gesto revela el naranja y desconecta el circuito. El audio queda en tu Mac y nunca entrena IA.",
+  "v4.gal.c2.k": "02 · SIEMPRE LISTO · INCLUSO CON TAPA CERRADA",
+  "v4.gal.c2.h": "Dos teclas de largo. Funciona con la tapa cerrada.",
+  "v4.gal.c2.p": "Alimentado por USB-C sin bloquear MagSafe. Con pantalla externa y tapa cerrada, Apple desconecta el micro interno del MacBook — R1 sigue listo.",
+  "v4.gal.c2.foot": "32,0 × 5,4 × 5,5 mm · USB-C directo · Sin bloquear MagSafe"
 }

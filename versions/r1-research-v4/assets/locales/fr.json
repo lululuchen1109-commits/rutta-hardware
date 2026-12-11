@@ -580,7 +580,7 @@
   "v4.ed.sp2.v": "USB-C direct · Sans batterie",
   "v4.ed.sp3.k": "Ports",
   "v4.ed.sp3.v": "Zéro gêne MagSafe",
-  "v4.ed.hw2.k": "02 · DOUBLE MICRO + EMPREINTE LOCALE",
+  "v4.ed.hw2.k": "03 · DOUBLE MICRO · EMPREINTE LOCALE",
   "v4.ed.hw2.p": "Deux micro-perçages acoustiques Ø 0,40 mm et empreintes locales sur Mac séparent chaque membre inscrit et ignorent les visiteurs.",
   "v4.ed.hw3.k": "03 · VRAI CURSEUR PHYSIQUE EN ALUMINIUM",
   "v4.ha.cap": "Sam & Maya · 40 s après avoir raccroché",
@@ -593,5 +593,13 @@
   "v4.ha.v2": "Montrer le traitement local Mac + muet physique mardi ; pilote 3 mois.",
   "v4.ha.foot": "Audio gardé sur Mac · Confirmé par Sam & Maya",
   "v4.ha.play": "▶ Écouter l’extrait (15 s)",
-  "v4.ed.hw2.foot": "Deux micro-perçages Ø 0,40 mm · 15,7 mm · Visiteurs ignorés"
+  "v4.ed.hw2.foot": "Deux micro-perçages Ø 0,40 mm · 15,7 mm · Visiteurs ignorés",
+  "v4.lux.sub": "Branché au ras du Mac sans batterie ni bouton d’enregistrement. Vos engagements arrivent dans HubSpot, Gmail et Claude — glissez sur l’orange pour couper le circuit.",
+  "v4.gal.m.k": "01 · CONFIANCE PHYSIQUE VISIBLE",
+  "v4.gal.m.h": "Glissez sur l’orange. Le micro est coupé au circuit.",
+  "v4.gal.m.p": "Contrairement aux enregistreurs cachés ou apps de capture d’écran, toute la table voit le voyant — un geste du pouce révèle l’orange et coupe l’alimentation. L’audio reste sur Mac et n’entraîne jamais l’IA.",
+  "v4.gal.c2.k": "02 · TOUJOURS PRÊT · MÊME CAPOT FERMÉ",
+  "v4.gal.c2.h": "Long de deux touches. Actif même capot fermé.",
+  "v4.gal.c2.p": "Alimenté par USB-C sans bloquer MagSafe. Sur écran externe capot fermé, Apple déconnecte le micro interne du MacBook — R1 reste prêt en silence.",
+  "v4.gal.c2.foot": "32,0 × 5,4 × 5,5 mm · USB-C direct · Zéro gêne MagSafe"
 }

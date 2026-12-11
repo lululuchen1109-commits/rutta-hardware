@@ -580,7 +580,7 @@
   "v4.ed.sp2.v": "USB-C direct · No battery",
   "v4.ed.sp3.k": "Ports",
   "v4.ed.sp3.v": "Zero MagSafe blocking",
-  "v4.ed.hw2.k": "02 · LOCAL VOICEPRINT ATTRIBUTION",
+  "v4.ed.hw2.k": "03 · DUAL PINHOLES · LOCAL VOICEPRINTS",
   "v4.ed.hw2.p": "Dual Ø 0.40 mm acoustic pinholes paired with local Mac voiceprints route enrolled teammates into individual timelines and discard visitor voices automatically.",
   "v4.ed.hw3.k": "03 · REAL CNC PHYSICAL SLIDE SWITCH",
   "v4.ha.cap": "Sam & Maya · 40s after hanging up",
@@ -593,5 +593,13 @@
   "v4.ha.v2": "Demo local Mac audio + physical mute Tuesday; pitch 3-mo pilot.",
   "v4.ha.foot": "Raw audio stays on Mac · Confirmed by Sam & Maya",
   "v4.ha.play": "▶ Hear this 15s clip",
-  "v4.ed.hw2.foot": "Two Ø 0.40 mm pinholes · 15.7 mm baseline · Visitors discarded"
+  "v4.ed.hw2.foot": "Two Ø 0.40 mm pinholes · 15.7 mm baseline · Visitors discarded",
+  "v4.lux.sub": "Plugs flush into Mac with zero battery and no record button. Spoken promises land straight in HubSpot, Gmail, and Claude — slide to orange to cut mic power at the circuit.",
+  "v4.gal.m.k": "01 · VISIBLE PHYSICAL TRUST",
+  "v4.gal.m.h": "Slide to orange. Mic power cuts at the circuit.",
+  "v4.gal.m.p": "Unlike hidden background recorders or screenshot apps, everyone at the table sees the top status light — and one thumb slide reveals bright orange to disconnect hardware power. Raw audio stays on your Mac and never trains AI.",
+  "v4.gal.c2.k": "02 · ALWAYS READY · EVEN LID-CLOSED",
+  "v4.gal.c2.h": "Two keycaps long. Works even with the lid closed.",
+  "v4.gal.c2.p": "Powered directly by Mac USB-C with zero battery and zero MagSafe blocking. When MacBook runs lid-closed on an external display, Apple disconnects the built-in mic — R1 stays quietly ready.",
+  "v4.gal.c2.foot": "32.0 × 5.4 × 5.5 mm · USB-C direct · Zero MagSafe blocking"
 }

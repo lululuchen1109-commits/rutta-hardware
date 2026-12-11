@@ -58,36 +58,53 @@ body {
 }
 
 /* =========================================================================
-   SCREEN 1 · PLAN A HERO: 100% REAL STUDIO R1 HARDWARE + LIVE APP OUTPUT
-   Zero fake AI laptop port — immediate hardware + real post-call value
+   SCREEN 1 · PURE LUXURY 4K OBSIDIAN HARDWARE HERO (Zero Diagram Boxes)
+   Official 3840×1760 CNC aluminum macro on dark brushed slate
    ========================================================================= */
-.r4-hero-a {
+.r4-hero-lux {
   position: relative;
-  min-height: clamp(660px, 52vw, 820px);
-  height: auto !important;
-  display: flex;
-  align-items: center;
-  padding: clamp(98px, 8.5vw, 124px) clamp(24px, 5vw, 64px) clamp(60px, 5.5vw, 88px);
-  background:
-    radial-gradient(ellipse 52% 62% at 75% 36%, rgba(148, 163, 198, .16) 0%, rgba(15, 23, 42, 0) 68%),
-    radial-gradient(ellipse 42% 48% at 20% 72%, rgba(255, 93, 42, .055) 0%, transparent 65%),
-    #07090e;
+  height: clamp(640px, 50vw, 820px);
+  background: #07090e;
   overflow: hidden;
 }
 
-.r4-hero-a-inner {
+.r4-lux-canvas {
   position: relative;
-  z-index: 2;
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(32px, 4.8vw, 72px);
+  height: 100%;
 }
 
-.r4-hero-a-copy {
+.r4-lux-pic {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.r4-lux-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% center;
+}
+
+.r4-lux-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(7, 9, 14, .88) 0%, rgba(7, 9, 14, .64) 36%, rgba(7, 9, 14, .12) 56%, transparent 74%),
+    linear-gradient(to top, rgba(7, 9, 14, .42) 0%, transparent 22%);
+}
+
+.r4-lux-copy {
+  position: absolute;
+  z-index: 2;
+  left: clamp(40px, 5.2vw, 108px);
+  top: 52%;
+  transform: translateY(-50%);
+  width: clamp(350px, 38vw, 508px);
   color: #ffffff;
 }
 
@@ -101,13 +118,13 @@ body {
   color: rgba(226, 232, 245, .64);
 }
 
-.r4-hero-a-copy h1 {
+.r4-lux-copy h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(30px, 2.75vw, 43px);
-  line-height: 1.12;
+  font-size: clamp(27px, 2.42vw, 37px);
+  line-height: 1.13;
   font-weight: 620;
-  letter-spacing: -.035em;
+  letter-spacing: -.034em;
   text-wrap: balance;
   background: linear-gradient(180deg, #ffffff 30%, #d4dceb 100%);
   -webkit-background-clip: text;
@@ -115,216 +132,11 @@ body {
   color: transparent;
 }
 
-html[lang^="zh"] .r4-hero-a-copy h1,
-html[lang="ja"] .r4-hero-a-copy h1 {
-  font-size: clamp(30px, 3.05vw, 46px);
+html[lang^="zh"] .r4-lux-copy h1,
+html[lang="ja"] .r4-lux-copy h1 {
+  font-size: clamp(31px, 3.05vw, 46px);
   line-height: 1.22;
   letter-spacing: -.022em;
-}
-
-/* Right Column: 100% Real Official R1 Studio Render + Live HubSpot Output Card */
-.r4-hero-a-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-}
-
-.r4-hero-hw-box {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 26px 26px 18px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .055) 0%, rgba(255, 255, 255, .02) 100%);
-  border: 1px solid rgba(255, 255, 255, .1);
-  overflow: hidden;
-}
-
-.r4-hero-hw-glow {
-  position: absolute;
-  inset: -20% 10% auto 10%;
-  height: 180px;
-  background: radial-gradient(ellipse at center, rgba(226, 232, 245, .22) 0%, transparent 72%);
-  pointer-events: none;
-}
-
-.r4-hero-hw-img {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: min(86%, 400px);
-  height: auto;
-  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .68));
-}
-
-.r4-hero-hw-meta {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  width: 100%;
-  margin-top: 18px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, .08);
-  font-family: var(--font-display);
-  font-size: 12px;
-  color: rgba(232, 237, 247, .82);
-}
-
-.r4-hero-hw-meta > span:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 560;
-}
-
-.r4-live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, .18);
-}
-
-.r4-hero-hw-spec {
-  color: rgba(226, 232, 245, .52);
-  font-size: 11.5px;
-}
-
-.r4-hero-bridge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 0;
-}
-
-.r4-hero-bridge-line {
-  width: 1px;
-  height: 10px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(52, 211, 153, .45));
-}
-
-.r4-hero-bridge-tag {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 560;
-  letter-spacing: .02em;
-  color: rgba(167, 243, 208, .86);
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: rgba(16, 185, 129, .1);
-  border: 1px solid rgba(52, 211, 153, .22);
-}
-
-.r4-hero-outcard {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  width: 100%;
-  text-align: left;
-  padding: 18px 20px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, .13);
-  background: linear-gradient(180deg, rgba(22, 26, 36, .92) 0%, rgba(14, 17, 25, .96) 100%);
-  box-shadow: 0 24px 54px -26px rgba(0, 0, 0, .75);
-  color: #ffffff;
-  cursor: pointer;
-  transition: border-color .18s, transform .18s, box-shadow .18s;
-}
-
-.r4-hero-outcard:hover {
-  border-color: rgba(255, 255, 255, .28);
-  transform: translateY(-2px);
-  box-shadow: 0 28px 60px -24px rgba(0, 0, 0, .85);
-}
-
-.r4-outcard-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.r4-outcard-app {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.r4-outcard-app svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-
-.r4-outcard-app strong {
-  font-family: var(--font-display);
-  font-size: 13.5px;
-  font-weight: 620;
-  color: #ffffff;
-}
-
-.r4-outcard-lock {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 560;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .08);
-  border: 1px solid rgba(255, 255, 255, .12);
-  color: rgba(226, 232, 245, .86);
-}
-
-.r4-outcard-rows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.r4-outcard-rows li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px;
-  font-size: 13px;
-  line-height: 1.48;
-  color: rgba(232, 237, 247, .88);
-}
-
-.r4-outcard-rows b {
-  font-family: var(--font-display);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: rgba(226, 232, 245, .52);
-  padding-top: 1px;
-  white-space: nowrap;
-}
-
-.r4-outcard-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 11px;
-  border-top: 1px solid rgba(255, 255, 255, .08);
-  font-size: 11.5px;
-  color: rgba(226, 232, 245, .52);
-}
-
-.r4-outcard-play {
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: #ffffff;
 }
 
 .r4-hero-sub {
@@ -772,7 +584,7 @@ html[lang="ja"] .r4-hero-a-copy h1 {
 
 .r1-ac-live-banner {
   position: absolute;
-  top: 14px;
+  bottom: 14px;
   right: 16px;
   z-index: 5;
   display: inline-flex;
@@ -780,14 +592,14 @@ html[lang="ja"] .r4-hero-a-copy h1 {
   gap: 7px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(17, 19, 24, .9);
+  background: rgba(17, 19, 24, .92);
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 11.5px;
   font-weight: 560;
   box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .45);
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(6px);
   pointer-events: none;
   transition: opacity .24s ease, transform .24s ease;
 }
@@ -800,15 +612,11 @@ html[lang="ja"] .r4-hero-a-copy h1 {
 }
 
 .r1-ac-stage.is-audio-active .r1-ac-live-banner { opacity: 1; transform: translateY(0); }
-.r1-ac-stage.is-audio-listening .r1-ac-right-inner {
-  opacity: .34;
-  filter: blur(1.4px);
-  transition: opacity .4s ease, filter .4s ease;
-}
+/* Keep right-hand native App 100% razor-sharp at ALL times — NEVER blur or fog the UI */
+.r1-ac-stage.is-audio-listening .r1-ac-right-inner,
 .r1-ac-stage.is-audio-synced .r1-ac-right-inner {
   opacity: 1;
-  filter: blur(0);
-  transition: opacity .5s ease, filter .5s ease;
+  filter: none;
 }
 
 /* =========================================================================
@@ -1008,40 +816,33 @@ html[lang="ja"] .r4-hero-a-copy h1 {
   color: #0f1117;
 }
 
-/* Part B: Gallery-Grade Asymmetric 1-Lead + 2-Aligned CNC Macro Cards */
-.r4-hw-bento {
+/* Part B: Unified 2000px Full-Bleed Official Studio CAD Gallery
+   Zero gradient smear, zero faded cutouts — 100% matched studio lighting */
+.r4-hw-gallery {
   margin-top: clamp(44px, 4.5vw, 64px);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
-.r4-bento-lead {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  border-radius: 22px;
+/* 01 · Full-Width 2000px Physical Mute Centerpiece */
+.r4-mute-hero {
+  border-radius: 24px;
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, .07);
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 20px 44px -32px rgba(15, 23, 42, .14);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 22px 48px -34px rgba(15, 23, 42, .14);
 }
 
-.r4-bento-lead-media {
+.r4-mute-hero-stage {
   position: relative;
-  background: #eceff3;
-  min-height: 336px;
+  height: clamp(230px, 28vw, 390px);
+  background: #e6e9ef;
+  cursor: pointer;
+  overflow: hidden;
 }
 
-.r4-bento-lead-media::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 64px;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0), #ffffff);
-  pointer-events: none;
-}
-
-.r4-bento-lead-media img {
+.r4-mute-hero-stage img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1049,11 +850,51 @@ html[lang="ja"] .r4-hero-a-copy h1 {
   object-position: center 54%;
 }
 
-.r4-bento-lead-body {
+.r4-mute-hero-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  align-items: center;
+  gap: 20px 36px;
+  padding: clamp(22px, 2.6vw, 32px) clamp(24px, 3vw, 36px);
+  background: #ffffff;
+  border-top: 1px solid rgba(15, 23, 42, .06);
+}
+
+.r4-mute-hero-copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.85vw, 25px);
+  font-weight: 640;
+  line-height: 1.24;
+  letter-spacing: -.022em;
+  color: #0f1117;
+}
+
+.r4-mute-hero-copy p {
+  margin: 9px 0 0;
+  max-width: 64ch;
+  font-size: 14px;
+  line-height: 1.62;
+  color: #525866;
+}
+
+.r4-mute-hero-ctrl {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: clamp(28px, 3.2vw, 42px) clamp(26px, 3vw, 40px) clamp(28px, 3.2vw, 42px) clamp(18px, 2vw, 28px);
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.r4-mute-hero-ctrl .r4-mute-tabs {
+  padding: 4px;
+  border-radius: 999px;
+  background: #f2f4f7;
+  border: 1px solid rgba(15, 23, 42, .07);
+}
+
+.r4-mute-hero-ctrl .r4-mute-tabs button {
+  padding: 6px 14px;
+  font-size: 12.5px;
 }
 
 .r4-bento-kicker {
@@ -1064,56 +905,14 @@ html[lang="ja"] .r4-hero-a-copy h1 {
   letter-spacing: .075em;
   text-transform: uppercase;
   color: #64748b;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
-.r4-bento-lead-body h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(20px, 1.72vw, 24px);
-  font-weight: 640;
-  line-height: 1.24;
-  letter-spacing: -.022em;
-  color: #0f1117;
-}
-
-.r4-bento-lead-body p {
-  margin: 12px 0 0;
-  font-size: 14px;
-  line-height: 1.64;
-  color: #525866;
-}
-
-.r4-bento-specs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 24px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid rgba(15, 23, 42, .08);
-}
-
-.r4-bento-specs dt {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 560;
-  color: #8b95a5;
-  margin-bottom: 4px;
-}
-
-.r4-bento-specs dd {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 620;
-  color: #0f1117;
-  line-height: 1.35;
-}
-
+/* 02 & 03 · Identical-Lighting Full-Bleed 2000px Official CAD Pair */
 .r4-bento-subgrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 22px;
 }
 
 .r4-bento-card {
@@ -1129,7 +928,7 @@ html[lang="ja"] .r4-hero-a-copy h1 {
 .r4-bento-card-media {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: radial-gradient(circle at 50% 42%, #f3f5f8 0%, #e7ebf0 100%);
+  background: #e6e9ef;
   overflow: hidden;
 }
 
@@ -1138,36 +937,21 @@ html[lang="ja"] .r4-hero-a-copy h1 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 54%;
-}
-
-/* Card 02: Pure CNC Dual-Pinhole Macro matched to Card 03 scale & luster */
-.r4-bento-card-media--macro {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 30px;
-}
-
-.r4-bento-card-media--macro img {
-  object-fit: contain;
-  object-position: center;
-  filter: drop-shadow(0 18px 22px rgba(15, 23, 42, .14));
+  object-position: center 52%;
 }
 
 .r4-mute-stage {
   cursor: pointer;
 }
 
-/* Pixel-aligned card bodies: 02 & 03 start on the EXACT same baseline */
 .r4-bento-card-body {
-  padding: 24px 26px 22px;
+  padding: 24px 28px 22px;
 }
 
 .r4-bento-card-body h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 18.5px;
   font-weight: 640;
   line-height: 1.28;
   letter-spacing: -.018em;
@@ -1181,7 +965,6 @@ html[lang="ja"] .r4-hero-a-copy h1 {
   color: #525866;
 }
 
-/* Matching bottom hairline footers on BOTH Card 02 & Card 03 */
 .r4-bento-foot {
   margin-top: auto;
   display: flex;
@@ -1189,8 +972,8 @@ html[lang="ja"] .r4-hero-a-copy h1 {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 14px;
-  min-height: 50px;
-  padding: 11px 26px;
+  min-height: 48px;
+  padding: 11px 28px;
   background: #fafbfc;
   border-top: 1px solid rgba(15, 23, 42, .06);
 }
@@ -1651,47 +1434,54 @@ html[lang="ja"] .r4-hero-a-copy h1 {
 @media (max-width: 1120px) {
   .r1-ac-stage { grid-template-columns: minmax(0, 1fr); }
   .r1-ac-left, .r1-ac-right { min-width: 0; }
+  .r4-lux-copy { left: 36px; width: clamp(340px, 48vw, 520px); }
 }
 
 @media (max-width: 960px) {
-  .r4-hero-a-inner { grid-template-columns: 1fr; gap: 32px; }
   .r4-top3-grid { grid-template-columns: 1fr; }
   .r4-ratio-meter { grid-template-columns: 1fr; }
   .r4-ledger-row { grid-template-columns: 30px minmax(0, 1fr); gap: 6px 12px; }
   .r4-ledger-time { display: none; }
   .r4-ledger-dest { grid-column: 2; justify-self: start; margin-top: 6px; }
-  .r4-bento-lead { grid-template-columns: 1fr; }
-  .r4-bento-lead-media { min-height: 230px; }
-  .r4-bento-lead-media::after { display: none; }
+  .r4-mute-hero-bar { grid-template-columns: 1fr; gap: 16px; }
+  .r4-mute-hero-ctrl { align-items: flex-start; }
   .r4-bento-subgrid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 700px) {
   .r1-brand-name { display: none; }
-  .r4-hero-a {
-    padding: 88px 20px 48px;
-    min-height: auto;
+  .r4-hero-lux { height: clamp(660px, 176vw, 790px); }
+  .r4-lux-pic img { object-position: center 22%; }
+  .r4-lux-scrim {
+    background:
+      linear-gradient(to bottom, rgba(7, 9, 14, .65) 0%, transparent 18%),
+      linear-gradient(to top, #07090e 42%, rgba(7, 9, 14, .88) 54%, rgba(7, 9, 14, .16) 68%, transparent 80%);
+  }
+  .r4-lux-copy {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: 34px;
+    transform: none;
+    width: auto;
   }
   .r4-hero-kicker { font-size: 11px; margin-bottom: 8px; }
-  .r4-hero-a-copy h1,
-  html[lang^="zh"] .r4-hero-a-copy h1 {
+  .r4-lux-copy h1,
+  html[lang^="zh"] .r4-lux-copy h1 {
     font-size: clamp(26px, 6.9vw, 34px);
     line-height: 1.2;
   }
   .r4-hero-sub { margin-top: 10px; font-size: 13.5px; line-height: 1.56; }
-  .r4-hero-flow { margin-top: 14px; gap: 6px; }
-  .r4-hero-flow-apps li { width: 26px; height: 26px; }
   .r4-hero-actions { margin-top: 18px; gap: 10px; }
   .r4-hero-play, .r4-hero-ghost { padding: 10px 17px; font-size: 13.5px; }
   .r4-hero-footnote { margin-top: 12px; font-size: 11.5px; }
-  .r4-hero-hw-box { padding: 20px 16px 14px; }
-  .r4-hero-outcard { padding: 15px 16px; }
 
   .r4-top3-card { padding: 13px 14px; }
   .r4-ext-bar { padding: 10px 12px; }
   .r1-ac-turn { margin: 0; padding: 4px; }
   .r1-ac-player-status { font-size: 11.5px; }
-  .r4-bento-specs { grid-template-columns: 1fr; gap: 10px; }
+  .r4-mute-hero-stage { height: 210px; }
+  .r4-mute-hero-bar { padding: 18px 18px 20px; }
   .r4-bento-card-body { padding: 18px 18px 18px; }
   .r4-bento-foot { padding: 10px 18px; }
   .r4-cad-panel { padding: 54px 14px 16px; }
