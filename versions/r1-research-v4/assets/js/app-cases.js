@@ -1337,29 +1337,23 @@
     if (!dock || !stage) return;
 
     const zh = isZh();
-    const renderTop3Card = id => {
+    const renderTop3Tab = id => {
       const c = getCase(id);
       const m = TOP3_META[id];
       const selected = c.id === activeId;
       return `
-        <button type="button" class="r4-top3-card" role="tab" aria-selected="${selected}" data-ac-tab="${c.id}">
-          <div class="r4-top3-head">
-            <span class="r4-top3-brand">
-              <span class="r4-top3-ico">${BRAND_SVGS[c.id]}</span>
-              <span class="r4-top3-name">${pick(c.dockName, zh)}</span>
-            </span>
-            <span class="r4-top3-time">${pick(m.time, zh)}</span>
-          </div>
-          <span class="r4-top3-hook">${pick(m.hook, zh)}</span>
-          <span class="r4-top3-sub">${pick(m.sub, zh)}</span>
+        <button type="button" class="r4-seg-tab" role="tab" aria-selected="${selected}" data-ac-tab="${c.id}">
+          <span class="r4-seg-ico">${BRAND_SVGS[c.id]}</span>
+          <span class="r4-seg-name">${pick(c.dockName, zh)}</span>
+          <span class="r4-seg-tag">${pick(m.time, zh)}</span>
         </button>`;
     };
 
-    const renderExtPill = id => {
+    const renderExtLink = id => {
       const c = getCase(id);
       const selected = c.id === activeId;
       return `
-        <button type="button" class="r4-ext-pill" role="tab" aria-selected="${selected}" data-ac-tab="${c.id}">
+        <button type="button" class="r4-ext-link" role="tab" aria-selected="${selected}" data-ac-tab="${c.id}">
           ${BRAND_SVGS[c.id]}
           <span>${pick(c.dockName, zh)}</span>
         </button>`;
@@ -1369,15 +1363,18 @@
     const allAppsHref = '/rutta-hardware/versions/r1-studio-v3/apps/' + (langParam && langParam !== 'en' ? ('?lang=' + encodeURIComponent(langParam)) : '');
 
     dock.innerHTML = `
-      <div class="r4-top3-grid" role="tablist" aria-label="${zh ? '三大高价值核心场景' : 'Top 3 high-value workflows'}">
-        ${TOP3_IDS.map(renderTop3Card).join('')}
-      </div>
-      <div class="r4-ext-bar">
-        <div class="r4-ext-left" role="tablist" aria-label="${zh ? '更多支持的应用' : 'More supported apps'}">
-          <span class="r4-ext-label">${zh ? '也支持更多常用 App：' : 'Also works with:'}</span>
-          ${EXT_IDS.map(renderExtPill).join('')}
+      <div class="r4-seg-wrap">
+        <div class="r4-seg-dock" role="tablist" aria-label="${zh ? '三大高价值核心场景' : 'Top 3 high-value workflows'}">
+          ${TOP3_IDS.map(renderTop3Tab).join('')}
         </div>
-        <a class="r4-ext-all" href="${allAppsHref}">${zh ? '查看全部 7 款 24h 实景 →' : 'Full 24h across all 7 apps →'}</a>
+      </div>
+      <div class="r4-ext-inline">
+        <div class="r4-ext-links" role="tablist" aria-label="${zh ? '更多支持的应用' : 'More supported apps'}">
+          <span class="r4-ext-label">${zh ? '也支持' : 'Also works with'}</span>
+          ${EXT_IDS.map(renderExtLink).join('')}
+        </div>
+        <span class="r4-ext-sep" aria-hidden="true">·</span>
+        <a class="r4-ext-all" href="${allAppsHref}">${zh ? '查看全部 7 款 24h 实景 →' : 'All 7 workflows (24h) →'}</a>
       </div>`;
 
     const order = [...TOP3_IDS, ...EXT_IDS];
