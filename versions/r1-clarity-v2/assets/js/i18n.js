@@ -20,7 +20,7 @@
   };
   const SUPPORTED = Object.keys(LOCALES);
   const SESSION_KEY = 'rutta_region';
-  const PACK_VER = 'v36';
+  const PACK_VER = 'v37';
 
   /* English fallback for dynamic script-driven strings (HTML already carries full EN) */
   const EN_BASE = {

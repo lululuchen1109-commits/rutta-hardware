@@ -1,84 +1,133 @@
 /* =========================================================================
-   Rutta Bar R1 — Clarity v2 Streamlined 6-Screen Architecture
-   Apple / Linear / Stripe editorial restraint · Zero AI-gloss clutter
+   Rutta Bar R1 — Clarity v2 (Visual-First, Ultra-Low Text Density)
+   Apple / Linear / Stripe editorial restraint · Zero walls of text
    ========================================================================= */
 
-/* 1. Hero clarity upgrade: category eyebrow, balanced headline, 3-fact strip */
+/* 1. Hero: airy 3-layer hierarchy + instant icon flow (0.3s comprehension) */
 .r1-hero-panel {
-  width: clamp(390px, 40vw, 575px);
-  bottom: 10%;
+  width: clamp(380px, 38vw, 540px);
+  bottom: 11%;
+  padding: clamp(28px, 2.8vw, 40px);
 }
 
-.r1-hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  margin-bottom: 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .08);
-  border: 1px solid rgba(255, 255, 255, .17);
+.r1-hero-kicker {
+  display: block;
+  margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 540;
-  letter-spacing: .02em;
-  color: rgba(244, 247, 255, .92);
+  font-size: 12.5px;
+  font-weight: 560;
+  letter-spacing: .04em;
+  color: rgba(226, 232, 245, .7);
 }
 
 .r1-hero-panel h1,
 .r1-hero-panel h2 {
-  font-size: clamp(30px, 2.95vw, 48px);
-  line-height: 1.1;
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.08;
 }
 
 html[lang^="zh"] .r1-hero-panel :is(h1, h2),
 html[lang="ja"] .r1-hero-panel :is(h1, h2) {
-  font-size: clamp(28px, 2.7vw, 44px);
+  font-size: clamp(28px, 2.75vw, 44px);
   line-height: 1.2;
   letter-spacing: -.02em;
 }
 
-.r1-hero-facts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  margin: 18px 0 0;
-  padding: 14px 0 0;
-  list-style: none;
-  border-top: 1px solid rgba(255, 255, 255, .12);
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: rgba(235, 240, 250, .78);
+.r1-hero-panel p {
+  margin: 14px 0 0;
+  font-size: clamp(14.5px, 1.04vw, 16.5px);
+  line-height: 1.56;
+  color: rgba(235, 240, 250, .82);
 }
 
-.r1-hero-facts li {
+/* Visual Spoken -> Destination Apps strip inside Hero (zero prose!) */
+.r1-hero-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .11);
+}
+
+.r1-hero-flow-src {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .09);
+  border: 1px solid rgba(255, 255, 255, .14);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 560;
+  color: rgba(255, 255, 255, .92);
 }
 
-.r1-hero-facts li + li::before {
-  content: "·";
-  color: rgba(255, 255, 255, .36);
+.r1-hero-flow-src svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.r1-hero-flow-arrow {
+  color: rgba(255, 255, 255, .42);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.r1-hero-flow-apps {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.r1-hero-flow-apps li {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .45);
+}
+
+.r1-hero-flow-apps svg {
+  width: 15px;
+  height: 15px;
+  display: block;
 }
 
 .r1-hero-actions {
   margin-top: 22px;
 }
 
-/* 2. Screen 2 (#apps): tighten spacing right beneath dark Hero */
+/* 2. Screen 2 (#apps): tight, visual-first entry straight into native Mac apps */
 .r1-appcases {
-  padding-top: clamp(72px, 6.5vw, 104px);
-  padding-bottom: clamp(72px, 6.5vw, 104px);
+  padding-top: clamp(64px, 5.8vw, 92px);
+  padding-bottom: clamp(64px, 5.8vw, 92px);
 }
 
-/* 3. Screen 3 (#compare): Hardware vs Software architectural matrix */
+.r1-appcases-head {
+  margin-bottom: clamp(24px, 2.8vw, 34px);
+}
+
+.r1-appcases-head p {
+  margin-top: 10px;
+  font-size: clamp(14.5px, 1.1vw, 16.5px);
+  color: #64748b;
+}
+
+/* 3. Screen 3 (#compare): Visual Workday Coverage Timeline + 3 Micro-Contrast Cards */
 .r1-compare {
   background: #f5f5f7;
   border-top: 1px solid rgba(15, 23, 42, .06);
   border-bottom: 1px solid rgba(15, 23, 42, .06);
-  padding: clamp(76px, 7vw, 112px) clamp(20px, 4vw, 48px);
+  padding: clamp(72px, 6.5vw, 108px) clamp(20px, 4vw, 48px);
 }
 
 .r1-compare-inner {
@@ -88,13 +137,13 @@ html[lang="ja"] .r1-hero-panel :is(h1, h2) {
 
 .r1-compare-head {
   text-align: center;
-  max-width: 760px;
+  max-width: 720px;
   margin: 0 auto;
 }
 
 .r1-sec-eyebrow {
   display: inline-block;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 620;
@@ -106,103 +155,281 @@ html[lang="ja"] .r1-hero-panel :is(h1, h2) {
 .r1-compare-head h2 {
   font-family: var(--font-display);
   font-size: clamp(28px, 3.2vw, 46px);
-  line-height: 1.12;
+  line-height: 1.14;
   letter-spacing: -.03em;
   font-weight: 620;
   color: #111318;
   text-wrap: balance;
 }
 
-.r1-compare-head p {
-  margin: 16px auto 0;
-  max-width: 62ch;
-  font-size: clamp(15px, 1.15vw, 17.5px);
-  line-height: 1.62;
-  color: #525866;
-  text-wrap: pretty;
-}
-
-.r1-cmp-table {
-  margin-top: clamp(36px, 4vw, 52px);
+/* 3a. Horizontal Workday Coverage Diagram (instant 1.5s visual comprehension) */
+.r1-tl-card {
+  margin-top: clamp(32px, 3.6vw, 46px);
+  padding: clamp(22px, 2.6vw, 34px);
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, .09);
+  border: 1px solid rgba(15, 23, 42, .08);
   border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px -40px rgba(15, 23, 42, .22);
+  box-shadow: 0 22px 54px -40px rgba(15, 23, 42, .22);
+  display: grid;
+  gap: 20px;
 }
 
-.r1-cmp-row {
+.r1-tl-row {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.16fr);
+  grid-template-columns: 184px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.r1-tl-row + .r1-tl-row {
+  padding-top: 20px;
   border-top: 1px solid rgba(15, 23, 42, .07);
 }
 
-.r1-cmp-row--head {
-  border-top: 0;
-  background: #fbfbfd;
-}
-
-.r1-cmp-cell {
-  padding: 22px 26px;
-  font-size: 14.5px;
-  line-height: 1.64;
-  color: #475569;
-}
-
-.r1-cmp-row--head .r1-cmp-cell {
-  padding-top: 18px;
-  padding-bottom: 18px;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 620;
-  letter-spacing: .02em;
-  color: #64748b;
-}
-
-.r1-cmp-cell--dim {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 620;
-  color: #111318;
+.r1-tl-label {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.r1-cmp-cell--old {
-  color: #64748b;
-  border-left: 1px solid rgba(15, 23, 42, .06);
-}
-
-.r1-cmp-cell--r1 {
-  color: #181b22;
-  background: #fafbfe;
-  border-left: 1px solid rgba(15, 23, 42, .08);
-}
-
-.r1-cmp-row--head .r1-cmp-cell--r1 {
+.r1-tl-label strong {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 630;
   color: #111318;
-  background: #f4f6fb;
-  box-shadow: inset 0 2px 0 #111318;
 }
 
-.r1-cmp-cell--r1 strong {
-  color: #0b0d14;
-  font-weight: 640;
+.r1-tl-row--old .r1-tl-label strong {
+  color: #64748b;
+  font-weight: 580;
 }
 
-.r1-cmp-cell--old strong {
-  color: #334155;
+.r1-tl-label span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.r1-tl-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.r1-tl-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 70px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  font-family: var(--font-display);
+}
+
+.r1-tl-time {
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: .03em;
+  opacity: .68;
 }
 
-.r1-cmp-mob-lbl {
-  display: none;
+.r1-tl-text {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.32;
 }
 
-/* 4. Screen 4 (#workflow): 3-Step Visual Journey */
+.r1-tl-slot--miss {
+  background: #f8f9fb;
+  border: 1px dashed rgba(100, 116, 139, .28);
+  color: #94a3b8;
+}
+
+.r1-tl-slot--miss .r1-tl-text {
+  font-weight: 500;
+}
+
+.r1-tl-slot--hit-old {
+  background: #eef1f6;
+  border: 1px solid rgba(100, 116, 139, .22);
+  color: #334155;
+}
+
+.r1-tl-slot--hit-r1 {
+  background: #111318;
+  border: 1px solid #111318;
+  color: #ffffff;
+}
+
+.r1-tl-slot--hit-r1 .r1-tl-time {
+  color: rgba(255, 255, 255, .62);
+  opacity: 1;
+}
+
+.r1-tl-dest {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 520;
+  color: rgba(226, 232, 248, .82);
+}
+
+.r1-tl-dest i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  flex: none;
+}
+
+/* 3b. 3 Ultra-Minimal Micro-Visual Contrast Cards */
+.r1-diff3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.r1-diff-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.r1-diff-vis {
+  height: 72px;
+  border-radius: 13px;
+  background: #f6f7f9;
+  border: 1px solid rgba(15, 23, 42, .06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  gap: 10px;
+  font-family: var(--font-display);
+}
+
+/* Micro-visual 1: USB-C live pill */
+.r1-mv-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #14171f;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.r1-mv-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, .22);
+}
+
+.r1-mv-sub {
+  font-size: 12px;
+  font-weight: 560;
+  color: #64748b;
+}
+
+/* Micro-visual 2: Real named voiceprints vs Me/Them */
+.r1-mv-voices {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.r1-mv-vp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .1);
+  font-size: 12px;
+  font-weight: 600;
+  color: #111318;
+}
+
+.r1-mv-vp i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #111318;
+}
+
+.r1-mv-vp--b i { background: #2563eb; }
+.r1-mv-vp--c i { background: #0d9488; }
+
+/* Micro-visual 3: Tactile orange physical mute switch schematic */
+.r1-mv-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.r1-mv-track {
+  position: relative;
+  width: 54px;
+  height: 26px;
+  border-radius: 999px;
+  background: #ea580c;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .24);
+}
+
+.r1-mv-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 0%, #dfe3ea 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .28);
+}
+
+.r1-mv-sw-txt {
+  font-size: 12px;
+  font-weight: 620;
+  color: #111318;
+}
+
+.r1-diff-copy h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.28;
+  font-weight: 630;
+  letter-spacing: -.015em;
+  color: #111318;
+}
+
+.r1-diff-copy p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* 4. Screen 4 (#workflow): Compact 3-Step Visual Journey */
 .r1-workflow-v2 {
   background: #ffffff;
-  padding: clamp(76px, 7vw, 108px) clamp(20px, 4vw, 48px);
+  padding: clamp(72px, 6.5vw, 100px) clamp(20px, 4vw, 48px);
 }
 
 .r1-workflow-v2-inner {
@@ -213,8 +440,8 @@ html[lang="ja"] .r1-hero-panel :is(h1, h2) {
 .r1-steps3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin: clamp(36px, 4vw, 52px) 0 0;
+  gap: 20px;
+  margin: clamp(32px, 3.6vw, 46px) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -264,12 +491,12 @@ html[lang="ja"] .r1-hero-panel :is(h1, h2) {
 }
 
 .r1-step3-body {
-  padding: 22px 24px 26px;
+  padding: 18px 22px 22px;
 }
 
 .r1-step3-body h3 {
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.3;
   font-weight: 630;
   letter-spacing: -.015em;
@@ -277,14 +504,14 @@ html[lang="ja"] .r1-hero-panel :is(h1, h2) {
 }
 
 .r1-step3-body p {
-  margin: 10px 0 0;
-  font-size: 14.5px;
-  line-height: 1.62;
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
   color: #525866;
 }
 
 .r1-workflow-v2 .r1-apps {
-  margin-top: clamp(40px, 4.5vw, 56px);
+  margin-top: clamp(36px, 4vw, 52px);
 }
 
 /* 5. Pricing minimum-device clarification note */
@@ -301,88 +528,61 @@ html[lang="ja"] .r1-hero-panel :is(h1, h2) {
 /* Responsive refinements */
 @media (max-width: 1180px) {
   .r1-hero-panel {
-    width: clamp(360px, 46vw, 520px);
+    width: clamp(360px, 44vw, 500px);
   }
 }
 
 @media (max-width: 960px) {
+  .r1-tl-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .r1-tl-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .r1-diff3,
   .r1-steps3 {
     grid-template-columns: 1fr;
-    gap: 18px;
-  }
-}
-
-@media (max-width: 860px) {
-  .r1-cmp-row--head {
-    display: none;
-  }
-  .r1-cmp-row {
-    grid-template-columns: 1fr;
-    border-top: 1px solid rgba(15, 23, 42, .09);
-  }
-  .r1-cmp-row:nth-child(2) {
-    border-top: 0;
-  }
-  .r1-cmp-cell {
-    padding: 14px 18px;
-    border-left: 0 !important;
-  }
-  .r1-cmp-cell--dim {
-    padding-top: 20px;
-    padding-bottom: 10px;
-    background: #fbfbfd;
-    border-bottom: 1px solid rgba(15, 23, 42, .06);
-    font-size: 16px;
-  }
-  .r1-cmp-cell--old {
-    padding-bottom: 12px;
-  }
-  .r1-cmp-cell--r1 {
-    padding-bottom: 20px;
-    border-top: 1px dashed rgba(15, 23, 42, .08);
-  }
-  .r1-cmp-mob-lbl {
-    display: block;
-    margin-bottom: 4px;
-    font-family: var(--font-display);
-    font-size: 11.5px;
-    font-weight: 650;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: #64748b;
-  }
-  .r1-cmp-cell--r1 .r1-cmp-mob-lbl {
-    color: #111318;
+    gap: 16px;
   }
 }
 
 @media (max-width: 700px) {
   .r1-hero {
-    height: clamp(670px, 178vw, 820px);
+    height: clamp(640px, 172vw, 790px);
   }
   .r1-hero-panel {
     width: auto;
     bottom: 40px;
     padding: 20px 18px;
   }
-  .r1-hero-eyebrow {
-    font-size: 11px;
-    padding: 4px 10px;
-    margin-bottom: 10px;
+  .r1-hero-kicker {
+    font-size: 11.5px;
+    margin-bottom: 8px;
   }
   .r1-hero-panel h1,
   .r1-hero-panel h2,
   html[lang^="zh"] .r1-hero-panel :is(h1, h2) {
-    font-size: clamp(24px, 6.7vw, 32px);
-    line-height: 1.22;
+    font-size: clamp(25px, 6.8vw, 33px);
+    line-height: 1.2;
   }
-  .r1-hero-facts {
-    margin-top: 12px;
-    padding-top: 10px;
-    font-size: 11.5px;
-    gap: 4px 8px;
+  .r1-hero-flow {
+    margin-top: 14px;
+    padding-top: 12px;
+    gap: 6px;
+  }
+  .r1-hero-flow-apps li {
+    width: 26px;
+    height: 26px;
   }
   .r1-hero-actions {
     margin-top: 16px;
+  }
+  .r1-tl-card {
+    padding: 18px 16px;
+  }
+  .r1-tl-slot {
+    min-height: 62px;
+    padding: 10px 12px;
   }
 }
