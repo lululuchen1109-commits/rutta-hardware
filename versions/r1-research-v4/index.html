@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="/rutta-hardware/versions/r1-research-v4/assets/css/hardware.css?v=v42">
   <link rel="stylesheet" href="/rutta-hardware/versions/r1-research-v4/assets/css/research.css?v=v42">
   <link rel="stylesheet" href="/rutta-hardware/versions/r1-research-v4/assets/css/app-cases.css?v=v42">
-  <link rel="stylesheet" href="/rutta-hardware/versions/r1-research-v4/assets/css/research-v4.css?v=v43">
+  <link rel="stylesheet" href="/rutta-hardware/versions/r1-research-v4/assets/css/research-v4.css?v=v45">
 </head>
 <body id="top">
   <a class="r1-skip" href="#apps">Skip to content</a>
@@ -133,112 +133,128 @@
     </section>
 
     <!-- =====================================================================
-         SCREEN 3 · WHY HARDWARE + VISIBLE PHYSICAL TRUST (MERGED, ZERO BLOAT)
+         SCREEN 3 · EDITORIAL 20/80 PROPORTION + ASYMMETRIC 1+2 1:1 CAD BENTO
+         (Zero SaaS box-slop, zero fake iOS toggle, clear visual priority)
          ===================================================================== -->
     <section id="compare" class="r4-compare" aria-labelledby="compare-title">
       <div class="r4-inner">
-        <header class="r4-head">
+        <header class="r4-head r4-head--left">
           <span class="r1-sec-eyebrow" data-i18n="cmp.eyebrow">WHY HARDWARE</span>
           <h2 id="compare-title" data-i18n="cmp.h2">Meeting apps cover 20%.<br>R1 catches the other 80%.</h2>
         </header>
 
-        <!-- Visual Workday Coverage Timeline (Generic "Meeting apps", zero competitor name-drop) -->
-        <div class="r1-tl-card" role="region" aria-label="Workday coverage comparison">
-          <div class="r1-tl-row r1-tl-row--old">
-            <div class="r1-tl-label">
-              <strong data-i18n="tl.old.title">Meeting apps</strong>
-              <span data-i18n="v4.tl.old.sub">Zoom · Meet · Call recorders</span>
+        <!-- Part A: True 20% vs 80% Visual Ratio Bar + Priority-Ranked Hairline Ledger -->
+        <div class="r4-ratio-block">
+          <div class="r4-ratio-meter" role="img" aria-label="Meeting apps cover 20% of workday conversations; Rutta Bar R1 covers the remaining 80%.">
+            <div class="r4-ratio-20">
+              <span class="r4-ratio-num">20%</span>
+              <span class="r4-ratio-lbl" data-i18n="v4.ed.bar20">Meeting apps · Scheduled calls only</span>
             </div>
-            <div class="r1-tl-track">
-              <div class="r1-tl-slot r1-tl-slot--miss">
-                <span class="r1-tl-time">11:15</span>
-                <span class="r1-tl-text" data-i18n="tl.m1.miss">Missed · 45s desk quote</span>
-              </div>
-              <div class="r1-tl-slot r1-tl-slot--hit-old">
-                <span class="r1-tl-time">14:00</span>
-                <span class="r1-tl-text" data-i18n="tl.m2.old">Scheduled Zoom call</span>
-              </div>
-              <div class="r1-tl-slot r1-tl-slot--miss">
-                <span class="r1-tl-time">15:04</span>
-                <span class="r1-tl-text" data-i18n="tl.m3.miss">Missed · post-call debrief</span>
-              </div>
-              <div class="r1-tl-slot r1-tl-slot--miss">
-                <span class="r1-tl-time">16:42</span>
-                <span class="r1-tl-text" data-i18n="tl.m4.miss">Missed · whiteboard chat</span>
-              </div>
+            <div class="r4-ratio-80">
+              <span class="r4-ratio-num">80%</span>
+              <span class="r4-ratio-lbl" data-i18n="v4.ed.bar80">Rutta Bar R1 · Post-call debriefs &amp; unscheduled desk talk</span>
             </div>
           </div>
 
-          <div class="r1-tl-row r1-tl-row--r1">
-            <div class="r1-tl-label">
-              <strong data-i18n="tl.r1.title">Rutta Bar R1</strong>
-              <span data-i18n="tl.r1.sub">Always plugged into Mac</span>
-            </div>
-            <div class="r1-tl-track">
-              <div class="r1-tl-slot r1-tl-slot--hit-r1">
-                <span class="r1-tl-time">11:15</span>
-                <span class="r1-tl-text" data-i18n="tl.m1.r1">45s desk quote</span>
-                <span class="r1-tl-dest"><i aria-hidden="true"></i><span data-i18n="tl.m1.dest">→ Gmail draft</span></span>
+          <div class="r4-ledger" aria-label="Moments meeting apps miss, ranked by team priority">
+            <div class="r4-ledger-group-label" data-i18n="v4.ed.p1label">Highest-value moments meeting apps miss</div>
+
+            <button type="button" class="r4-ledger-row r4-ledger-row--primary" data-jump-app="hubspot">
+              <span class="r4-ledger-rank">01</span>
+              <span class="r4-ledger-time">15:04</span>
+              <div class="r4-ledger-main">
+                <strong data-i18n="v4.ed.r1.t">The 40 seconds after hanging up a call</strong>
+                <span data-i18n="v4.ed.r1.d">The meeting bot already left when you say what the client’s CTO really worried about.</span>
               </div>
-              <div class="r1-tl-slot r1-tl-slot--hit-r1">
-                <span class="r1-tl-time">14:00</span>
-                <span class="r1-tl-text" data-i18n="tl.m2.r1">Scheduled call</span>
-                <span class="r1-tl-dest"><i aria-hidden="true"></i><span data-i18n="tl.m2.dest">→ Notion plan</span></span>
+              <span class="r4-ledger-dest" data-i18n="v4.ed.r1.dest">HubSpot deal note →</span>
+            </button>
+
+            <button type="button" class="r4-ledger-row r4-ledger-row--primary" data-jump-app="gmail">
+              <span class="r4-ledger-rank">02</span>
+              <span class="r4-ledger-time">11:15</span>
+              <div class="r4-ledger-main">
+                <strong data-i18n="v4.ed.r2.t">A 45-second standing quote promise at your desk</strong>
+                <span data-i18n="v4.ed.r2.d">Nobody launches a recorder for a hallway promise — yet missing it costs the pilot.</span>
               </div>
-              <div class="r1-tl-slot r1-tl-slot--hit-r1">
-                <span class="r1-tl-time">15:04</span>
-                <span class="r1-tl-text" data-i18n="tl.m3.r1">Post-call truth</span>
-                <span class="r1-tl-dest"><i aria-hidden="true"></i><span data-i18n="tl.m3.dest">→ HubSpot note</span></span>
+              <span class="r4-ledger-dest" data-i18n="v4.ed.r2.dest">Gmail draft + Calendar →</span>
+            </button>
+
+            <div class="r4-ledger-group-label r4-ledger-group-label--sub" data-i18n="v4.ed.p2label">Everyday team alignment also captured automatically</div>
+
+            <button type="button" class="r4-ledger-row r4-ledger-row--secondary" data-jump-app="claude">
+              <span class="r4-ledger-rank">03</span>
+              <span class="r4-ledger-time">14:20</span>
+              <div class="r4-ledger-main">
+                <strong data-i18n="v4.ed.r3.t">2-minute product alignment beside a teammate’s screen</strong>
+                <span data-i18n="v4.ed.r3.d">Open your AI workspace right after and keep building with zero copy-paste.</span>
               </div>
-              <div class="r1-tl-slot r1-tl-slot--hit-r1">
-                <span class="r1-tl-time">16:42</span>
-                <span class="r1-tl-text" data-i18n="tl.m4.r1">2-min whiteboard</span>
-                <span class="r1-tl-dest"><i aria-hidden="true"></i><span data-i18n="tl.m4.dest">→ Slack 3-line recap</span></span>
+              <span class="r4-ledger-dest" data-i18n="v4.ed.r3.dest">Claude context →</span>
+            </button>
+
+            <button type="button" class="r4-ledger-row r4-ledger-row--secondary" data-jump-app="slack">
+              <span class="r4-ledger-rank">04</span>
+              <span class="r4-ledger-time">16:42</span>
+              <div class="r4-ledger-main">
+                <strong data-i18n="v4.ed.r4.t">Quick whiteboard schedule shift</strong>
+                <span data-i18n="v4.ed.r4.d">Updates remote teammates in 3 lines without calling another 30-minute sync.</span>
               </div>
-            </div>
+              <span class="r4-ledger-dest" data-i18n="v4.ed.r4.dest">Slack recap + Notion →</span>
+            </button>
           </div>
         </div>
 
-        <!-- 3 Unified 1:1 Official CAD Hardware Pillars (Merging Why Hardware + Visible Physical Switch) -->
-        <ol class="r4-pillars" aria-label="Three reasons R1 is hardware">
-          <li class="r4-pillar">
-            <div class="r4-pillar-media">
-              <img src="/rutta-hardware/versions/r1-studio-v3/assets/media/cad/portmacro-2000.webp" width="2000" height="1333" loading="lazy" alt="1:1 official CAD close-up of Rutta Bar R1 seated flush beside MacBook MagSafe and USB-C ports.">
+        <!-- Part B: Asymmetric 1-Lead + 2-Support Real 1:1 Official CAD Hardware Grid -->
+        <div class="r4-hw-bento">
+          <!-- #1 Lead Priority: Always-on 1:1 USB-C Hardware Presence -->
+          <article class="r4-bento-lead">
+            <div class="r4-bento-lead-media">
+              <img src="/rutta-hardware/versions/r1-studio-v3/assets/media/cad/portmacro-2000.webp" width="2000" height="1333" loading="lazy" alt="1:1 official CAD close-up of Rutta Bar R1 (32.0 × 5.4 mm) seated flush beside MacBook Pro MagSafe and USB-C ports.">
             </div>
-            <div class="r4-pillar-body">
-              <span class="r4-pillar-tag" data-i18n="v4.p1.tag">32.0 × 5.4 mm · Zero battery</span>
+            <div class="r4-bento-lead-body">
+              <span class="r4-bento-kicker" data-i18n="v4.ed.hw1.k">01 · WHY IT MUST BE HARDWARE</span>
               <h3 data-i18n="v4.p1.h">Always ready — zero record button</h3>
               <p data-i18n="v4.p1.p">Two keycaps long beside your Mac’s USB-C port without blocking MagSafe. Powered directly by Mac, so you never forget to hit record.</p>
+              <dl class="r4-bento-specs">
+                <div><dt data-i18n="v4.ed.sp1.k">Size</dt><dd>32.0 × 5.4 × 5.5 mm</dd></div>
+                <div><dt data-i18n="v4.ed.sp2.k">Power</dt><dd data-i18n="v4.ed.sp2.v">USB-C direct · No battery</dd></div>
+                <div><dt data-i18n="v4.ed.sp3.k">Ports</dt><dd data-i18n="v4.ed.sp3.v">Zero MagSafe blocking</dd></div>
+              </dl>
             </div>
-          </li>
+          </article>
 
-          <li class="r4-pillar">
-            <div class="r4-pillar-media">
-              <img src="/rutta-hardware/versions/r1-studio-v3/assets/media/cad/hownotes-2000.webp" width="2000" height="1333" loading="lazy" alt="Clean Rutta macOS desktop app showing per-member timelines and real speaker names.">
-            </div>
-            <div class="r4-pillar-body">
-              <span class="r4-pillar-tag" data-i18n="v4.p2.tag">Local voiceprint attribution</span>
-              <h3 data-i18n="v4.p2.h">Knows who spoke — not “Me / Them”</h3>
-              <p data-i18n="v4.p2.p">Meeting apps collapse live desk talk into anonymous speakers. R1 matches enrolled teammates locally into individual timelines and drops visitor voices automatically.</p>
-            </div>
-          </li>
-
-          <li class="r4-pillar r4-pillar--mute" id="privacy">
-            <div class="r4-pillar-media r4-mute-stage" data-pstate="mute" title="Click to toggle R1 physical mute switch">
-              <img id="privacy-photo" src="/rutta-hardware/versions/r1-studio-v3/assets/media/cad/mute-3a1fba67d2-2000.webp" width="2000" height="820" loading="lazy" alt="1:1 official CAD macro of Rutta Bar R1 physical mute switch with orange indicator.">
-              <div class="r4-mute-pills" role="group" aria-label="Preview R1 physical mute status">
-                <button type="button" data-pstate="ready" aria-pressed="false" data-i18n="state.ready">Ready</button>
-                <button type="button" data-pstate="input" aria-pressed="false" data-i18n="state.input">Active</button>
-                <button type="button" data-pstate="mute" aria-pressed="true" data-i18n="state.mute">Muted</button>
+          <!-- #2 & #3 Supporting Split (100% Real 1:1 Official CAD Hardware) -->
+          <div class="r4-bento-subgrid">
+            <article class="r4-bento-card">
+              <div class="r4-bento-card-media">
+                <img src="/rutta-hardware/versions/r1-studio-v3/assets/media/cad/overhead-2000.webp" width="2000" height="1333" loading="lazy" alt="1:1 top-down CAD view of Rutta Bar R1 with dual 0.40 mm acoustic pinholes beside a MacBook keyboard.">
               </div>
-            </div>
-            <div class="r4-pillar-body">
-              <span class="r4-pillar-tag" id="privacy-caption" aria-live="polite" data-i18n="pv.cap.mute">Light off · an orange marker shows it’s physically muted.</span>
-              <h3 data-i18n="v4.p3.h">Visible switch, raw audio stays on Mac</h3>
-              <p data-i18n="v4.p3.p">Not hidden background recording — the status light is visible across the desk, the orange slider cuts power at the circuit, and audio never trains AI models.</p>
-            </div>
-          </li>
-        </ol>
+              <div class="r4-bento-card-body">
+                <span class="r4-bento-kicker" data-i18n="v4.ed.hw2.k">02 · LOCAL VOICEPRINT ATTRIBUTION</span>
+                <h3 data-i18n="v4.p2.h">Knows who spoke — not “Me / Them”</h3>
+                <p data-i18n="v4.ed.hw2.p">Dual Ø 0.40 mm acoustic pinholes paired with local Mac voiceprints route enrolled teammates into individual timelines and discard visitor voices automatically.</p>
+              </div>
+            </article>
+
+            <article class="r4-bento-card r4-bento-card--mute" id="privacy">
+              <div class="r4-bento-card-media r4-mute-stage" data-pstate="mute" title="Click to toggle R1 real physical aluminum switch">
+                <img id="privacy-photo" src="/rutta-hardware/versions/r1-studio-v3/assets/media/cad/mute-3a1fba67d2-2000.webp" width="2000" height="820" loading="lazy" alt="1:1 official CAD macro of Rutta Bar R1 CNC aluminum physical slide switch with recessed orange indicator.">
+              </div>
+              <div class="r4-mute-toolbar">
+                <div class="r4-mute-tabs" role="group" aria-label="Preview real R1 physical switch state">
+                  <button type="button" data-pstate="ready" aria-pressed="false" data-i18n="state.ready">Ready</button>
+                  <button type="button" data-pstate="input" aria-pressed="false" data-i18n="state.input">Active</button>
+                  <button type="button" data-pstate="mute" aria-pressed="true" data-i18n="state.mute">Muted</button>
+                </div>
+                <span class="r4-mute-status" id="privacy-caption" aria-live="polite" data-i18n="pv.cap.mute">Light off · an orange marker shows it’s physically muted.</span>
+              </div>
+              <div class="r4-bento-card-body">
+                <span class="r4-bento-kicker" data-i18n="v4.ed.hw3.k">03 · REAL CNC PHYSICAL SLIDE SWITCH</span>
+                <h3 data-i18n="v4.p3.h">Visible switch, raw audio stays on Mac</h3>
+                <p data-i18n="v4.p3.p">Not hidden background recording — the status light is visible across the desk, the orange slider cuts power at the circuit, and audio never trains AI models.</p>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -566,10 +582,10 @@
     </div>
   </dialog>
 
-  <script defer src="/rutta-hardware/versions/r1-research-v4/assets/js/i18n.js?v=v42"></script>
+  <script defer src="/rutta-hardware/versions/r1-research-v4/assets/js/i18n.js?v=v44"></script>
   <script defer src="/rutta-hardware/versions/r1-research-v4/assets/js/hero.js?v=v42"></script>
-  <script defer src="/rutta-hardware/versions/r1-research-v4/assets/js/sections.js?v=v42"></script>
-  <script defer src="/rutta-hardware/versions/r1-research-v4/assets/js/app-cases.js?v=v42"></script>
+  <script defer src="/rutta-hardware/versions/r1-research-v4/assets/js/sections.js?v=v44"></script>
+  <script defer src="/rutta-hardware/versions/r1-research-v4/assets/js/app-cases.js?v=v44"></script>
   <script defer src="/rutta-hardware/versions/r1-research-v4/assets/js/hardware.js?v=v42"></script>
   <script defer src="/rutta-hardware/versions/r1-research-v4/assets/js/switch.js?v=v42"></script>
   <script defer src="/rutta-hardware/versions/r1-research-v4/assets/js/explore.js?v=v42"></script>

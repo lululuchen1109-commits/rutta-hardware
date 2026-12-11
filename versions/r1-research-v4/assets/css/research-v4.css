@@ -623,229 +623,396 @@ html[lang="ja"] .r4-hero-copy h1 {
 }
 
 /* =========================================================================
-   SCREEN 3 · WHY HARDWARE + VISIBLE PHYSICAL TRUST (MERGED)
+   SCREEN 3 · EDITORIAL 20/80 PROPORTION + ASYMMETRIC 1+2 1:1 CAD BENTO
+   Zero rounded-box SaaS slop, crystal-clear visual priority, 100% real CAD
    ========================================================================= */
 .r4-compare {
-  padding: clamp(68px, 6vw, 96px) clamp(20px, 5vw, 64px);
-  background: var(--r4-bg-soft);
-  border-top: 1px solid rgba(15, 23, 42, .05);
-  border-bottom: 1px solid rgba(15, 23, 42, .05);
-}
-
-/* Visual 20% vs 80% Timeline */
-.r1-tl-card {
-  border-radius: 22px;
-  background: #ffffff;
-  border: 1px solid var(--r4-line);
-  padding: clamp(20px, 2.4vw, 28px);
-  box-shadow: 0 14px 40px -28px rgba(15, 23, 42, .12);
-}
-
-.r1-tl-row {
-  display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  align-items: center;
-  gap: 18px;
-}
-
-.r1-tl-row + .r1-tl-row {
-  margin-top: 16px;
-  padding-top: 16px;
+  padding: clamp(76px, 7vw, 112px) clamp(20px, 5vw, 64px);
+  background: #f6f7f9;
   border-top: 1px solid rgba(15, 23, 42, .06);
+  border-bottom: 1px solid rgba(15, 23, 42, .06);
 }
 
-.r1-tl-label strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 14.5px;
-  font-weight: 640;
-  color: var(--r4-ink);
+.r4-head--left {
+  text-align: left;
+  margin-left: 0;
+  max-width: 760px;
 }
 
-.r1-tl-label span {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--r4-soft);
+/* Part A: Literal 20% vs 80% Visual Ratio Bar + Hairline Priority Ledger */
+.r4-ratio-block {
+  margin-top: clamp(28px, 3vw, 40px);
 }
 
-.r1-tl-row--old .r1-tl-label strong { color: #64748b; }
-
-.r1-tl-track {
+.r4-ratio-meter {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: 22% 78%;
+  gap: 6px;
 }
 
-.r1-tl-slot {
+.r4-ratio-20,
+.r4-ratio-80 {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  min-height: 70px;
-  padding: 11px 13px;
-  border-radius: 13px;
-  font-size: 12.5px;
-  line-height: 1.35;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 22px;
+  border-radius: 14px;
 }
 
-.r1-tl-time {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  opacity: .66;
-  margin-bottom: 3px;
+.r4-ratio-20 {
+  background: #e6e9ef;
+  color: #5b6474;
 }
 
-.r1-tl-text { font-weight: 560; }
-
-.r1-tl-slot--miss {
-  background: #fafafa;
-  border: 1px dashed rgba(15, 23, 42, .14);
-  color: #94a3b8;
-}
-
-.r1-tl-slot--hit-old {
-  background: #f1f5f9;
-  border: 1px solid rgba(15, 23, 42, .1);
-  color: #334155;
-}
-
-.r1-tl-slot--hit-r1 {
-  background: #111318;
-  border: 1px solid #111318;
+.r4-ratio-80 {
+  background: #0f1117;
   color: #ffffff;
 }
 
-.r1-tl-slot--hit-r1 .r1-tl-time { color: rgba(255, 255, 255, .56); opacity: 1; }
+.r4-ratio-num {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
 
-.r1-tl-dest {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 5px;
+.r4-ratio-20 .r4-ratio-num { color: #64748b; }
+.r4-ratio-80 .r4-ratio-num { color: #ffffff; }
+
+.r4-ratio-lbl {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 540;
+  line-height: 1.4;
+}
+
+.r4-ratio-80 .r4-ratio-lbl { color: rgba(255, 255, 255, .78); }
+
+/* Swiss Hairline Moment Ledger — Zero Boxes, Pure Typographic Priority */
+.r4-ledger {
+  margin-top: 28px;
+}
+
+.r4-ledger-group-label {
+  padding: 0 0 10px;
+  font-family: var(--font-display);
   font-size: 11.5px;
-  font-weight: 560;
-  color: #34d399;
+  font-weight: 620;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #0f1117;
+  border-bottom: 1.5px solid #0f1117;
 }
 
-.r1-tl-dest i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #34d399;
+.r4-ledger-group-label--sub {
+  margin-top: 26px;
+  color: #64748b;
+  border-bottom: 1px solid rgba(15, 23, 42, .14);
 }
 
-/* 3 Unified 1:1 Official CAD Hardware Value Pillars */
-.r4-pillars {
+.r4-ledger-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  list-style: none;
-  margin: 22px 0 0;
-  padding: 0;
+  grid-template-columns: 36px 56px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(15, 23, 42, .09);
+  cursor: pointer;
+  transition: background .16s, padding .16s;
 }
 
-.r4-pillar {
+.r4-ledger-row:hover {
+  background: rgba(15, 23, 42, .03);
+}
+
+.r4-ledger-row--primary {
+  padding: 20px 10px;
+}
+
+.r4-ledger-row--secondary {
+  padding: 13px 10px;
+}
+
+.r4-ledger-rank {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #ff5d2a;
+}
+
+.r4-ledger-row--secondary .r4-ledger-rank {
+  color: #94a3b8;
+  font-weight: 560;
+}
+
+.r4-ledger-time {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #64748b;
+}
+
+.r4-ledger-main strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 640;
+  letter-spacing: -.018em;
+  color: #0f1117;
+}
+
+.r4-ledger-row--primary .r4-ledger-main strong {
+  font-size: clamp(16.5px, 1.35vw, 19px);
+  line-height: 1.3;
+}
+
+.r4-ledger-row--secondary .r4-ledger-main strong {
+  font-size: 14.5px;
+  font-weight: 580;
+  color: #334155;
+}
+
+.r4-ledger-main span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #525866;
+}
+
+.r4-ledger-row--secondary .r4-ledger-main span {
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.r4-ledger-dest {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f1117;
+  white-space: nowrap;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .06);
+  transition: background .16s, color .16s;
+}
+
+.r4-ledger-row--primary:hover .r4-ledger-dest {
+  background: #0f1117;
+  color: #ffffff;
+}
+
+.r4-ledger-row--secondary .r4-ledger-dest {
+  font-size: 12px;
+  font-weight: 540;
+  color: #64748b;
+  background: transparent;
+  padding: 4px 0;
+}
+
+.r4-ledger-row--secondary:hover .r4-ledger-dest {
+  color: #0f1117;
+}
+
+/* Part B: Asymmetric 1-Lead + 2-Support Real 1:1 Official CAD Hardware Bento */
+.r4-hw-bento {
+  margin-top: clamp(44px, 4.5vw, 64px);
   display: flex;
   flex-direction: column;
-  border-radius: 20px;
+  gap: 20px;
+}
+
+.r4-bento-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  border-radius: 22px;
   background: #ffffff;
-  border: 1px solid var(--r4-line);
+  border: 1px solid rgba(15, 23, 42, .08);
   overflow: hidden;
-  box-shadow: 0 12px 32px -24px rgba(15, 23, 42, .12);
+  box-shadow: 0 18px 46px -34px rgba(15, 23, 42, .16);
 }
 
-.r4-pillar-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  background: #eaeef4;
-  overflow: hidden;
+.r4-bento-lead-media {
+  background: #e8ebf0;
+  min-height: 320px;
 }
 
-.r4-pillar-media img {
+.r4-bento-lead-media img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .35s ease;
+  object-position: center 54%;
+}
+
+.r4-bento-lead-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.r4-bento-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 640;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.r4-bento-lead-body h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.72vw, 24px);
+  font-weight: 640;
+  line-height: 1.24;
+  letter-spacing: -.022em;
+  color: #0f1117;
+}
+
+.r4-bento-lead-body p {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #525866;
+}
+
+.r4-bento-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(15, 23, 42, .08);
+}
+
+.r4-bento-specs dt {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 560;
+  color: #828b9c;
+  margin-bottom: 3px;
+}
+
+.r4-bento-specs dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 620;
+  color: #0f1117;
+  line-height: 1.35;
+}
+
+.r4-bento-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.r4-bento-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .08);
+  overflow: hidden;
+  box-shadow: 0 12px 34px -26px rgba(15, 23, 42, .12);
+}
+
+.r4-bento-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #e8ebf0;
+  overflow: hidden;
+}
+
+.r4-bento-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
 }
 
 .r4-mute-stage {
   cursor: pointer;
-  background: #e7ebf2;
 }
 
 .r4-mute-stage img {
-  object-position: center 52%;
+  object-position: center 54%;
 }
 
-.r4-mute-pills {
-  position: absolute;
-  left: 50%;
-  bottom: 10px;
-  transform: translateX(-50%);
+/* Clean editorial switch toolbar directly below the REAL 1:1 CNC slide-switch macro */
+.r4-mute-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 11px 22px;
+  background: #fafbfc;
+  border-bottom: 1px solid rgba(15, 23, 42, .07);
+}
+
+.r4-mute-tabs {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgba(15, 17, 23, .82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .45);
+  gap: 4px;
 }
 
-.r4-mute-pills button {
-  padding: 4px 10px;
-  border: 0;
+.r4-mute-tabs button {
+  padding: 4px 11px;
   border-radius: 999px;
+  border: 1px solid transparent;
   background: transparent;
-  color: rgba(255, 255, 255, .72);
   font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 580;
-  cursor: pointer;
-  transition: background .15s, color .15s;
-}
-
-.r4-mute-pills button[aria-pressed="true"] {
-  background: #ffffff;
-  color: #0f1117;
-}
-
-.r4-pillar-body {
-  padding: 18px 20px 22px;
-}
-
-.r4-pillar-tag {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 560;
   color: #64748b;
-  margin-bottom: 6px;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
 }
 
-.r4-pillar--mute .r4-pillar-tag {
+.r4-mute-tabs button:hover { color: #0f1117; background: rgba(15, 23, 42, .05); }
+.r4-mute-tabs button[aria-pressed="true"] {
+  background: #0f1117;
+  color: #ffffff;
+}
+
+.r4-mute-status {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 560;
   color: #c2410c;
 }
 
-.r4-pillar-body h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 640;
-  line-height: 1.3;
-  letter-spacing: -.015em;
-  color: var(--r4-ink);
+.r4-bento-card-body {
+  padding: 20px 24px 26px;
 }
 
-.r4-pillar-body p {
-  margin: 8px 0 0;
+.r4-bento-card-body h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 640;
+  line-height: 1.28;
+  letter-spacing: -.018em;
+  color: #0f1117;
+}
+
+.r4-bento-card-body p {
+  margin: 9px 0 0;
   font-size: 13.5px;
-  line-height: 1.58;
-  color: var(--r4-muted);
+  line-height: 1.6;
+  color: #525866;
 }
 
 /* =========================================================================
@@ -1247,9 +1414,13 @@ html[lang="ja"] .r4-hero-copy h1 {
 
 @media (max-width: 960px) {
   .r4-top3-grid { grid-template-columns: 1fr; }
-  .r1-tl-row { grid-template-columns: 1fr; gap: 10px; }
-  .r1-tl-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .r4-pillars { grid-template-columns: 1fr; }
+  .r4-ratio-meter { grid-template-columns: 1fr; }
+  .r4-ledger-row { grid-template-columns: 30px minmax(0, 1fr); gap: 6px 12px; }
+  .r4-ledger-time { display: none; }
+  .r4-ledger-dest { grid-column: 2; justify-self: start; margin-top: 6px; }
+  .r4-bento-lead { grid-template-columns: 1fr; }
+  .r4-bento-lead-media { min-height: 230px; }
+  .r4-bento-subgrid { grid-template-columns: 1fr; }
   .r4-price-strip { grid-template-columns: 1fr; }
   .r4-wl-panel { grid-template-columns: 1fr; }
 }
@@ -1294,8 +1465,9 @@ html[lang="ja"] .r4-hero-copy h1 {
   .r4-ext-bar { padding: 10px 12px; }
   .r1-ac-turn { margin: 0; padding: 4px; }
   .r1-ac-player-status { font-size: 11.5px; }
-  .r1-tl-card { padding: 18px 14px; }
-  .r1-tl-slot { min-height: 62px; padding: 10px 11px; }
+  .r4-bento-specs { grid-template-columns: 1fr; gap: 10px; }
+  .r4-mute-toolbar { padding: 10px 16px; }
+  .r4-bento-card-body { padding: 18px 18px 22px; }
   .r4-cad-panel { padding: 54px 14px 16px; }
   .r4-cad-viewport { height: 215px; }
   .r4-cad-tabs button { padding: 6px 11px; font-size: 11.5px; }

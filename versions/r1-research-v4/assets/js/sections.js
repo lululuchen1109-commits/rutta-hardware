@@ -257,7 +257,7 @@
   const privacyPhoto = document.getElementById('privacy-photo');
   const privacyStage = document.querySelector('.r1-privacy-stage, .r4-mute-stage');
   const privacyCaption = document.getElementById('privacy-caption');
-  const privacyButtons = [...document.querySelectorAll('.r1-privacy-states [data-pstate], .r4-mute-pills [data-pstate]')];
+  const privacyButtons = [...document.querySelectorAll('.r1-privacy-states [data-pstate], .r4-mute-pills [data-pstate], .r4-mute-tabs [data-pstate]')];
   const privacySrc = {
     ready: '/rutta-hardware/versions/r1-studio-v3/assets/media/cad/active-710d528987-2000.webp',
     input: '/rutta-hardware/versions/r1-studio-v3/assets/media/cad/voice-bca24076e2-2000.webp',
@@ -375,6 +375,15 @@
       setTimeout(() => {
         if (typeof window.ruttaPlayCurrentDemo === 'function') window.ruttaPlayCurrentDemo();
       }, 360);
+    });
+  });
+
+  document.querySelectorAll('[data-jump-app]').forEach(row => {
+    row.addEventListener('click', () => {
+      const id = row.dataset.jumpApp;
+      if (id && typeof window.ruttaSelectApp === 'function') window.ruttaSelectApp(id);
+      const target = document.getElementById('apps');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 

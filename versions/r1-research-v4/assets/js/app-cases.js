@@ -1505,6 +1505,14 @@
     }
   }
 
+  window.ruttaSelectApp = id => {
+    const mapped = APP_ALIASES[(id || '').toLowerCase()];
+    if (mapped && mapped !== activeId) {
+      activeId = mapped;
+      renderHomepageShowcase(true);
+    }
+  };
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', renderAll, { once: true });
   } else {
