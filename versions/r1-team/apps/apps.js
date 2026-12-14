@@ -75,7 +75,7 @@
         '<div class="copy"><p class="brand" dir="ltr">' + link.innerHTML + '</p>' +
         '<h2>' + ruttaT(title) + '</h2><p class="intro-text">' + ruttaT(description) + '</p>' +
         '<div class="dialogue" dir="ltr" lang="' + (zh ? 'zh-CN' : 'en') + '">' + quotes + '</div>' +
-        '<audio preload="none" src="../assets/' + clip.src + '?v=sales1"></audio>' +
+        '<audio preload="none" src="../assets/' + clip.src + '?v=desk2"></audio>' +
         '<button class="listen"><i aria-hidden="true"></i><span></span><time dir="ltr"></time></button></div>' +
         '<div dir="ltr" class="screen" lang="' + (zh ? 'zh-CN' : 'en') + '">' + buildRightColumn(c, zh) + '</div>';
       examples.append(article);

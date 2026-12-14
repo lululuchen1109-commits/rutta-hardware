@@ -60,19 +60,17 @@
         {
           avatar: ASSET_BASE + 'media/av-maya.webp?v=v15',
           name: 'Maya',
-          role: { zh: '14:20 工位旁', en: '14:20 Desk' },
           html: {
-            zh: '“别把重点放在后台面板上，用户真正买单的是<span class="r1-ac-hl">插在 Mac 上不打扰，说完直接落进常用 App</span>。”',
-            en: '“Don’t pitch another dashboard — people pay because <span class="r1-ac-hl">R1 stays out of the way and lands results in their real apps</span>.”'
+            zh: "“咱们先不讲后台，<span class=\"r1-ac-hl\">直接给他们看写好的邮件</span>吧。”",
+            en: "“Do we really need the dashboard up front? I’d <span class=\"r1-ac-hl\">show the email you get after the call</span>.”"
           }
         },
         {
           avatar: ASSET_BASE + 'media/av-alex.webp?v=v16',
           name: 'Leo',
-          role: { zh: '串联上午 10:15 独白', en: 'Linked 10:15 AM note' },
           html: {
-            zh: '“明白，把上午我提到的 <span class="r1-ac-hl">7 款常用 App 实例</span> 一起带给 Claude，马上重写官网结构。”',
-            en: '“Got it — combine this with the <span class="r1-ac-hl">7 real app workflows</span> from my 10:15 note so Claude can draft the structure.”'
+            zh: "“对哦，我上午刚好列了<span class=\"r1-ac-hl\">七个例子</span>，我让克劳德把它们加进去。”",
+            en: "“Oh, yeah. I’ve got <span class=\"r1-ac-hl\">seven examples</span> from this morning. I’ll have Claude work those in.”"
           }
         }
       ],
@@ -193,12 +191,19 @@
       dockName: { zh: 'Gmail & 日历', en: 'Gmail & Cal' },
       turns: [
         {
+          avatar: ASSET_BASE + 'media/av-maya.webp?v=v15',
+          name: 'Maya',
+          html: {
+            zh: "“哎，给<span class=\"r1-ac-hl\">莎拉</span>的报价发了吗？”",
+            en: "“Hey, did <span class=\"r1-ac-hl\">Sarah</span> ever get that quote?”"
+          }
+        },
+        {
           avatar: ASSET_BASE + 'media/av-sam.webp?v=v15',
           name: 'Sam',
-          role: { zh: '11:15 工位旁', en: '11:15 Desk' },
           html: {
-            zh: '“我今晚把 <span class="r1-ac-hl">10 台报价发给 Sarah</span>。另外，<span class="r1-ac-hl">下周二下午三点拉 Alex 过一版原型</span>。”',
-            en: '“I will send <span class="r1-ac-hl">Sarah the 10-seat quote tonight</span> at standard pricing and <span class="r1-ac-hl">book Alex Tuesday at 3 PM</span> for a prototype walkthrough.”'
+            zh: "“我<span class=\"r1-ac-hl\">今晚发</span>，十台对吧？对了，再约一下艾利克斯，<span class=\"r1-ac-hl\">下周二下午三点看原型</span>。”",
+            en: "“Oh, I’ll <span class=\"r1-ac-hl\">send it tonight</span>. Ten units, right? And I’ll <span class=\"r1-ac-hl\">grab Alex Tuesday at three</span> to go over the prototype.”"
           }
         }
       ],
@@ -328,10 +333,9 @@
         {
           avatar: ASSET_BASE + 'media/av-alex.webp?v=v16',
           name: 'Leo',
-          role: { zh: '09:42 工位独处', en: '09:42 Solo at desk' },
           html: {
-            zh: '“提醒我<span class="r1-ac-hl">周五前把测试域名续费了</span>；另外开盖唤醒慢是因为重传撞到 60 秒窗口，<span class="r1-ac-hl">改成 3s / 7s / 上限 15s</span>。”',
-            en: '“Remind me to <span class="r1-ac-hl">renew the dev domain before Friday</span>. Also lid-wake lag hit the 60s retry cap — <span class="r1-ac-hl">change backoff to 3s / 7s / 15s</span>.”'
+            zh: "“哦，提醒我<span class=\"r1-ac-hl\">周五之前把域名续费了</span>。对了，唤醒的时候，重试间隔就用<span class=\"r1-ac-hl\">三秒、七秒，最长十五秒</span>。”",
+            en: "“I need to <span class=\"r1-ac-hl\">renew the dev domain by Friday</span>. Oh, and for that wake issue, try <span class=\"r1-ac-hl\">three seconds, then seven, then fifteen max</span>.”"
           }
         }
       ],
@@ -436,19 +440,17 @@
         {
           avatar: ASSET_BASE + 'media/av-maya.webp?v=v15',
           name: 'Maya',
-          role: { zh: '16:40 会议室白板', en: '16:40 Whiteboard' },
           html: {
-            zh: '“把公开上线从 <span class="r1-ac-hl">12 月 3 日顺延到 12 月 10 日</span>，给休眠回归多留一周测试。”',
-            en: '“Let’s move launch from <span class="r1-ac-hl">Dec 3 to Dec 10</span> so QA has a full week for sleep-wake testing.”'
+            zh: "“三号来不及了。咱们<span class=\"r1-ac-hl\">改到十二月十号上线</span>吧，留一周再测测唤醒的问题。”",
+            en: "“I don't think we'll make the third. Can we <span class=\"r1-ac-hl\">move the launch to December tenth</span>? That gives us more time to test it.”"
           }
         },
         {
           avatar: ASSET_BASE + 'media/av-sam.webp?v=v15',
           name: 'Sam',
-          role: { zh: '声纹认领', en: 'Claimed aloud' },
           html: {
-            zh: '“收到，我<span class="r1-ac-hl">周一上午同步新排期</span>。”',
-            en: '“Copy that. I’ll <span class="r1-ac-hl">send the updated schedule Monday morning</span>.”'
+            zh: "“行啊，<span class=\"r1-ac-hl\">周一上午我把新排期发出去</span>。”",
+            en: "“Yeah, that works. I’ll <span class=\"r1-ac-hl\">send the new dates out Monday morning</span>.”"
           }
         }
       ],
@@ -565,19 +567,17 @@
         {
           avatar: ASSET_BASE + 'media/av-sam.webp?v=v15',
           name: 'Sam',
-          role: { zh: '15:04 刚挂 Zoom', en: '15:04 Post-Zoom' },
           html: {
-            zh: '“刚电话里他们客套说再评估，但看 CTO 表情，<span class="r1-ac-hl">他真正怕的是原始录音上传云端</span>。”',
-            en: '“On Zoom they said they need time, but I could tell <span class="r1-ac-hl">the CTO’s real worry is raw audio going to the cloud</span>.”'
+            zh: "“哎，你听出来了吗？他们技术总监问了两遍，<span class=\"r1-ac-hl\">录音会不会传到网上</span>。”",
+            en: "“Did you catch that? Their CTO asked twice if <span class=\"r1-ac-hl\">the audio goes to the cloud</span>.”"
           }
         },
         {
           avatar: ASSET_BASE + 'media/av-maya.webp?v=v15',
           name: 'Maya',
-          role: { zh: '桌边拍板', en: 'Desk pivot' },
           html: {
-            zh: '“下周二直接<span class="r1-ac-hl">演示 Mac 本机原声处理 + 物理静音橙标</span>。”',
-            en: '“Tuesday, <span class="r1-ac-hl">demo local Mac audio plus the physical orange mute switch</span>.”'
+            zh: "“嗯，<span class=\"r1-ac-hl\">周二给她看一下，录音只存在本机</span>。再让她试试静音开关。”",
+            en: "“Yeah. <span class=\"r1-ac-hl\">On Tuesday, let’s show her it stays on the Mac</span>. And let her try the mute switch.”"
           }
         }
       ],
@@ -681,12 +681,19 @@
       dockName: { zh: 'Slack', en: 'Slack' },
       turns: [
         {
+          avatar: ASSET_BASE + 'media/av-sam.webp?v=v15',
+          name: 'Sam',
+          html: {
+            zh: "“等等，<span class=\"r1-ac-hl\">远程那几位同事</span>知道咱们改时间了吗？”",
+            en: "“Hey, did anybody tell <span class=\"r1-ac-hl\">the folks working from home</span>?”"
+          }
+        },
+        {
           avatar: ASSET_BASE + 'media/av-maya.webp?v=v15',
           name: 'Maya',
-          role: { zh: '16:41 白板旁', en: '16:41 Whiteboard' },
           html: {
-            zh: '“上线顺延到 12 月 10 日这事，让 R1 <span class="r1-ac-hl">直接发条简讯给远程同事</span>，别再拉半小时对齐会了。”',
-            en: '“Let R1 <span class="r1-ac-hl">post the Dec 10 launch shift for our remote teammates</span> so we don’t book another 30-minute sync.”'
+            zh: "“哎，还真忘了。我<span class=\"r1-ac-hl\">在群里说一声</span>，<span class=\"r1-ac-hl\">十二月十号上线</span>，就别再开会了。”",
+            en: "“Oh, good catch. I’ll <span class=\"r1-ac-hl\">post it in Slack</span>. We’re launching <span class=\"r1-ac-hl\">December tenth</span>, so we can skip that meeting.”"
           }
         }
       ],
@@ -830,12 +837,19 @@
       dockName: { zh: 'Cursor & Linear', en: 'Cursor & Linear' },
       turns: [
         {
+          avatar: ASSET_BASE + 'media/av-maya.webp?v=v15',
+          name: 'Maya',
+          html: {
+            zh: "“那个<span class=\"r1-ac-hl\">参数改了</span>以后，还有人不小心触发吗？”",
+            en: "“Hey, any more false alarms with <span class=\"r1-ac-hl\">the new settings</span>?”"
+          }
+        },
+        {
           avatar: ASSET_BASE + 'media/av-alex.webp?v=v16',
           name: 'Leo',
-          role: { zh: '17:15 工程工位', en: '17:15 Eng desk' },
           html: {
-            zh: '“把本地声纹门禁<span class="r1-ac-hl">从 0.78 锁到 0.86</span>，全天零误触发。<span class="r1-ac-hl">R1-108 可以直接结单</span>，合进 v1.4.2。”',
-            en: '“Lock the local voiceprint gate from <span class="r1-ac-hl">0.78 to 0.86</span> — zero false triggers all day. <span class="r1-ac-hl">Close R1-108</span> and merge into v1.4.2.”'
+            zh: "“一整天都没了。我从<span class=\"r1-ac-hl\">零点七八调到了零点八六</span>，这个<span class=\"r1-ac-hl\">工单可以关了</span>。”",
+            en: "“Nope, not one all day. I went <span class=\"r1-ac-hl\">from point seven eight to point eight six</span>. We can <span class=\"r1-ac-hl\">close that ticket</span>.”"
           }
         }
       ],
@@ -926,7 +940,7 @@
     }
   ];
 
-  const AUDIO_MANIFEST = {"gmail":{"zh":{"src":"audio/gmail-zh.mp3","duration":6.936,"turns":[{"speaker":"Sam","start":0.0,"end":6.936}],"waveform":[4,4,35,24,34,18,19,14,20,23,25,17,18,4,4,17,17,7,18,23,11,4,4,4,5,23,29,17,4,4,5,31,25,33,26,16,27,9,16,15,15,20,4,4,29,24,9,4,17,16,7,8,10,9,4,4,4,4,4,4,4,4]},"en":{"src":"audio/gmail-en.mp3","duration":7.176,"turns":[{"speaker":"Sam","start":0.0,"end":7.176}],"waveform":[4,4,32,30,25,26,21,30,33,16,15,21,20,21,7,35,14,20,29,28,13,18,18,26,23,13,24,17,23,4,4,7,28,30,21,31,16,11,24,23,27,20,4,19,30,19,32,28,20,20,12,30,19,18,10,20,10,7,8,4,4,4]}},"hubspot":{"zh":{"src":"audio/hubspot-zh.mp3","duration":12.408,"turns":[{"speaker":"Sam","start":0.0,"end":7.47},{"speaker":"Maya","start":7.47,"end":12.408}],"waveform":[4,29,21,21,6,12,14,12,9,11,9,4,17,13,15,26,8,8,4,4,15,22,15,10,11,4,20,11,18,15,7,9,12,4,4,4,4,4,27,35,23,22,32,25,28,12,24,23,22,30,19,24,23,9,27,25,28,23,21,27,4,4]},"en":{"src":"audio/hubspot-en.mp3","duration":10.56,"turns":[{"speaker":"Sam","start":0.0,"end":5.86},{"speaker":"Maya","start":5.86,"end":10.56}],"waveform":[4,25,31,34,26,35,25,13,17,9,4,25,23,19,27,24,16,33,28,34,32,27,17,20,34,30,19,16,19,11,22,16,4,4,5,25,19,11,4,4,27,28,34,30,35,19,29,21,6,22,13,19,14,24,25,15,15,25,15,6,4,4]}},"claude":{"zh":{"src":"audio/claude-zh.mp3","duration":14.62,"turns":[{"speaker":"Maya","start":0.0,"end":7.94},{"speaker":"Leo","start":7.94,"end":14.62}],"waveform":[18,34,27,27,33,20,29,24,24,6,19,26,22,35,27,25,19,20,35,22,24,28,16,6,35,32,28,27,27,28,19,4,4,4,11,21,4,25,16,12,15,15,12,11,11,21,10,12,10,15,9,16,5,18,20,9,12,15,8,8,4,4]},"en":{"src":"audio/claude-en.mp3","duration":12.62,"turns":[{"speaker":"Maya","start":0.0,"end":6.02},{"speaker":"Leo","start":6.02,"end":12.62}],"waveform":[4,24,15,23,25,13,25,8,15,17,15,14,15,15,21,27,16,25,19,16,15,13,22,13,15,16,13,6,4,4,20,27,8,35,26,23,23,23,13,17,25,16,24,27,24,22,31,20,17,32,20,24,21,25,23,31,18,26,20,19,7,4]}},"apple":{"zh":{"src":"audio/apple-zh.mp3","duration":9.96,"turns":[{"speaker":"Leo","start":0.0,"end":9.96}],"waveform":[4,15,18,13,4,35,16,16,13,20,21,15,13,11,12,18,5,4,4,23,28,4,33,32,24,8,25,4,10,18,15,15,12,12,13,15,19,11,13,11,7,4,8,23,10,24,15,7,4,13,16,6,4,30,12,11,14,15,4,4,4,4]},"en":{"src":"audio/apple-en.mp3","duration":9.79,"turns":[{"speaker":"Leo","start":0.0,"end":9.79}],"waveform":[4,24,33,28,25,35,21,23,28,28,34,27,22,24,23,9,4,4,31,24,29,30,32,28,23,26,23,17,25,19,17,28,23,13,19,8,21,21,20,29,30,8,29,26,16,15,19,23,21,8,19,26,21,20,14,25,9,22,22,18,4,4]}},"notion":{"zh":{"src":"audio/notion-zh.mp3","duration":10.056,"turns":[{"speaker":"Maya","start":0.0,"end":7.02},{"speaker":"Sam","start":7.02,"end":10.056}],"waveform":[4,29,21,20,24,27,29,6,24,27,32,27,21,17,24,12,35,23,26,25,27,22,18,21,14,4,26,22,34,23,19,31,4,29,28,19,25,22,18,15,4,4,4,4,22,26,4,4,4,10,30,31,25,16,6,17,15,13,11,14,4,4]},"en":{"src":"audio/notion-en.mp3","duration":9.072,"turns":[{"speaker":"Maya","start":0.0,"end":5.9},{"speaker":"Sam","start":5.9,"end":9.072}],"waveform":[4,7,21,22,17,27,7,20,12,21,24,24,31,11,11,20,22,21,10,4,25,24,25,30,17,16,4,35,26,11,13,21,20,19,18,13,8,4,4,4,4,29,21,16,6,4,4,25,29,25,28,23,22,23,23,16,25,21,13,5,4,4]}},"slack":{"zh":{"src":"audio/slack-zh.mp3","duration":7.99,"turns":[{"speaker":"Maya","start":0.0,"end":7.99}],"waveform":[4,12,32,25,25,35,34,28,34,18,34,31,23,23,24,27,22,20,15,5,5,29,29,32,15,25,23,21,22,20,24,24,16,26,27,32,23,19,19,25,19,22,4,4,26,26,28,27,30,21,15,21,25,16,15,24,26,16,4,4,4,4]},"en":{"src":"audio/slack-en.mp3","duration":7.56,"turns":[{"speaker":"Maya","start":0.0,"end":7.56}],"waveform":[4,4,33,29,13,26,26,12,18,9,20,12,15,13,6,5,5,5,23,32,25,23,20,15,12,8,35,30,18,23,20,8,28,25,18,20,13,17,13,6,5,5,16,21,20,8,26,24,25,23,16,27,17,18,11,13,8,17,9,5,4,4]}},"cursor":{"zh":{"src":"audio/cursor-zh.mp3","duration":9.43,"turns":[{"speaker":"Leo","start":0.0,"end":9.43}],"waveform":[4,29,26,11,17,13,11,9,9,8,9,11,10,11,18,8,13,9,10,15,14,5,4,14,10,15,8,7,8,9,4,4,4,8,35,16,12,4,21,19,20,15,13,12,13,11,15,5,4,13,14,8,13,9,10,10,9,14,5,4,4,4]},"en":{"src":"audio/cursor-en.mp3","duration":12.72,"turns":[{"speaker":"Leo","start":0.0,"end":12.72}],"waveform":[4,28,31,31,30,29,20,18,22,29,22,25,33,20,18,23,24,24,16,30,26,27,12,23,21,8,27,16,21,35,19,13,24,21,21,13,4,4,34,28,33,27,14,32,25,27,20,28,35,21,23,26,23,27,21,21,24,22,22,20,7,4]}}};
+  const AUDIO_MANIFEST = {"hubspot":{"en":{"src":"audio/hubspot-en.mp3","duration":12.045,"turns":[{"speaker":"Sam","start":0,"end":4.709},{"speaker":"Maya","start":4.765,"end":12.045}],"waveform":[19,13,13,13,23,6,5,19,18,13,26,17,22,9,23,10,16,25,23,20,17,12,23,21,10,24,19,6,18,14,20,18,19,6,11,28,16,26,16,20,17,16,19,18,20,17,6,3,5,6,24,17,22,21,15,20,21,20,11,19,12,3]},"zh":{"src":"audio/hubspot-zh.mp3","duration":14.407,"turns":[{"speaker":"Sam","start":0,"end":7.997},{"speaker":"Maya","start":8.053,"end":14.407}],"waveform":[11,6,7,3,10,17,25,16,17,5,6,10,17,20,15,21,18,22,18,20,28,4,7,4,14,18,12,6,16,13,14,19,16,18,14,18,12,3,20,12,8,16,10,4,18,25,18,13,15,14,17,4,15,18,16,14,13,22,21,13,20,3]}},"gmail":{"en":{"src":"audio/gmail-en.mp3","duration":8.81,"turns":[{"speaker":"Maya","start":0,"end":2.567},{"speaker":"Sam","start":2.676,"end":8.81}],"waveform":[6,19,15,8,3,15,13,18,26,19,19,15,17,17,6,17,17,7,3,12,18,5,3,10,19,17,14,18,5,3,15,21,18,8,20,14,3,9,21,16,25,24,19,8,9,3,16,16,20,10,20,17,16,19,28,17,15,13,12,10,6,3]},"zh":{"src":"audio/gmail-zh.mp3","duration":9.016,"turns":[{"speaker":"Maya","start":0,"end":1.83},{"speaker":"Sam","start":1.94,"end":9.016}],"waveform":[7,5,3,19,21,16,13,16,18,8,17,25,8,8,13,16,15,19,19,11,23,16,14,15,13,16,8,3,23,17,11,3,15,11,28,20,23,22,17,18,21,9,4,17,13,11,16,22,11,14,25,14,12,7,3,19,10,8,13,15,12,3]}},"claude":{"en":{"src":"audio/claude-en.mp3","duration":10.143,"turns":[{"speaker":"Maya","start":0,"end":5.46},{"speaker":"Leo","start":5.533,"end":10.143}],"waveform":[13,17,18,16,16,16,17,16,17,20,15,6,16,8,3,4,5,4,19,11,21,19,16,20,16,15,19,12,12,18,10,18,16,6,28,8,22,19,3,10,20,21,18,17,15,14,12,10,12,13,12,12,8,8,19,8,18,12,12,11,10,3]},"zh":{"src":"audio/claude-zh.mp3","duration":8.616,"turns":[{"speaker":"Maya","start":0,"end":3.177},{"speaker":"Leo","start":3.25,"end":8.616}],"waveform":[7,12,17,20,20,12,15,16,6,6,15,20,20,10,14,25,25,16,18,21,16,14,7,12,28,26,8,4,3,17,14,25,14,11,23,12,12,23,13,14,17,17,15,6,5,4,4,18,20,13,23,18,24,20,11,17,11,22,17,11,6,3]}},"notion":{"en":{"src":"audio/notion-en.mp3","duration":11.12,"turns":[{"speaker":"Maya","start":0,"end":6.291},{"speaker":"Sam","start":6.364,"end":11.12}],"waveform":[18,20,12,17,22,18,14,22,19,4,13,23,21,21,22,15,14,16,20,16,18,10,4,6,20,19,22,21,20,19,19,13,18,15,11,9,17,16,3,10,23,3,6,25,17,11,3,15,15,20,20,23,18,28,20,5,8,21,24,20,12,3]},"zh":{"src":"audio/notion-zh.mp3","duration":10.496,"turns":[{"speaker":"Maya","start":0,"end":6.16},{"speaker":"Sam","start":6.233,"end":10.496}],"waveform":[10,18,18,13,18,11,3,26,20,20,20,23,20,22,15,22,20,18,9,3,25,19,22,15,3,17,15,17,22,8,6,15,22,16,20,12,8,16,18,28,17,6,4,4,12,28,22,21,13,21,6,18,14,15,16,16,19,26,20,14,12,3]}},"slack":{"en":{"src":"audio/slack-en.mp3","duration":10.962,"turns":[{"speaker":"Sam","start":0,"end":3.043},{"speaker":"Maya","start":3.152,"end":10.962}],"waveform":[13,22,6,3,14,22,21,17,21,10,22,8,16,15,14,18,16,3,28,18,15,8,16,11,5,5,13,21,17,12,17,19,16,16,4,3,5,5,3,15,25,21,13,16,17,18,20,11,17,9,4,10,24,17,16,16,20,21,17,17,12,3]},"zh":{"src":"audio/slack-zh.mp3","duration":11.69,"turns":[{"speaker":"Sam","start":0,"end":4.723},{"speaker":"Maya","start":4.832,"end":11.69}],"waveform":[13,19,9,4,4,4,24,13,17,20,15,14,20,11,6,3,18,17,15,15,16,18,28,23,21,5,7,4,4,3,11,20,25,17,6,8,16,23,19,27,21,12,3,5,4,5,17,19,18,18,17,16,20,19,6,7,16,19,16,22,15,4]}},"cursor":{"en":{"src":"audio/cursor-en.mp3","duration":9.818,"turns":[{"speaker":"Maya","start":0,"end":3.429},{"speaker":"Leo","start":3.502,"end":9.818}],"waveform":[7,23,10,3,17,22,22,19,26,20,19,17,16,10,22,21,26,18,22,21,17,9,24,28,3,22,19,3,13,20,23,27,22,23,12,3,27,22,22,20,20,24,21,21,9,19,17,3,14,16,11,14,8,4,22,22,27,22,17,15,15,3]},"zh":{"src":"audio/cursor-zh.mp3","duration":10.174,"turns":[{"speaker":"Maya","start":0,"end":4.29},{"speaker":"Leo","start":4.363,"end":10.174}],"waveform":[17,19,15,19,22,17,18,19,23,15,15,5,3,5,5,17,20,23,25,18,21,15,15,19,15,18,10,21,11,23,22,20,13,5,10,18,18,21,14,14,22,25,8,16,24,14,17,12,24,19,5,6,28,17,18,23,12,20,12,14,10,3]}},"apple":{"en":{"src":"audio/apple-en.mp3","duration":6.714,"turns":[{"speaker":"Leo","start":0,"end":6.714}],"waveform":[8,23,23,17,22,22,19,14,18,17,12,17,16,14,14,8,15,14,12,4,3,21,23,3,3,16,18,25,13,28,20,21,19,12,3,3,17,12,16,13,21,21,19,3,3,14,16,16,23,19,4,3,3,19,14,9,16,17,14,7,5,3]},"zh":{"src":"audio/apple-zh.mp3","duration":8.051,"turns":[{"speaker":"Leo","start":0,"end":8.051}],"waveform":[15,19,5,3,10,25,28,20,27,12,25,16,20,14,14,13,15,20,19,24,7,3,3,4,4,21,21,7,4,15,25,16,11,17,18,14,4,15,19,22,25,18,24,18,22,10,24,22,6,8,15,25,12,3,13,22,19,14,21,24,12,3]}}};
 
   const DAY_ORDER = ['hubspot', 'gmail', 'claude', 'notion', 'slack', 'cursor', 'apple'];
 

@@ -187,3 +187,22 @@
 @media (prefers-reduced-motion:reduce) {
   .join *,.join *::before { transition:none !important }
 }
+
+/* Keep the product stack and the pricing column balanced on wide displays. */
+@media (min-width:1920px) {
+  .join { --join-small:max(17px,.72vw); font-size:max(20px,.88vw) }
+  .join-grid { padding-block:min(7vw,6.4svh); column-gap:7vw; row-gap:1.45vw }
+  .join .r1-wl-showcase { width:min(100%,max(710px,30vw)); --lift:max(40px,1.68vw) }
+  .join h2,.join .join-faq h2 { font-size:max(69px,3vw) }
+  .join h3 { font-size:max(53px,2.36vw) }
+  .join .join-offer { font-size:max(26px,1.12vw); margin-block:.7em .25em }
+  .join-faq summary { font-size:max(26px,1.15vw) }
+  .quantity input { height:2em }
+  .quantity button { width:2.1em }
+  .join .r1-wl-dcard-top { font-size:var(--join-small) }
+  .join [data-wl-tone] { width:2em; height:2em }
+  .join [data-wl-tone]::before { width:1.18em }
+  .join .r1-wl-deck-tabs { gap:1.15em }
+  .join .r1-wl-deck-arrows button { width:2em; height:2em }
+  .join .r1-wl-deck-arrows svg { width:.92em; height:.92em }
+}

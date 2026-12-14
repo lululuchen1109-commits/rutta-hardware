@@ -1,26 +1,28 @@
 /* The side-mounted mechanical switch is the only moving part in this chapter. */
 #privacy, #hardware { background:#f8f7f4; color:var(--ink) }
 #privacy { overflow:clip }
+#privacy, #hardware { --gear-width:min(var(--column, 86vw), 175svh) }
 .privacy-scene.shell {
-  position:relative; display:grid; grid-template-columns:43% 1fr; gap:30px 3%;
+  position:relative; display:grid; width:var(--gear-width);
+  grid-template-columns:minmax(0,41fr) minmax(0,56fr); gap:clamp(22px,1.65vw,60px) 3%;
   align-content:center; direction:ltr;
-  padding-block:clamp(56px,5vw,88px) clamp(30px,3vw,54px);
+  padding-block:clamp(40px,6svh,140px) clamp(24px,4svh,92px);
 }
 .privacy-words { align-self:end }
 #privacy-title {
-  font:550 clamp(42px,4.2vw,82px)/1.04 var(--font-display);
+  font:550 clamp(39px,min(3.65vw,6.6svh),154px)/1.04 var(--font-display);
   letter-spacing:-.052em; color:var(--ink); text-wrap:balance;
 }
 .privacy-status {
-  margin-top:clamp(22px,1.9vw,34px); max-width:22em; color:#57564e;
-  font:450 clamp(19px,1.44vw,26px)/1.4 var(--font-display);
+  margin-top:1em; max-width:22em; color:#57564e;
+  font:450 clamp(18px,min(1.42vw,2.55svh),56px)/1.4 var(--font-display);
   letter-spacing:-.022em; text-wrap:pretty;
 }
 .privacy-rule {
-  list-style:none; display:grid; gap:12px; align-self:start;
-  font:450 clamp(15px,1.08vw,20px)/1.5 var(--font-body); color:#383730;
+  list-style:none; display:grid; gap:.7em; align-self:start;
+  font:450 clamp(15px,min(1.12vw,2.1svh),46px)/1.5 var(--font-body); color:#383730;
 }
-.privacy-rule li { display:flex; align-items:flex-start; gap:12px; text-wrap:pretty }
+.privacy-rule li { display:flex; align-items:flex-start; gap:.7em; text-wrap:pretty }
 .privacy-rule svg { width:1.2em; height:1.2em; flex:none; margin-top:.12em }
 :lang(zh) #privacy-title,:lang(ja) #privacy-title,:lang(ko) #privacy-title { line-height:1.2; letter-spacing:-.03em }
 :lang(zh) .privacy-status,:lang(ja) .privacy-status,:lang(ko) .privacy-status { line-height:1.56; letter-spacing:0 }
@@ -28,16 +30,31 @@
 .privacy-scene .device-switch {
   --throw:0;
   position:relative; grid-column:2; grid-row:1/3; align-self:center;
-  display:block; width:58vw; touch-action:pan-y; cursor:grab;
+  display:block; width:100%; min-width:0; aspect-ratio:100/64; isolation:isolate; touch-action:pan-y; cursor:grab;
   user-select:none; -webkit-user-select:none; color:var(--ink);
 }
+/* The mounted view and magnified control show the same physical state. */
+.device-switch::before, .device-switch::after {
+  content:""; position:absolute; inset:0 0 auto 14%; aspect-ratio:16/9;
+  background:center/cover no-repeat url(../media/privacy-r1-mute.webp);
+  border-radius:clamp(16px,1.55vw,64px); z-index:-1;
+}
+.device-switch::after { background-image:url(../media/privacy-r1-ready.webp); opacity:0 }
+.device-switch[aria-pressed=false]::after { opacity:1 }
 .device-switch[aria-pressed=false] { --throw:1 }
 .device-switch:active { cursor:grabbing }
 .device-switch:focus-visible { outline:0 }
 .device-switch:focus-visible .device-hint { outline:2px solid #783b1e; outline-offset:4px }
 .device-macro {
-  position:relative; display:block; width:100%;
-  filter:drop-shadow(0 18px 18px #3c34221f);
+  /* Preserve the 2400 × 1200 photo geometry and the script’s 224 px throw. */
+  position:absolute; display:block; width:100%; aspect-ratio:2;
+  top:22%; left:-29%; clip-path:ellipse(19.5% 39% at 50.64% 56%);
+  background:#f8f7f4;
+}
+.device-macro::after {
+  content:""; position:absolute; width:39.3%; aspect-ratio:1; top:56%; left:50.64%;
+  transform:translate(-50%,-50%); border-radius:50%;
+  box-shadow:inset 0 0 0 clamp(3px,.36vw,16px) #f8f7f4; pointer-events:none;
 }
 .device-macro img { display:block; width:100%; height:auto; pointer-events:none }
 .device-macro .device-grip {
@@ -58,9 +75,11 @@
 }
 .device-switch[aria-pressed=false] .device-led { opacity:1 }
 .device-hint {
-  position:relative; display:flex; width:max-content; margin:12px auto 0; padding-block:12px;
-  align-items:center; gap:12px; color:var(--ink); font:500 clamp(14px,1.12vw,19px)/1.3 var(--font-body);
+  position:absolute; display:flex; width:max-content; max-width:52%;
+  top:87%; left:66%; transform:translate(-50%,-50%); padding-block:.55em;
+  align-items:center; gap:.7em; color:var(--ink); font:500 clamp(14px,min(1.12vw,2.1svh),46px)/1.3 var(--font-body);
 }
+.device-hint svg { width:2em; height:1em; flex:none }
 .device-switch[aria-pressed=false] .device-hint { flex-direction:row-reverse }
 .device-switch[aria-pressed=false] .device-hint svg { transform:rotate(180deg) }
 @media(prefers-reduced-motion:no-preference) {
@@ -76,12 +95,12 @@
   .privacy-status { margin-top:16px; font-size:18px }
   #privacy-title { font-size:clamp(34px,7vw,48px) }
   .privacy-rule {font-size:14px; gap:10px}
-  .privacy-scene .device-switch { width:106vw; align-self:flex-start; margin-left:-4vw }
-  .device-hint { margin-top:4px; margin-left:43vw; transform:translateX(-50%) }
+  .privacy-scene .device-switch { max-width:570px }
+  .device-hint { font-size:14px }
 }
-@media(max-width:550px) {
-  .privacy-scene .device-switch { width:120vw; margin-left:-5vw }
-  .device-hint { margin-left:50vw }
+@media(max-width:420px) {
+  .device-hint { font-size:13px; gap:6px; left:70% }
+  .device-hint svg { width:1.6em }
 }
 @media(prefers-reduced-motion:reduce) {
   .device-macro .device-grip, .device-led { transition:none }
@@ -90,12 +109,12 @@
 #hardware { --device-rule:1px solid #d9d8d2; padding-bottom:clamp(24px,3vw,44px) }
 #hardware summary {
   display:flex; align-items:center; justify-content:center; gap:16px;
-  width:min(86vw,1240px); margin-inline:auto;
-  padding:24px 0; list-style:none; cursor:pointer; border-top:var(--device-rule);
-  font-weight:500; font-size:clamp(15px,1.12vw,18px);
+  width:var(--gear-width); margin-inline:auto;
+  padding:1.2em 0; list-style:none; cursor:pointer; border-top:var(--device-rule);
+  font-weight:500; font-size:clamp(15px,min(1.12vw,2.1svh),46px);
 }
 #hardware summary::-webkit-details-marker { display:none }
-#hardware summary svg { flex:none; transition:transform .35s var(--ease) }
+#hardware summary svg { width:1em; height:1em; flex:none; transition:transform .35s var(--ease) }
 #hardware[open] summary svg { transform:rotate(45deg) }
 .device-details { max-width:1240px }
 .device-head {
@@ -195,4 +214,11 @@
 @media(prefers-reduced-motion:no-preference) {
   .device-panel, #specs, .device-details { animation:device-in .4s var(--ease) }
   @keyframes device-in { from { opacity:.45; transform:translateY(6px) } }
+}
+
+@media(min-width:1800px) {
+  #hardware .device-details {
+    /* Scale the open instrument views together on dense external displays. */
+    zoom:clamp(1, min(100vw / 1800px, 100svh / 940px), 2.5);
+  }
 }

@@ -25,7 +25,7 @@
    const zh=isZh(), item=getCase(id);
    recording=AUDIO_MANIFEST[id][zh?'zh':'en'];
    $('.actions .length').textContent=formatTime(AUDIO_MANIFEST.hubspot[zh?'zh':'en'].duration);
-   audio.src='assets/'+recording.src+'?v=sales1';
+   audio.src='assets/'+recording.src+'?v=desk2';
    $('#waveform').innerHTML=recording.waveform.map(h=>'<i style="height:'+h+'px"></i>').join('');
    $('#audio-error').textContent='';
    const pair=headings[id];

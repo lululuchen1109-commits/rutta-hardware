@@ -471,3 +471,61 @@ html:has(dialog[open]){overflow:hidden}
  .hero-copy p:lang(en) br{display:none}
  .hero-copy p:lang(en){text-wrap:balance}
 }
+
+/* Size each scene to the available screen height. */
+@media (min-width:1250px) {
+  :root { --bar:clamp(70px,min(5.4vw,9.2svh),4.5vw + 26px) }
+  #team { padding-block:min(5.5vw,7svh) }
+  .story-head { margin-bottom:min(2em,4.25svh) }
+  .rail { --gap:min(1.08vw,42px); --rail-room:calc(var(--column) - 3 * var(--gap)) }
+  .moment { width:calc(var(--rail-room)*.193); height:clamp(391px,min(41vw,65svh),calc(var(--column)*.43)) }
+  .moment:has([aria-expanded=true]) { width:calc(var(--rail-room)*.421) }
+  .moment-place,.expand-mark { top:1.35vw; font-size:clamp(15px,1vw,46px) }
+  .moment-place { inset-inline-start:1.35vw }
+  .expand-mark { inset-inline-end:1.1vw }
+  .moment-body { inset-inline:1.35vw; bottom:1.4vw }
+  .moment-body blockquote { font-size:clamp(17px,1.13vw,54px) }
+  .expand[aria-expanded=true] + .moment-body blockquote { font-size:clamp(24px,min(1.83vw,4.4svh),80px) }
+  .moment-body button { margin-top:1.12em; font-size:clamp(14px,.92vw,42px) }
+  #apps { padding-top:min(6.2vw,8svh) }
+  .examples { margin-top:min(3vw,4svh); scroll-margin-top:0 }
+  .example { padding-block:min(3vw,4svh) min(4.2vw,6svh); row-gap:min(2.6vw,4svh) }
+}
+@media (min-width:1250px) and (min-aspect-ratio:2/1) {
+  #apps { padding-top:5svh }
+  .editorial h2 { font-size:2.75vw }
+  .editorial p { margin-top:.58em }
+  .examples { margin-top:2.45svh }
+  .examples button { padding-block:.78em }
+  .example { row-gap:2.6svh; padding-top:3svh }
+  #case-title { font-size:2.35vw; margin-block:.28em .23em }
+  #case-title:is(:lang(zh),:lang(ja),:lang(ko)) { font-size:2.1vw }
+  .lead { line-height:1.48 }
+  .transport { margin-block:2.45svh 2svh }
+  #voices { gap:1.7svh }
+  #desktop .r1-ac-right-inner { padding:1.52vw }
+  .all-link { font-size:max(16px,.94vw) }
+}
+@media (min-width:2040px) and (min-aspect-ratio:2/1) {
+  #desktop .r1-app { zoom:1.21 }
+  #desktop[data-case="slack"] .r1-app { zoom:1.1 }
+}
+@media (min-width:2800px) and (min-aspect-ratio:2/1) {
+  #desktop .r1-app { zoom:1.48 }
+  #desktop[data-case="slack"] .r1-app { zoom:1.32 }
+}
+@media (min-width:3300px) and (min-aspect-ratio:2/1) {
+  #desktop .r1-app { zoom:1.78 }
+  #desktop[data-case="slack"] .r1-app { zoom:1.62 }
+}
+@media (min-width:4100px) and (min-aspect-ratio:2/1) {
+  #desktop .r1-app { zoom:2.25 }
+  #desktop[data-case="slack"] .r1-app { zoom:2.15 }
+}
+@media (min-width:1250px) and (max-height:820px) {
+  .example { padding-top:3svh }
+  #case-title { font-size:2.9vw; margin-block:.42em .35em }
+  .transport { margin-block:2.6svh }
+  #desktop .r1-ac-right-inner { padding:2svh }
+  #desktop[data-case="slack"] .r1-app { zoom:.87 }
+}
