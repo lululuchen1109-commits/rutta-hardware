@@ -98,8 +98,10 @@
   });
 
   /* 4. Official Calibrated Draggable Physical Mute Switch (Screen 3 Stage) */
-  const swSection = document.getElementById('switch');
+    const swSection = document.getElementById('switch');
   if (swSection) {
+    const pvSection = document.getElementById('privacy');
+    const pvTitle = pvSection?.querySelector('[data-switch-title]');
     const photo = swSection.querySelector('.rb-switch-still');
     const handle = swSection.querySelector('.rb-switch-handle');
     const callout = handle?.querySelector('.rb-switch-callout span');
@@ -133,9 +135,11 @@
       if (mode !== 'mute') beforeMute = mode;
       if (swSection.dataset.state === mode) return;
       swSection.dataset.state = mode;
+      if (pvSection) pvSection.dataset.switchState = mode;
       if (photo) photo.src = source(mode);
       const muted = mode === 'mute';
       handle?.setAttribute('aria-checked', String(muted));
+      SET(pvTitle, 'v6.pv.h2.' + mode);
       SET(callout, muted ? 'v6.sw.drag.muted' : 'v6.sw.drag.live');
       SET(badge, 'v6.sw.badge.' + mode);
       SET(dbReadout, 'v6.sw.db.' + mode);
@@ -349,8 +353,25 @@
     });
   });
 
-  /* 8. Craft Workbench (4 Mac Finishes + 3D View) */
+  /* 8. Progressive Hardware Drawer + Craft Workbench (4 Finishes · 1:1 CAD · 3D · Specs) */
+  const hwDrawer = document.querySelector('[data-hw-drawer]');
+  const hwToggle = hwDrawer?.querySelector('[data-hw-toggle]');
+  const hwBody = document.getElementById('v6-hw-drawer-body');
   const wb = document.querySelector('[data-workbench]');
+
+  function setHardwareDrawer(open) {
+    if (!hwToggle || !hwBody) return;
+    hwToggle.setAttribute('aria-expanded', String(open));
+    hwBody.hidden = !open;
+    if (open) {
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+    }
+  }
+  hwToggle?.addEventListener('click', () => {
+    const next = hwToggle.getAttribute('aria-expanded') !== 'true';
+    setHardwareDrawer(next);
+  });
+
   if (wb) {
     const tabs = [...wb.querySelectorAll('[data-wb-tab]')];
     const panels = [...wb.querySelectorAll('[data-wb-panel]')];
@@ -359,9 +380,17 @@
       wb.dataset.wbActive = name;
       tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.wbTab === name)));
       panels.forEach(p => { p.hidden = p.dataset.wbPanel !== name; });
+      if (name === 'explore') {
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+      }
     }
     tabs.forEach(t => t.addEventListener('click', () => openWorkbenchTab(t.dataset.wbTab)));
     window.ruttaOpenHardwareTab = openWorkbenchTab;
+    window.ruttaOpenHardwareDrawer = tabName => {
+      setHardwareDrawer(true);
+      if (tabName) openWorkbenchTab(tabName);
+      if (tabName === 'explore') document.getElementById('hw-tab-explore')?.click();
+    };
 
     const finPhoto = document.getElementById('r1-finish-image');
     const finLabel = document.getElementById('r1-finish-name');
@@ -377,6 +406,109 @@
       });
     });
   }
+
+  /* 8b. Interactive Dual-App Review Card ("One change. Two updates.") + Inline Whiteboard Clip */
+  document.querySelectorAll('[data-dual-sync]').forEach(card => {
+    const confirmBtn = card.querySelector('[data-dual-confirm]');
+    const privateBtn = card.querySelector('[data-dual-private]');
+    const undoBtn = card.querySelector('[data-dual-undo]');
+    const stateBadge = card.querySelector('[data-dual-state-badge]');
+    const tagNotion = card.querySelector('[data-dual-tag-notion]');
+    const tagSlack = card.querySelector('[data-dual-tag-slack]');
+    const foot = card.querySelector('[data-dual-foot]');
+
+    function applyDualStatus(status) {
+      card.dataset.status = status;
+      const resolved = status !== 'pending';
+      if (confirmBtn) confirmBtn.hidden = resolved;
+      if (privateBtn) privateBtn.hidden = resolved;
+      if (undoBtn) undoBtn.hidden = !resolved;
+      SET(stateBadge, 'v6.dual.st.' + status);
+      SET(tagNotion, 'v6.dual.n.' + status);
+      SET(tagSlack, 'v6.dual.s.' + status);
+      SET(foot, 'v6.dual.foot.' + status);
+    }
+
+    confirmBtn?.addEventListener('click', () => applyDualStatus('confirmed'));
+    privateBtn?.addEventListener('click', () => applyDualStatus('private'));
+    undoBtn?.addEventListener('click', () => applyDualStatus('pending'));
+
+    const playBtn = card.querySelector('[data-mini-audio]');
+    if (playBtn) {
+      const ico = playBtn.querySelector('.v6-dual-play-ico');
+      const timeEl = playBtn.querySelector('[data-mini-time]');
+      const labelEl = playBtn.querySelector('[data-mini-label]');
+      const clipId = playBtn.dataset.miniAudio || 'notion';
+      let miniAudio = null;
+
+      function fmtSec(s) {
+        const sec = Math.max(0, Math.round(s || 0));
+        return `0:${sec < 10 ? '0' : ''}${sec}`;
+      }
+      function stopMini() {
+        if (miniAudio) {
+          miniAudio.pause();
+          miniAudio.currentTime = 0;
+        }
+        playBtn.classList.remove('is-playing');
+        playBtn.setAttribute('aria-pressed', 'false');
+        if (ico) ico.textContent = '▶';
+        SET(labelEl, 'v6.dual.play');
+        if (timeEl) timeEl.textContent = '0:10';
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (miniAudio && !miniAudio.paused) {
+          stopMini();
+          return;
+        }
+        const lang = (document.documentElement.lang || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+        const src = `${ASSET_BASE}audio/${clipId}-${lang}.mp3?v=v6i`;
+        if (!miniAudio || !miniAudio.src.includes(`${clipId}-${lang}.mp3`)) {
+          miniAudio?.pause();
+          miniAudio = new Audio(src);
+          miniAudio.addEventListener('timeupdate', () => {
+            if (timeEl) timeEl.textContent = fmtSec(miniAudio.currentTime);
+          });
+          miniAudio.addEventListener('ended', stopMini);
+        }
+        miniAudio.play().then(() => {
+          playBtn.classList.add('is-playing');
+          playBtn.setAttribute('aria-pressed', 'true');
+          if (ico) ico.textContent = '❚❚';
+          SET(labelEl, 'v6.dual.playing');
+        }).catch(() => {});
+      });
+      document.addEventListener('ruttalang', stopMini);
+    }
+  });
+
+  /* 8c. Copy Waitlist Form Link Utility */
+  document.querySelectorAll('[data-copy-form-link]').forEach(btn => {
+    const label = btn.querySelector('span');
+    let resetTimer = null;
+    btn.addEventListener('click', async () => {
+      const url = new URL(location.href);
+      url.hash = '#waitlist';
+      try {
+        await navigator.clipboard.writeText(url.href);
+      } catch {
+        const tmp = document.createElement('input');
+        tmp.value = url.href;
+        document.body.append(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+      }
+      btn.classList.add('is-copied');
+      SET(label, 'v6.wl.copied');
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        btn.classList.remove('is-copied');
+        SET(label, 'v6.wl.copy');
+      }, 2200);
+    });
+  });
 
   /* 9. Waitlist 3-Card Metallic Deck + Live 4-Finish Sync */
   document.querySelectorAll('[data-wl-showcase]').forEach(box => {
@@ -439,14 +571,14 @@
   });
 
   /* 10. Specs Opener, 3D Tab Opener & Privacy Dialog */
-  document.querySelectorAll('[data-open-specs]').forEach(a => a.addEventListener('click', () => {
-    const specs = document.getElementById('specs');
-    if (specs) specs.open = true;
+  document.querySelectorAll('[data-open-specs]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (typeof window.ruttaOpenHardwareDrawer === 'function') window.ruttaOpenHardwareDrawer('specs');
+    document.getElementById('hardware')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
   document.querySelectorAll('[data-open-3d]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    if (typeof window.ruttaOpenHardwareTab === 'function') window.ruttaOpenHardwareTab('explore');
-    document.getElementById('hw-tab-explore')?.click();
+    if (typeof window.ruttaOpenHardwareDrawer === 'function') window.ruttaOpenHardwareDrawer('explore');
     document.getElementById('hardware')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
   const dialog = document.getElementById('privacy-dialog');
