@@ -104,6 +104,7 @@
     const handle = swSection.querySelector('.rb-switch-handle');
     const callout = handle?.querySelector('.rb-switch-callout span');
     const badge = swSection.querySelector('[data-switch-badge]');
+    const dbReadout = swSection.querySelector('[data-switch-db]');
     const reading = swSection.querySelector('.rb-switch-reading');
     const choices = [...swSection.querySelectorAll('[data-mode]')];
     const shot = swSection.querySelector('.rb-switch-shot');
@@ -137,6 +138,7 @@
       handle?.setAttribute('aria-checked', String(muted));
       SET(callout, muted ? 'v6.sw.drag.muted' : 'v6.sw.drag.live');
       SET(badge, 'v6.sw.badge.' + mode);
+      SET(dbReadout, 'v6.sw.db.' + mode);
       SET(reading, 'v5.pv.cap.' + mode);
       choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     }
