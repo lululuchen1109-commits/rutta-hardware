@@ -7,6 +7,7 @@
   const menu = document.getElementById('shortcuts');
   const examples = document.getElementById('examples');
   let currentAudio, currentLink;
+  const detachTraces = [];
 
   function addPlayer(article, clip) {
     const btn = article.querySelector('.listen');
@@ -52,6 +53,7 @@
     currentAudio?.pause();
     const zh = isZh();
     menu.replaceChildren();
+    detachTraces.splice(0).forEach(detach => detach());
     examples.replaceChildren();
     DAY_ORDER.forEach(id => {
       const c = getCase(id);
@@ -80,6 +82,7 @@
         '<div dir="ltr" class="screen" lang="' + (zh ? 'zh-CN' : 'en') + '">' + buildRightColumn(c, zh) + '</div>';
       examples.append(article);
       addPlayer(article, clip);
+      detachTraces.push(R1.attachTrace(article, id, clip));
     });
     document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
     followScroll();

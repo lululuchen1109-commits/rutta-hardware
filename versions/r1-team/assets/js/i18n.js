@@ -16,7 +16,7 @@
   };
   const SUPPORTED = Object.keys(LOCALES);
   const SESSION_KEY = 'rutta_region';
-  const PACK_VER = 'friday1';
+  const PACK_VER = 'flow1';
 
   const EN_BASE = {
     'v5.pv.cap.mute': 'Top light off · Orange physical marker visible — mic circuit cut at hardware level.',
@@ -41,15 +41,6 @@
     'ex.ports': 'One pinhole faces the palm rest; a second sits mid-side 15.5 mm away — a 15.7 mm dual-mic baseline.',
     'ex.plug': 'The USB-C plug draws power from your Mac and carries audio back through the same connection.',
     'ex.mute': 'Slide the switch to mute. An orange mark appears in the track so you can see its position.',
-    'lead.invalid': "Enter a valid email address.",
-    'lead.sent': "Thanks. We’ll get back to you by email.",
-    'lead.error': "We couldn’t submit your details. Please try again.",
-    'lead.copied': "Copied",
-    'lead.subject': "Rutta Bar R1 team inquiry",
-    'lead.greeting': "Hi, I’d like to learn how our team could use Rutta Bar R1.",
-    'lead.sending': "Sending…",
-    'lead.saved': "Saved on this Mac. No email was sent.",
-    'lead.local': "This local preview saves your details on this Mac only.",
     'sh.copied': 'Link copied ✓',
     'vis.ui.w.assign': 'Assign',
     'vis.ui.w.assigned': 'Assigned'

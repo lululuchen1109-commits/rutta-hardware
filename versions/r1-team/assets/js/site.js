@@ -19,7 +19,9 @@
  let selected=DAY_ORDER.includes(initial)?initial:'hubspot', recording, frame;
  const headings={hubspot:['title','intro'],gmail:['gm','gmi'],claude:['cl','cli'],notion:['nt','nti'],slack:['sl','sli'],cursor:['cu','cui'],apple:['ap','api']};
  const formatTime=s=>'0:'+String(Math.round(s)).padStart(2,'0');
+ let detachTrace;
  function render(id){
+   detachTrace?.();
    audio.pause();
    selected=id;
    const zh=isZh(), item=getCase(id);
@@ -42,6 +44,7 @@
    const desk=$('#desktop');
    desk.dataset.case=id;
    desk.innerHTML=buildRightColumn(item,zh);
+   detachTrace=R1.attachTrace($('#example'),id,recording);
    // The app window is an illustration, not a second set of controls.
    desk.querySelectorAll('a,button,input').forEach(node=>{node.tabIndex=-1;node.setAttribute('inert','')});
    update();
@@ -58,7 +61,6 @@
    play.setAttribute('aria-label',t(on?'d.pause':done?'d.again':'d.play'));
    const index=recording.turns.findIndex(({start,end})=>now>=start&&now<end);
    $$('.speaker').forEach((el,i)=>el.classList.toggle('speaking',i===index&&on));
-   $$('.hs-bullets li',$('#desktop')).forEach((el,i)=>el.classList.toggle('highlight',i===index&&on));
  }
  function tick(){
    cancelAnimationFrame(frame);
@@ -200,11 +202,16 @@
  });
  const meetingClips={"en":{"src":"audio/meeting-en.mp3","duration":9.761,"turns":[{"speaker":"Maya","start":0,"end":5.831},{"speaker":"Sam","start":5.887,"end":7.868},{"speaker":"Maya","start":7.908,"end":9.761}],"waveform":[18,10,27,15,17,21,25,26,12,22,23,19,16,22,23,17,5,6,21,26,23,14,24,22,20,19,14,14,22,17,13,9,19,21,17,21,18,6,14,26,8,5,18,24,28,17,13,22,19,18,14,27,20,5,6,16,27,16,20,19,13,3]},"zh":{"src":"audio/meeting-zh.mp3","duration":8.861,"turns":[{"speaker":"Maya","start":0,"end":4.031},{"speaker":"Sam","start":4.087,"end":7.405},{"speaker":"Maya","start":7.445,"end":8.861}],"waveform":[9,18,16,16,19,17,15,20,20,16,12,3,5,8,17,19,13,23,21,9,24,20,19,19,14,25,17,21,7,18,24,26,3,4,4,4,3,16,19,24,28,20,16,15,20,20,17,5,9,15,24,12,21,12,4,5,23,24,15,19,7,3]}};
  const excerpt=$('#sync-audio'), listen=$('#sync-play'), range=$('.sync-track input');
+ const meeting=$('#sync .sync-stage');
+ const lines=$$('.sync-line',meeting);
  let clip;
  function updateClip(){
    const duration=excerpt.duration||clip.duration;
    const elapsed=excerpt.currentTime;
    const fraction=elapsed/duration;
+   const now=excerpt.paused ? -1 : clip.turns.findIndex(turn=>elapsed>=turn.start && elapsed<turn.end);
+   meeting.dataset.cue=now<0 ? '' : now===0 ? '1' : '2';
+   lines.forEach((line,i)=>line.setAttribute('aria-current',String(i===now)));
    range.value=100*fraction;
    range.setAttribute('aria-valuetext',formatTime(elapsed)+' / '+formatTime(duration));
    $('.sync-time').textContent=formatTime(excerpt.ended?duration:duration-elapsed);
@@ -232,13 +239,17 @@
  excerpt.onplay=excerpt.onpause=excerpt.onended=setTransport;
  excerpt.ontimeupdate=excerpt.onseeked=excerpt.onloadedmetadata=updateClip;
  range.oninput=()=>{excerpt.currentTime=Number(range.value)*(excerpt.duration||clip.duration)/100;updateClip()};
- listen.onclick=()=>{
-   if(!excerpt.paused)return excerpt.pause();
+ function playMeeting(start){
+   if(!clip)return;
+   if(start==null&&!excerpt.paused)return excerpt.pause();
    $('.sync-error').hidden=true;
    if(excerpt.error)excerpt.load();
-   if(excerpt.currentTime>=excerpt.duration)excerpt.currentTime=0;
+   if(start!=null)excerpt.currentTime=start;
+   else if(excerpt.currentTime>=excerpt.duration)excerpt.currentTime=0;
    excerpt.play().catch(err=>{if(err.name!=='AbortError')$('.sync-error').hidden=false});
- };
+ }
+ listen.onclick=()=>playMeeting();
+ lines.forEach((line,i)=>line.onclick=()=>playMeeting(clip?.turns[i].start));
  document.addEventListener('ruttalang',setClip);
  let first=true;
  document.addEventListener('ruttalang',()=>{

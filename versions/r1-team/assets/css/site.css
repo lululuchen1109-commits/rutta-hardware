@@ -394,10 +394,6 @@ html:has(dialog[open]){overflow:hidden}
 .sync-photo{object-fit:cover;object-position:49% 44%}
 .sync-scene:after{content:'';background:linear-gradient(180deg,transparent 28%,#16140e33 48%,#17130eaf 73%,#17130ef5)}
 .sync-scene figcaption{padding:2.15em 2.45em;width:100%;color:#fff}
-.sync-scene blockquote{font:515 1.86em/1.22 var(--font-display);letter-spacing:-.026em;text-wrap:balance;max-width:21em;text-shadow:0 1px 6px #0003}
-.sync-scene blockquote:lang(ar){letter-spacing:normal}
-.sync-scene blockquote:before{content:open-quote}
-.sync-scene blockquote:after{content:close-quote}
 .sync-player,#sync-play,.sync-wave,.sync-status,.sync-label,.sync-dates,.sync-diff,.sync-message,.undo{display:flex;align-items:center}
 .sync-player{gap:1.1em;margin-top:1.2em;font-size:.86em}
 #sync-play{gap:.8em;line-height:1.3;font-weight:540;text-align:start;max-width:58%}
@@ -455,7 +451,6 @@ html:has(dialog[open]){overflow:hidden}
  .sync-heading h2{font-size:clamp(28px,7vw,40px)}
  .sync-heading p{margin-top:.72em;font-size:1em}
  .sync-scene{min-height:min(69vw,390px)}
- .sync-scene blockquote{font-size:clamp(21px,5.52vw,30px)}
  .sync-scene figcaption,.proposal{padding:1.25em}
  .sync-player{margin-top:.8em;gap:.8em}
  .sync-stage{border-radius:1.1em}
@@ -585,7 +580,6 @@ html:has(dialog[open]){overflow:hidden}
 }
 /* Team meeting preview */
 #sync .sync-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);background:#f3f2ef}
-#sync .sync-scene blockquote{font-size:1.63em;line-height:1.32}
 #sync .proposal{min-width:0;gap:.8em;padding:1.55em 1.8em 1.25em;justify-content:center;font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 .meeting-paper{position:relative;background:#fff;color:#37352f;border:1px solid #e3e2df;border-radius:.82em;box-shadow:0 3px 9px #231d1510;transition:box-shadow .18s,border-color .18s;font-size:.94em}
 .meeting-paper:is(:hover,:focus-within){border-color:#aaa8a3;box-shadow:0 4px 16px #1c140d18}
@@ -664,7 +658,6 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media (max-width:890px){
  #sync .sync-stage{grid-template-columns:100%}
- #sync .sync-scene blockquote{font-size:clamp(19px,5vw,26px)}
  #sync .proposal{padding:1em;gap:.8em}
 }
 @media (max-width:720px){
@@ -694,7 +687,6 @@ html:has(dialog[open]){overflow:hidden}
  .meeting-footer button{font-size:.85em}
  .meet-bottom .return-review{margin-inline-start:auto}
 }
-#sync .sync-scene blockquote:lang(zh){line-height:1.45;text-wrap:pretty}
 .meeting-paper .nt-toolbar>span:not(.nt-go),.meet-document .nt-toolbar>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meeting-paper .nt-toolbar>.nt-go{flex-shrink:0}
 .meeting-paper .nt-toolbar>.nt-path{min-width:0}
@@ -705,4 +697,81 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:520px){
  .meeting-paper .nt-toolbar>.nt-go{flex-shrink:1}
  .meet-document .nt-title{font-size:1.5em}
+}
+
+/* Match the two spoken details to the calendar fields and announcement. */
+#sync .sync-scene:after{
+  background:linear-gradient(180deg,transparent 22%,#1c191226 37%,#17140faf 57%,#17140fee 83%,#17140ff5);
+}
+#sync .sync-scene figcaption{padding:1.7em 1.95em}
+#sync .sync-lines{display:grid;gap:.4em}
+#sync .sync-line{
+  display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:.55em;text-align:start;
+  align-items:baseline;line-height:1.62;font-weight:480;color:white;font-size:1.02em;
+  text-shadow:0 1px 5px #0007;padding-block:.18em;border-radius:.32em;
+}
+#sync .sync-line b{font-size:.85em;font-weight:560;color:#fffc}
+#sync .sync-line[aria-current=true] b{color:#fff}
+#sync .sync-line[aria-current=true] b:before{
+  content:'';display:inline-block;border-radius:50%;width:.44em;height:.44em;
+  margin-inline-end:.28em;background:#ffb677;vertical-align:.18em;
+}
+#sync .sync-line span{text-wrap:pretty}
+#sync [data-point]{
+  --accent:#934900;--tint:#ffdfad;--foreground:#66380e;
+  background:var(--tint);color:var(--foreground);text-shadow:none;position:relative;
+  display:inline-flex;align-items:center;gap:.32em;padding:.08em .38em .08em .23em;
+  border-radius:.32em;line-height:1.32;font-weight:560;white-space:nowrap;
+  vertical-align:baseline;transition:box-shadow .18s;
+}
+#sync [data-point="2"]{--accent:#285990;--tint:#d5e9ff;--foreground:#174775}
+#sync [data-point]:before{
+  content:attr(data-point);display:grid;place-items:center;border-radius:50%;
+  background:var(--accent);color:white;width:1.44em;height:1.44em;
+  font:630 .75em/1 var(--font-body);flex:none;align-self:center;
+}
+#sync .sl-new p{line-height:1.76;text-wrap:pretty}
+#sync .sl-new [data-point]{font-size:.97em}
+#sync .meeting-paper .nt-agenda{display:none}
+#sync .meeting-paper .nt-fields{row-gap:.78em}
+#sync .meeting-paper .nt-content{padding-block:1.15em 1.35em}
+#sync .meeting-paper .nt-title{margin-bottom:.82em}
+#sync .sync-stage[data-cue="1"] [data-point="1"],
+#sync .sync-stage[data-cue="2"] [data-point="2"],
+#sync .sync-stage[data-cue=""]:has(.sync-line[data-turn="0"]:hover) [data-point="1"],
+#sync .sync-stage[data-cue=""]:has(.sync-line:not([data-turn="0"]):hover) [data-point="2"]{
+  box-shadow:0 0 0 1.5px var(--accent),0 0 0 3px var(--tint);
+}
+#sync .proposal[data-state=keep] .nt-diff mark{display:none}
+#sync .proposal[data-state=approve] .nt-diff mark:after{content:'✓';font-size:.92em}
+@media(max-width:1140px){
+  #sync .sync-scene figcaption{padding:1.4em}
+  #sync .sync-line{font-size:.96em}
+}
+@media(max-width:890px){
+  #sync .sync-scene{min-height:0}
+  #sync .sync-scene figcaption{padding:clamp(145px,40vw,252px) 1.2em 1.2em}
+  #sync .sync-scene:after{background:linear-gradient(180deg,transparent 11%,#17140f40 23%,#17140fcc 45%,#17140ff5 90%)}
+  #sync .sync-photo{object-position:50% 20%}
+  #sync .sync-lines{gap:.2em}
+  #sync .sync-line{font-size:.94em;line-height:1.55;min-height:2.2em}
+  #sync .sync-line b{font-size:.82em}
+}
+@media(max-width:480px){
+  #sync .meeting-paper .nt-toolbar>[data-i18n="meet.page"]{white-space:normal;line-height:1.25}
+  #sync .meeting-paper .nt-fields{grid-template-columns:25% minmax(0,1fr);row-gap:.68em}
+  #sync .meeting-paper .nt-content{padding-block:.94em 1em}
+  #sync .sl-new p{font-size:1.01em}
+  #sync .sync-line{font-size:.92em;grid-template-columns:2.98em minmax(0,1fr)}
+  #sync .sync-line[aria-current=true] b:before{display:none}
+  #sync .sync-line[aria-current=true] b{text-decoration:underline;text-underline-offset:.29em}
+}
+
+.hero-copy h1[lang=en] {white-space:nowrap;letter-spacing:-.049em}
+@media (max-width:720px) {
+  .hero-copy h1[lang=en] {font-size:min(9.65vw,51px)}
+  .end .shell {gap:14px;flex-wrap:wrap}
+  .end .wordmark {font-size:17px;gap:7px}
+  .end .wordmark img {width:17px}
+  .end .shell>span {order:3;width:100%}
 }

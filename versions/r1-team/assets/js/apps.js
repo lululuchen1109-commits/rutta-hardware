@@ -122,10 +122,10 @@
                     <span>${zh ? '已读取项目知识库 · 12-07_定位讨论.md（10:15 + 14:20）' : 'Read Project knowledge · 12-07_Positioning.md (10:15 + 14:20)'}</span>
                   </div>
                   <div class="cl-prose">
-                    <p>${zh ? '已结合 14:20 工位结论与 10:15 个人思路，建议放弃复杂后台演示，改用两层结构：' : 'Combining your 14:20 desk alignment with the 10:15 solo note, skip dashboard demos and structure the page in two layers:'}</p>
+                    <p>${zh ? '把你和 Maya 刚聊的内容放到首屏，接着用早上的例子展开。' : 'Here’s a two-part outline based on your conversation with Maya and this morning’s notes.'}</p>
                     <ol>
-                      <li>${zh ? '<strong>首屏直给硬件定位：</strong>Mac 侧插静默在线，说完直接落进每天用的 App。' : '<strong>Lead with presence:</strong> Seated flush on Mac, landing real output in daily apps.'}</li>
-                      <li>${zh ? '<strong>7 款经典 App 实景：</strong>按个人私有（Claude / Gmail / Apple）与团队协作分组呈现。' : '<strong>7 classic app scenes:</strong> Split clearly by Personal (Claude / Gmail / Apple) vs. Team.'}</li>
+                      <li><mark data-result="1">${zh ? '先展示会后写好的邮件' : 'Open with the follow-up email'}</mark> ${zh ? '让访客对照原话和邮件草稿。' : 'Show the original conversation next to the draft.'}</li>
+                      <li><mark data-result="2">${zh ? '再放七个实际例子' : 'Show all seven examples'}</mark> ${zh ? '每个例子都能试听，再查看应用里的变化。' : 'Pair each clip with the change it suggests in an app.'}</li>
                     </ol>
                   </div>
                   <div class="cl-actions" aria-hidden="true">
@@ -188,22 +188,22 @@
       id: 'gmail',
       scope: 'personal',
       backdrop: ASSET_BASE + 'media/vision-05-weekly.webp',
-      dockName: { zh: 'Gmail & 日历', en: 'Gmail & Cal' },
+      dockName: { zh: 'Gmail & 日历', en: 'Gmail & Calendar' },
       turns: [
         {
           avatar: ASSET_BASE + 'media/av-maya.webp?v=v15',
           name: 'Maya',
           html: {
-            zh: "“哎，给<span class=\"r1-ac-hl\">莎拉</span>的报价发了吗？”",
-            en: "“Hey, did <span class=\"r1-ac-hl\">Sarah</span> ever get that quote?”"
+            zh: "“哎，给<span class=\"r1-ac-hl\">莎拉的报价</span>发了吗？”",
+            en: "“Hey, did <span class=\"r1-ac-hl\">Sarah ever get that quote</span>?”"
           }
         },
         {
           avatar: ASSET_BASE + 'media/av-sam.webp?v=v15',
           name: 'Sam',
           html: {
-            zh: "“我<span class=\"r1-ac-hl\">今晚发</span>，十台对吧？对了，再约一下艾利克斯，<span class=\"r1-ac-hl\">下周二下午三点看原型</span>。”",
-            en: "“Oh, I’ll <span class=\"r1-ac-hl\">send it tonight</span>. Ten units, right? And I’ll <span class=\"r1-ac-hl\">grab Alex Tuesday at three</span> to go over the prototype.”"
+            zh: "“我今晚发，<span class=\"r1-ac-hl\">十台</span>对吧？对了，再约一下艾利克斯，<span class=\"r1-ac-hl\">下周二下午三点看原型</span>。”",
+            en: "“Oh, I’ll send it tonight. <span class=\"r1-ac-hl\">Ten units</span>, right? And I’ll grab <span class=\"r1-ac-hl\">Alex Tuesday at three</span> to go over the prototype.”"
           }
         }
       ],
@@ -250,20 +250,19 @@
                   </div>
                   <div class="gm-field">
                     <span class="gm-flabel">${zh ? '收件人' : 'To'}</span>
-                    <span class="gm-chip"><i>S</i>Sarah Chen &lt;sarah@acmecorp.com&gt;</span>
+                    <span class="gm-chip"><i>S</i>Sarah Chen &lt;sarah@acme.co&gt;</span>
                   </div>
                   <div class="gm-field">
                     <span class="gm-flabel">${zh ? '主题' : 'Subject'}</span>
-                    <strong class="gm-subj">${zh ? 'Rutta Bar R1 · 10 台设备与 10 人订阅报价' : 'Rutta Bar R1 · Quote for 10 devices and 10 seats'}</strong>
+                    <strong class="gm-subj">R1 · <mark data-result="1">${zh ? '10 台设备报价' : 'Quote for 10 devices'}</mark></strong>
                   </div>
                   <div class="gm-editor">
                     <p>${zh ? 'Hi Sarah，' : 'Hi Sarah,'}</p>
-                    <p>${zh ? '按我们讨论的配置，费用如下。' : 'Here’s the quote we discussed.'}</p>
-                    <ul>
-                      <li>${zh ? '硬件　10 台 × $79 = $790（一次性）' : 'Hardware · 10 × $79 = $790 once'}</li>
-                      <li>${zh ? '软件　10 人 × $30 = $300 / 月' : 'Software · 10 × $30 = $300/month'}</li>
-                    </ul>
-                    <p>${zh ? '如果设备数量或人数有变化，我可以调整报价。' : 'I can update the quote if the device or seat count changes.'}</p>
+                    <p>${zh ? '这是我们聊过的 10 台 R1 的报价，明细见附件。' : 'I’ve attached the quote for the ten R1s we discussed.'}</p>
+                    <p>${zh ? '数量如果有变化，我可以再调整。' : 'Let me know if you’d like me to adjust the quantity.'}</p>
+                      <p>Sam</p>
+                      <div class="quote-pdf">${UI.clip} R1-Quote-Sarah.pdf</div>
+
                   </div>
                   <div class="gm-sheet-foot">
                     <div class="gm-foot-l">
@@ -300,7 +299,7 @@
                     <time>15:00</time>
                     <div class="gm-ev gm-ev--hold">
                       <strong>${zh ? '与 Alex 过新版原型' : 'Prototype w/ Alex'}</strong>
-                      <span>${zh ? '15:00 – 15:30 · 待确认' : '15:00 – 15:30 · Hold'}</span>
+                      <span><mark data-result="2">${zh ? '周二 15:00' : 'Tue 3 PM'}</mark> · ${zh ? '待确认' : 'Hold'}</span>
                     </div>
                   </div>
                   <div class="gm-cal-row">
@@ -378,7 +377,7 @@
                   <div class="an-date">${zh ? '2026年12月7日 09:42' : 'December 7, 2026 at 09:42'}</div>
                   <h4>${zh ? '开盖唤醒 Wi-Fi 重传优化' : 'Lid-Wake Wi-Fi Retry Cap'}</h4>
                   <p>${zh ? '后台重传撞上 60s 固定退避窗口，导致休眠唤醒后短暂掉线。调整为阶梯重试上限：' : 'Background retry hit the 60s fixed backoff window on wake. Move to stepped backoff:'}</p>
-                  <div class="an-code">retryBackoff: [3s, 7s, 15s]</div>
+                  <div class="an-code">retryBackoff: <mark data-result="2">[3s, 7s, 15s]</mark></div>
                   <ul class="an-checks">
                     <li><i class="an-chk-empty"></i><span>${zh ? '下午跑完 20 次合盖唤醒压测后合并' : 'Run 20x lid-wake stress pass this afternoon'}</span></li>
                     <li class="is-done"><i class="an-chk-done">✓</i><span>${zh ? '保持正常在线心跳策略不变' : 'Keep steady-state heartbeat unchanged'}</span></li>
@@ -412,9 +411,9 @@
                 <div class="ar-row">
                   <span class="ar-ring" aria-hidden="true"></span>
                   <div class="ar-row-body">
-                    <strong>${zh ? '续费 rutta-dev 测试域名' : 'Renew rutta-dev test domain'}</strong>
+                    <strong><mark data-result="1">${zh ? '续费开发域名' : 'Renew dev domain'}</mark></strong>
                     <small class="ar-sub">${zh ? '由 R1 本机 09:42 语音创建' : 'Captured locally by R1 · 09:42'}</small>
-                    <span class="ar-due">${UI.cal}${zh ? '周五 18:00' : 'Fri 6:00 PM'}</span>
+                    <span class="ar-due">${UI.cal}${zh ? '周五前' : 'By Friday'}</span>
                   </div>
                 </div>
                 <div class="ar-done-sec">${zh ? '已完成 (1)' : 'Completed (1)'}</div>
@@ -464,7 +463,7 @@
               </div>
               <div class="nt-ws">
                 <span class="nt-ws-badge">R</span>
-                <strong>Rutta Team</strong>
+                <strong>Studio Team</strong>
               </div>
               <ul class="nt-core">
                 <li>${UI.search}<span>${zh ? '搜索' : 'Search'}</span></li>
@@ -523,13 +522,13 @@
                   <tbody>
                     <tr class="is-edited">
                       <td><strong>${zh ? 'R1 公开上线里程碑' : 'R1 Public Launch'}</strong></td>
-                      <td><span class="nt-del">${zh ? '12/03' : 'Dec 3'}</span><span class="nt-new">${zh ? '12 月 10 日' : 'Dec 10'}</span></td>
+                      <td><span class="nt-del">${zh ? '12/03' : 'Dec 3'}</span> <mark data-result="1">${zh ? '12 月 10 日' : 'Dec 10'}</mark></td>
                       <td><span class="nt-person"><img src="${ASSET_BASE}media/av-maya.webp?v=v15" width="36" height="36" alt="Maya">Maya</span></td>
-                      <td><span class="nt-tag nt-tag--amber"><i></i>${zh ? '已顺延' : 'Shifted'}</span></td>
+                      <td><span class="nt-tag nt-tag--amber"><i></i>${zh ? '待确认' : 'Proposed'}</span></td>
                     </tr>
                     <tr>
-                      <td>${zh ? '周一上午同步最新排期' : 'Share new date Monday morning'}</td>
-                      <td>${zh ? '周一 10:00' : 'Mon 10:00'}</td>
+                      <td><mark data-result="2">${zh ? '同步最新排期' : 'Share new schedule'}</mark></td>
+                      <td>${zh ? '周一上午' : 'Mon AM'}</td>
                       <td><span class="nt-person"><img src="${ASSET_BASE}media/av-sam.webp?v=v15" width="36" height="36" alt="Sam">Sam</span></td>
                       <td><span class="nt-tag nt-tag--blue"><i></i>${zh ? '待同步' : 'To do'}</span></td>
                     </tr>
@@ -551,7 +550,7 @@
 
                 <div class="nt-callout">
                   <span class="nt-callout-ico">R</span>
-                  <div><strong>${zh ? 'R1 原位更新出处：' : 'R1 provenance:'}</strong> ${zh ? '周二 16:40 白板讨论 · Maya & Sam 已确认（原因：预留 1 周休眠回归测试）' : 'Tue 16:40 whiteboard · Confirmed by Maya & Sam (+1 week QA buffer)'}</div>
+                  <div><strong>R1</strong> · ${zh ? '根据 Maya 和 Sam 的讨论拟定，确认后更新。' : 'Suggested from Maya and Sam’s discussion. Awaiting review.'}</div>
                 </div>
               </div>
             </div>
@@ -644,13 +643,13 @@
                     <div class="hs-card-head">
                       <span class="hs-card-type">▾ ${UI.note}<strong>${zh ? '备注 · 会后讨论' : 'Note · After the call'}</strong></span>
                       <span class="hs-card-meta">
-                        <span class="hs-pin">Pinned</span>
+                        <span class="hs-pin">${zh ? '草稿' : 'Draft'}</span>
                         <time>15:04</time>
                       </span>
                     </div>
                     <ul class="hs-bullets">
-                      <li><strong>${zh ? '客户顾虑：' : 'Concern:'}</strong> ${zh ? 'CTO 担心原始录音会上传到云端。' : 'The CTO is worried about raw audio leaving the Mac.'}</li>
-                      <li><strong>${zh ? '策略调整：' : 'Strategy:'}</strong> ${zh ? '周二演示 Mac 本机处理和实体静音开关。' : 'Show local processing and the mute switch on Tuesday.'}</li>
+                      <li><mark data-result="1">${zh ? '录音会上传云端吗？' : 'Does audio leave the Mac?'}</mark> ${zh ? '客户的技术总监问了两次。' : 'The CTO asked twice.'}</li>
+                      <li><mark data-result="2">${zh ? '周二演示本机存储' : 'Tuesday demo of local storage'}</mark> ${zh ? '请她试试实体静音开关。' : 'Let her try the mute switch.'}</li>
                     </ul>
                     <div class="hs-card-foot">
                       <span>${zh ? '已关联：' : 'Associated:'} <a aria-disabled="true">Acme Corp</a> · <a aria-disabled="true">Sarah Chen</a></span>
@@ -684,16 +683,16 @@
           avatar: ASSET_BASE + 'media/av-sam.webp?v=v15',
           name: 'Sam',
           html: {
-            zh: "“等等，<span class=\"r1-ac-hl\">远程那几位同事</span>知道咱们改时间了吗？”",
-            en: "“Hey, did anybody tell <span class=\"r1-ac-hl\">the folks working from home</span>?”"
+            zh: "“等等，远程那几位同事知道咱们改时间了吗？”",
+            en: "“Hey, did anybody tell the folks working from home?”"
           }
         },
         {
           avatar: ASSET_BASE + 'media/av-maya.webp?v=v15',
           name: 'Maya',
           html: {
-            zh: "“哎，还真忘了。我<span class=\"r1-ac-hl\">在群里说一声</span>，<span class=\"r1-ac-hl\">十二月十号上线</span>，就别再开会了。”",
-            en: "“Oh, good catch. I’ll <span class=\"r1-ac-hl\">post it in Slack</span>. We’re launching <span class=\"r1-ac-hl\">December tenth</span>, so we can skip that meeting.”"
+            zh: "“哎，还真忘了。我在群里说一声，<span class=\"r1-ac-hl\">十二月十号上线</span>，就<span class=\"r1-ac-hl\">别再开会了</span>。”",
+            en: "“Oh, good catch. I’ll post it in Slack. We’re launching <span class=\"r1-ac-hl\">December tenth</span>, so we can <span class=\"r1-ac-hl\">skip that meeting</span>.”"
           }
         }
       ],
@@ -706,7 +705,7 @@
                 <span class="sl-hist">←</span>
                 <span class="sl-hist">→</span>
               </div>
-              <div class="sl-search">${UI.search}<span>${zh ? '搜索 Rutta Team' : 'Search Rutta Team'}</span></div>
+              <div class="sl-search">${UI.search}<span>${zh ? '搜索 Studio Team' : 'Search Studio Team'}</span></div>
               <div class="sl-tb-r">?</div>
             </div>
 
@@ -725,7 +724,7 @@
 
               <aside class="sl-sidebar" aria-hidden="true">
                 <div class="sl-sb-head">
-                  <strong>Rutta Team ▾</strong>
+                  <strong>Studio Team ▾</strong>
                   <span class="sl-sb-new">${UI.compose}</span>
                 </div>
                 <ul class="sl-sb-quick">
@@ -780,46 +779,19 @@
                   <div class="sl-divider" aria-hidden="true"><span>${zh ? '今天' : 'Today'}</span></div>
 
                   <div class="sl-msg">
-                    <span class="sl-bot-av">R</span>
-                    <div class="sl-msg-body">
-                      <div class="sl-mhead">
-                        <strong>Rutta Bar R1</strong>
-                        <span class="sl-app-badge">APP</span>
-                        <time>16:42</time>
-                      </div>
-                      <p>${zh ? '白板 2 分钟排期变更（Maya · Leo · Sam 已确认）：' : '2-min whiteboard schedule update (confirmed by Maya, Leo & Sam):'}</p>
-                      <div class="sl-block">
-                        <div><strong>${zh ? '结论：' : 'Decision:'}</strong> ${zh ? 'Q4 上线顺延至 12 月 10 日（原 12/03），留出 1 周回归测试。' : 'Q4 launch moved to Dec 10 (was Dec 3) for 1 extra QA week.'}</div>
-                        <div><strong>${zh ? '跟进：' : 'Next:'}</strong> ${zh ? 'Sam 周一上午同步新排期。Notion 排期与 3 条任务已顺延。' : 'Sam shares the new schedule Monday morning. Notion and 3 tasks updated.'}</div>
-                        <div><strong>${zh ? '出处：' : 'Source:'}</strong> <span class="sl-link">Notion · Q4 Launch Roadmap ↗</span> · ${zh ? '原声留当事人本机' : 'Raw audio kept local'}</div>
-                      </div>
-                      <div class="sl-reacts">
-                        <span class="sl-react is-me">👀 3</span>
-                        <span class="sl-react">✅ 2</span>
-                        <span class="sl-saved-note">${zh ? '免开 30 分钟对齐会' : 'Saved 30-min sync'}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="sl-msg">
                     <img class="sl-av" src="${ASSET_BASE}media/av-alex.webp?v=v16" width="64" height="64" alt="Alex">
                     <div class="sl-msg-body">
-                      <div class="sl-mhead"><strong>Alex</strong><time>16:44</time></div>
-                      <p>${zh ? '收到，我远程直接按 12 月 10 日更新发布稿，不用再拉会了 👍' : 'Got it — updating launch copy for Dec 10 from remote, no sync needed 👍'}</p>
-                      <div class="sl-thread-link">
-                        <img src="${ASSET_BASE}media/av-maya.webp?v=v15" width="24" height="24" alt="">
-                        <strong>${zh ? '1 条回复' : '1 reply'}</strong>
-                        <span>${zh ? '今天 16:45' : 'Last reply today at 16:45'}</span>
-                      </div>
-                    </div>
-                  </div>
+                      <div class="sl-mhead"><strong>Alex</strong><time>16:40</time></div>
+                        <p>${zh ? '我今天在家办公，最后定在哪天上线了？' : 'I’m working from home today. Did we settle on a launch date?'}</p>
+                        </div></div>
+
                 </div>
 
-                <div class="sl-composer" aria-hidden="true">
+                <div class="sl-composer">
                   <div class="sl-comp-fmt">
                     <b>B</b><i>I</i><s>S</s><span class="sl-sep"></span>${UI.link}<span class="sl-code-tag">&lt;/&gt;</span>
                   </div>
-                  <div class="sl-comp-in">${zh ? '发消息给 #product' : 'Message #product'}</div>
+                  <div class="sl-comp-in"><strong>${zh ? '草稿 · #product' : 'Draft · #product'}</strong><p>${zh ? '和远程的同事说一声，我们定在' : 'Quick update for everyone working from home. We’re launching on '}<mark data-result="1">${zh ? '12 月 10 日上线' : 'December 10'}</mark>${zh ? '。这次' : ' so we can '}<mark data-result="2">${zh ? '不用再开同步会了' : 'skip the sync'}</mark>${zh ? '。' : '.'}</p></div>
                   <div class="sl-comp-foot">
                     <div class="sl-comp-l"><span>+</span><span>Aa</span><span>@</span></div>
                     <span class="sl-send-pill">${UI.send}</span>
@@ -840,8 +812,8 @@
           avatar: ASSET_BASE + 'media/av-maya.webp?v=v15',
           name: 'Maya',
           html: {
-            zh: "“那个<span class=\"r1-ac-hl\">参数改了</span>以后，还有人不小心触发吗？”",
-            en: "“Hey, any more false alarms with <span class=\"r1-ac-hl\">the new settings</span>?”"
+            zh: "“那个参数改了以后，还有人不小心触发吗？”",
+            en: "“Hey, any more false alarms with the new settings?”"
           }
         },
         {
@@ -878,7 +850,7 @@
                     <div class="cu-ln"><i>13</i><span><em class="c-kw">export const</em> <em class="c-var">DISCARD_UNMATCHED_IN_RAM</em> = <em class="c-bool">true</em>;</span></div>
                     <div class="cu-ln"><i>14</i><span><em class="c-kw">export const</em> <em class="c-var">DUAL_MIC_BASELINE_MM</em> = <em class="c-num">15.7</em>;</span></div>
                     <div class="cu-ln cu-ln--del"><i>15</i><span>- <em class="c-kw">export const</em> <em class="c-var">VOICEPRINT_GATE</em> = <em class="c-num">0.78</em>;</span></div>
-                    <div class="cu-ln cu-ln--add"><i>16</i><span>+ <em class="c-kw">export const</em> <em class="c-var">VOICEPRINT_GATE</em> = <em class="c-num">0.86</em>; <em class="c-com">// Leo · 17:15</em></span></div>
+                    <div class="cu-ln cu-ln--add"><i>16</i><span>+ <em class="c-kw">export const</em> <em class="c-var">VOICEPRINT_GATE</em> = <mark data-result="1">0.86</mark>; <em class="c-com">// Leo · 17:15</em></span></div>
                     <div class="cu-diff-bar" aria-hidden="true">
                       <span class="cu-accept">Accept ⌘Y</span>
                       <span class="cu-reject">Reject ⌘N</span>
@@ -911,27 +883,27 @@
 
               <div class="cu-statusbar" aria-hidden="true">
                 <div class="cu-sb-l">${UI.branch}<span>main*</span><span>✓ 0</span></div>
-                <div class="cu-sb-r"><span>TypeScript</span><span class="cu-mcp-ok"><i></i>R1 MCP · 12ms</span></div>
+                <div class="cu-sb-r"><span>TypeScript</span><span class="cu-mcp-ok"><i></i>R1 MCP</span></div>
               </div>
             </div>
 
             <div class="r1-app r1-app--linear">
               <div class="ln-head" aria-hidden="true">
-                <span class="ln-crumb">${BRAND_SVGS.linear}<span>Rutta Hardware</span><i>›</i><strong>Firmware v1.4.2</strong></span>
-                <span class="ln-sync">${zh ? '由 R1 语音自动结单 · 17:16' : 'Auto-closed via R1 · 17:16'}</span>
+                <span class="ln-crumb">${BRAND_SVGS.linear}<span>R1 Hardware</span><i>›</i><strong>Firmware v1.4.2</strong></span>
+                <span class="ln-sync">${zh ? 'R1 建议 · 17:16' : 'R1 suggestion · 17:16'}</span>
               </div>
               <div class="ln-row">
                 <div class="ln-row-l">
                   <span class="ln-pri" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="ln-id">R1-108</span>
                   <span class="ln-done-ico" aria-hidden="true">✓</span>
-                  <strong class="ln-title">${zh ? '固件 v1.4.2 声纹门禁阈值锁定 (0.86)' : 'Firmware v1.4.2 Voiceprint Gate Lock (0.86)'}</strong>
+                  <strong class="ln-title">${zh ? '减少声纹误触发' : 'Reduce false activations'}</strong>
                 </div>
                 <div class="ln-row-r">
                   <span class="ln-pill"><i style="background:#818CF8"></i>Firmware</span>
                   <span class="ln-pill">v1.4.2</span>
                   <img class="ln-av" src="${ASSET_BASE}media/av-alex.webp?v=v16" width="32" height="32" alt="Leo">
-                  <span class="ln-status">Done</span>
+                  <span class="ln-status"><mark data-result="2">${zh ? '关闭工单' : 'Close issue'}</mark></span>
                 </div>
               </div>
             </div>

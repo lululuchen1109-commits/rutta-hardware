@@ -139,3 +139,18 @@ article:focus{outline:none}
   .quote { margin-block:.8em; line-height:1.45 }
   .r1-ac-right-inner { padding:min(2vw,3svh) }
 }
+
+.tagline {font-size:16px;color:var(--muted);font-weight:550;letter-spacing:-.01em;margin-bottom:12px}
+body>footer {flex-wrap:wrap;gap:14px}
+body>footer strong {margin-inline-end:auto}
+@media(max-width:720px){
+  .wordmark {font-size:18px;gap:6px;white-space:nowrap}
+  .wordmark img {width:17px;height:auto}
+  body>header .back {display:none}
+  body>footer strong {width:100%}
+}
+@media(max-width:370px){
+  body>header.shell {width:calc(100% - 26px);gap:8px}
+  .wordmark {font-size:15px}
+  .apply {padding-inline:10px}
+}
