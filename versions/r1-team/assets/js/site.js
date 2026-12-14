@@ -175,7 +175,7 @@
    render(selected);
    $('.seek input').setAttribute('aria-label',t('d.seek'));
    if(first){
-     if(location.hash==='#waitlist') history.replaceState(history.state,'',location.pathname+location.search+'#buy');
+     if(['#waitlist','#buy','#pricing'].includes(location.hash)) history.replaceState(history.state,'',location.pathname+location.search+'#contact');
      const target=location.hash?document.getElementById(location.hash.slice(1)):initial&&buttons;
      if(target)target.scrollIntoView({behavior:'instant'});
    }

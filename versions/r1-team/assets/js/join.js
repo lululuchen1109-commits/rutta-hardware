@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const root = document.getElementById('buy');
+  const root = document.getElementById('contact');
   if (!root) return;
   const find = selector => root.querySelector(selector);
   const all = selector => [...root.querySelectorAll(selector)];
@@ -62,7 +62,6 @@
     find('[data-wl-photo]').src = showcase.dataset.finishPrefix + finish + '.webp';
     tones.forEach(tone => tone.setAttribute('aria-pressed', String(tone === button)));
     copy(find('[data-wl-label]'), 'finish.' + finish, button.getAttribute('aria-label'));
-    refreshQuote();
   }
   tones.forEach(tone => tone.addEventListener('click', () => selectFinish(tone)));
   document.addEventListener('ruttafinish', event => {
@@ -79,86 +78,119 @@
     tones.forEach(tone => tone.setAttribute('aria-label', translate('finish.' + tone.dataset.wlTone)));
   });
 
-  // Compute the hardware and software charges separately. Only the visitor
-  // can send a message, using the mail client of their choice.
-  const unitPrice = 79;
-  const seatPrice = 30;
-  const devices = find('#devices');
-  const people = find('#people');
-  const mail = find('.sales-contact');
-  const recipient = mail.href;
-  const copyOrder = find('#copy-order');
-  const copyLabel = copyOrder.querySelector('span');
-  const order = find('#order-text');
-  const error = find('#sale-error');
-  const amount = n => '$' + n.toLocaleString('en-US');
-  const text = key => window.ruttaT('buy.' + key);
-  let resetTimer;
+  if (selected) selectFinish(selected);
 
-  function refreshQuote() {
-    clearTimeout(resetTimer);
-    copyLabel.textContent = text('copy');
-    order.hidden = true;
-    let valid = true;
-    for (const input of [devices, people]) {
-      const n = input.valueAsNumber;
-      const ok = input.validity.valid && Number.isSafeInteger(n * unitPrice) && /^\d+$/.test(input.value);
-      valid = valid && ok;
-      input.setAttribute('aria-invalid', String(!ok));
-      const minus = input.previousElementSibling;
-      const plus = input.nextElementSibling;
-      minus.disabled = !ok || n <= 1;
-      minus.setAttribute('aria-label', text('minus') + ' ' + text(input.id));
-      plus.setAttribute('aria-label', text('plus') + ' ' + text(input.id));
-    }
-    const hardware = valid ? amount(devices.valueAsNumber * unitPrice) : '—';
-    const software = valid ? amount(people.valueAsNumber * seatPrice) : '—';
-    find('#once').textContent = hardware;
-    find('#monthly').textContent = software;
-    copyOrder.disabled = !valid;
-    error.hidden = valid;
-    mail.setAttribute('aria-disabled', String(!valid));
-    if (!valid) {
-      order.value = '';
-      mail.removeAttribute('href');
+  const form = find('#lead-form');
+  const submit = form.querySelector('[type=submit]');
+  const email = form.elements.email;
+  const error = find('#contact-error');
+  const result = find('.contact-response');
+  const status = find('#contact-status');
+  const draft = find('.draft-actions');
+  const draftText = find('#draft-text');
+  const open = find('#open-draft');
+  const copyButton = find('#copy-draft');
+  const t = key => window.ruttaT('lead.' + key);
+  const label = (element, key) => copy(element, 'lead.' + key, t(key));
+  const local = ['127.0.0.1:4891','127.0.0.1:4892'].includes(location.host);
+  // Static previews have no intake service. Let the visitor review and send the message.
+  const endpoint = local ? '/__r1/contact' : form.dataset.endpoint;
+  const hint = find('#contact-route');
+  if (local) { label(hint,'local'); hint.nextElementSibling.hidden = true; }
+  else if (endpoint) hint.hidden = true;
+  let requestId, copying;
+  submit.disabled = false;
+
+  function compose() {
+    const lines = [t('greeting'), '', t('email') + '  ' + email.value.trim()];
+    const size = form.elements.teamSize.selectedOptions[0];
+    if (size.value) lines.push(t('team') + '  ' + size.textContent);
+    if (form.elements.notes.value.trim()) lines.push('',form.elements.notes.value.trim());
+    const body = lines.join('\r\n');
+    draftText.value = body;
+    open.href = 'mailto:bar@rutta.io?subject=' + encodeURIComponent(t('subject')) + '&body=' + encodeURIComponent(body);
+  }
+  document.addEventListener('ruttalang', () => {
+    if (!draft.hidden) compose();
+  });
+  form.addEventListener('input', () => {
+    requestId = null;
+    error.hidden = true;
+    email.removeAttribute('aria-invalid');
+  });
+  function report(key) {
+    label(error,key);
+    error.hidden = false;
+  }
+  function showResult(key) {
+    form.hidden = true;
+    result.hidden = false;
+    label(status,key);
+    status.focus();
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled || form.hidden) return;
+    error.hidden = true;
+    if (!email.validity.valid || !/^[^\s@]{1,64}@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      email.setAttribute('aria-invalid','true');
+      report('invalid');
+      email.focus();
       return;
     }
-    const body = [
-      text('greeting'), '',
-      window.ruttaT('finish.' + showcase.dataset.finish),
-      text('devices') + ' × ' + devices.value,
-      text('people') + ' × ' + people.value,
-      text('once') + '  ' + hardware,
-      text('monthly') + '  ' + software
-    ].join('\r\n');
-    order.value = body;
-    mail.href = recipient + '?subject=' + encodeURIComponent(text('subject')) + '&body=' + encodeURIComponent(body);
-  }
-
-  for (const input of [devices, people]) {
-    input.addEventListener('input', refreshQuote);
-    input.parentElement.querySelectorAll('[data-step]').forEach(button => {
-      button.addEventListener('click', () => {
-        input.value = Math.max(1, (Math.floor(input.valueAsNumber) || 0) + Number(button.dataset.step));
-        refreshQuote();
-      });
-    });
-  }
-  copyOrder.addEventListener('click', async () => {
-    const message = order.value;
+    if (!endpoint) {
+      compose();
+      draft.hidden = false;
+      showResult('draft');
+      open.click();
+      return;
+    }
+    requestId = requestId || crypto.randomUUID();
+    const payload = {
+      leadId:requestId, type:'contact', product:'Rutta Bar R1',
+      email:email.value.trim(), teamSize:form.elements.teamSize.value,
+      notes:form.elements.notes.value.trim(), locale:document.documentElement.lang
+    };
+    const timer = new AbortController();
+    const timeout = setTimeout(() => timer.abort(), 12000);
+    for (const field of form.elements) field.disabled = true;
+    label(submit.querySelector('span'),'sending');
     try {
-      await navigator.clipboard.writeText(message);
-      if (message !== order.value) return;
-      copyLabel.textContent = text('copied');
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => { copyLabel.textContent = text('copy'); }, 2200);
+      const res = await fetch(endpoint, {
+        method:'POST', credentials:'omit', redirect:'error', signal:timer.signal,
+        headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify(payload)
+      });
+      const receipt = await res.json();
+      if (!res.ok || receipt.received !== true) throw new Error('Unconfirmed receipt');
+      form.reset();
+      requestId = null;
+      showResult(local ? 'saved' : 'sent');
     } catch {
-      order.hidden = false;
-      order.focus();
-      order.select();
+      report('error');
+    } finally {
+      clearTimeout(timeout);
+      for (const field of form.elements) field.disabled = false;
+      label(submit.querySelector('span'),'submit');
     }
   });
-  document.addEventListener('ruttalang', refreshQuote);
-  if (selected) selectFinish(selected);
-  else refreshQuote();
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(draftText.value);
+      label(copyButton,'copied');
+      clearTimeout(copying);
+      copying = setTimeout(() => label(copyButton,'copy'),2000);
+    } catch {
+      draftText.hidden = false;
+      draftText.focus();
+      draftText.select();
+    }
+  });
+  find('#edit-contact').addEventListener('click', () => {
+    result.hidden = draft.hidden = draftText.hidden = true;
+    draftText.value = '';
+    open.removeAttribute('href');
+    form.hidden = false;
+    email.focus();
+  });
 })();
