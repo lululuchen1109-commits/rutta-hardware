@@ -757,8 +757,8 @@ html:has(dialog[open]){overflow:hidden}
   #sync .meeting-paper .nt-content{padding-block:.94em 1em}
   #sync .sl-new p{font-size:1.01em}
   #sync .sync-line{font-size:.92em;grid-template-columns:2.98em minmax(0,1fr)}
-  #sync .sync-line[aria-current=true] b:before{display:none}
-  #sync .sync-line[aria-current=true] b{text-decoration:underline;text-underline-offset:.29em}
+  #sync .sync-line[aria-current=true] b{position:relative}
+  #sync .sync-line[aria-current=true] b:before{position:absolute;inset-inline-start:-.76em;top:calc(50% - .22em)}
 }
 
 .hero-copy .model {white-space:nowrap}

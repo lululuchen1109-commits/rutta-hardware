@@ -58,7 +58,7 @@
       signal.show(button,[ordered(n)],n,animate);
     }
     for (const button of buttons) {
-      button.addEventListener('pointerenter',e=>{ if (e.pointerType === 'mouse') select(button) });
+      button.addEventListener('pointerenter',e=>{ if (e.pointerType === 'mouse' && audio.paused) select(button,true) });
       button.onfocus = () => select(button);
       button.onclick = () => {
         select(button,true);

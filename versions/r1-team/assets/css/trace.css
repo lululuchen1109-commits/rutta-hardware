@@ -1,10 +1,10 @@
 /* Keep each fragment readable when it wraps inside a transcript or an app field. */
 #example, #examples article { position:relative }
 .trace-source, [data-result] {
-  --tint:#ffdfad; --ink-trace:#66380e; --dot:#934900; --stroke:#c68239;
+  --tint:#ffdfad; --ink-trace:#66380e; --dot:#934900;
 }
 .trace-source[data-point="2"], [data-result="2"] {
-  --tint:#d5e9ff; --ink-trace:#174775; --dot:#285990; --stroke:#6592bf;
+  --tint:#d5e9ff; --ink-trace:#174775; --dot:#285990;
 }
 .trace-source, .r1-app mark[data-result] {
   display:inline; vertical-align:baseline; font:inherit; line-height:inherit;
@@ -26,7 +26,7 @@
 }
 [data-result]:before { content:attr(data-result) }
 .trace-source:hover, .trace-source[aria-pressed=true], .r1-app mark.is-linked {
-  background:var(--tint); box-shadow:inset 0 -1.5px var(--stroke);
+  background:var(--tint); box-shadow:0 0 .5em rgb(var(--wire-rgb)/.14);
 }
 .trace-source:focus-visible{outline:2px solid var(--dot);outline-offset:2px}
 #voices:has(.trace-source) .speaker p, .quote:has(.trace-source) p {line-height:1.9;text-wrap:pretty}
@@ -49,8 +49,8 @@
 .r1-app .gm-chip i {flex-shrink:0}
 
 /* The sound wave and the document fields share the same active cue. */
-[data-signal="1"] {--wire-a:#ffb039;--wire-b:#f06528;--wire-light:#ffe196;--wire-rgb:249 128 39}
-[data-signal="2"] {--wire-a:#3dc4ff;--wire-b:#536cf4;--wire-light:#abf9ff;--wire-rgb:60 141 255}
+[data-signal="1"] {--wire-a:#ffb039;--wire-b:#f06528;--wire-light:#ffe196;--wire-rgb:249 128 39;--pulse-fill:#ffb537}
+[data-signal="2"] {--wire-a:#3dc4ff;--wire-b:#536cf4;--wire-light:#abf9ff;--wire-rgb:60 141 255;--pulse-fill:#7ac8ff}
 .signal {position:absolute;inset:0;pointer-events:none;direction:ltr;z-index:1;overflow:clip}
 .signal>svg {position:absolute;inset:0;width:100%;height:100%;display:block}
 .signal-packet {stroke-dasharray:12 128;stroke:var(--wire-b);stroke-width:2.75;opacity:0}
@@ -102,7 +102,7 @@
 #sync .proposal {padding-inline-start:17.5%}
 #sync .sync-stage[data-signal="1"] [data-point="1"],
 #sync .sync-stage[data-signal="2"] [data-point="2"] {
-  box-shadow:inset 0 -1.5px var(--wire-b),0 0 13px rgb(var(--wire-rgb)/.23);
+  box-shadow:0 0 .5em rgb(var(--wire-rgb)/.14);
 }
 #sync .sync-stage[data-signal="1"] .sync-line[data-turn="0"] b,
 #sync .sync-stage[data-signal="2"] .sync-line[data-turn="1"] b {color:var(--wire-light)}

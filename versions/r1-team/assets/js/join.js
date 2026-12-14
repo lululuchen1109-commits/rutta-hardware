@@ -59,15 +59,11 @@
       if (!button) return;
       const finish = button.dataset.wlTone;
       showcase.dataset.finish = finish;
-      document.dispatchEvent(new CustomEvent('ruttafinish', {detail:finish}));
       find('[data-wl-photo]').src = showcase.dataset.finishPrefix + finish + '.webp';
       tones.forEach(tone => tone.setAttribute('aria-pressed', String(tone === button)));
       copy(find('[data-wl-label]'), 'finish.' + finish, button.getAttribute('aria-label'));
     }
     tones.forEach(tone => tone.addEventListener('click', () => selectFinish(tone)));
-    document.addEventListener('ruttafinish', event => {
-      if (showcase.dataset.finish !== event.detail) selectFinish(tones.find(t => t.dataset.wlTone === event.detail));
-    });
     const finish = new URLSearchParams(location.search).get('finish');
     const selected = tones.find(t => t.dataset.wlTone === finish);
 

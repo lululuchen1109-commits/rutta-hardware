@@ -142,11 +142,16 @@
     }
 
     function breathe(node,delay) {
-      // Only paint the highlight. The baseline and glyphs stay still, even on wraps.
+      // Two soft peaks fit inside a cue, including the delayed arrival in each app.
+      // Keep the text fully opaque and the box fixed while the fill and halo breathe.
+      const rest={backgroundColor:'var(--tint)',boxShadow:'0 0 .5em rgb(var(--wire-rgb)/.14)'};
+      const peak={backgroundColor:'var(--pulse-fill)',
+        boxShadow:'0 0 .42em .1em rgb(var(--wire-rgb)/.43),0 0 1.12em .18em rgb(var(--wire-rgb)/.26)'};
       pulses.push(node.animate([
-        {offset:.38, backgroundColor:'color-mix(in srgb,var(--tint) 54%,var(--wire-a))',
-          boxShadow:'inset 0 -1.5px var(--wire-b),0 0 0 3px rgb(var(--wire-rgb)/.21),0 0 16px rgb(var(--wire-rgb)/.38)'}
-      ],{duration:1850,delay,easing:'ease-in-out'}));
+        {...rest,easing:'ease-in-out'},
+        {...peak,offset:.44,easing:'ease-in-out'},
+        rest
+      ],{duration:1480,iterations:2,delay}));
     }
     function send() {
       if(reduce.matches || !paths.length) return;
