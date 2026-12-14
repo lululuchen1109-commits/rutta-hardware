@@ -318,13 +318,13 @@ html:has(dialog[open]){overflow:hidden}
 }
 #apps,#team{background:#fff}
 #apps{padding-top:clamp(68px,6.2vw,9vw)}
-.editorial,.story-head,.context{font-size:clamp(16px,1.28vw,max(22px,.99vw));line-height:1.58}
+.editorial,.story-head{font-size:clamp(16px,1.28vw,max(22px,.99vw));line-height:1.58}
 .editorial{text-align:center}
-.editorial h2,.story-head h2,.context h2{font-size:clamp(32px,3.42vw,max(72px,2.98vw));line-height:1.15}
+.editorial h2,.story-head h2{font-size:clamp(32px,3.42vw,max(72px,2.98vw));line-height:1.15}
 :is(.editorial,.story-head,.context) h2:is(:lang(zh),:lang(ja),:lang(ko)){line-height:1.25;letter-spacing:-.035em}
-.editorial p,.context p{margin-top:1em;color:#686660;max-width:42em;text-wrap:balance}
+.editorial p{margin-top:1em;color:#686660;max-width:42em;text-wrap:balance}
 .editorial p{margin-inline:auto}
-.examples,.examples button,.all-link,.browse,.browse button,.moment-body button,.confirm,.op-top,.members,.op-app,.op-app p{display:flex;align-items:center}
+.examples,.examples button,.all-link,.browse,.browse button,.moment-body button,.confirm{display:flex;align-items:center}
 .examples{justify-content:space-around;gap:1.1em;border-bottom:1px solid var(--rule);margin-top:clamp(30px,3vw,90px);font-size:clamp(14px,1.04vw,max(20px,.89vw));scroll-margin-top:1em;overflow:auto;scrollbar-width:none}
 .examples button,.all-link{gap:.57em;letter-spacing:-.01em;font-weight:540}
 .examples button{flex:none;padding-block:1.1em;border-bottom:2px solid transparent;color:#605c56}
@@ -345,7 +345,7 @@ html:has(dialog[open]){overflow:hidden}
  .examples{gap:1.4em;margin-top:16px}
  .editorial{text-align:start}.editorial p{margin-top:12px;text-wrap:pretty}
  .example{padding-top:25px}
- .editorial h2,.story-head h2,.context h2{font-size:clamp(27px,7vw,38px)}
+ .editorial h2,.story-head h2{font-size:clamp(27px,7vw,38px)}
 }
 /* Between meetings */
 #team{padding-block:clamp(56px,5.5vw,140px)}
@@ -379,41 +379,102 @@ html:has(dialog[open]){overflow:hidden}
 .moment-body button{pointer-events:auto;gap:.7em;text-align:start;padding:1em 1.1em;background:white;color:var(--ink);width:100%;font-size:clamp(14px,1.12vw,36px);line-height:1.42;border-radius:12px;margin-top:1.5em;font-weight:520}
 .expand[aria-expanded=false] + .moment-body button{display:none}
 .moment-body .play{margin-inline-start:auto;flex:none;width:1em}
-.app-mark,.op-app i{width:1.6em;flex:none}
-.app-mark svg,.op-app i svg{width:100%}
+.app-mark{width:1.6em;flex:none}
+.app-mark svg svg{width:100%}
 .moment-body button:hover{background:#faf3ed}
-.sharing{display:grid;align-items:center;grid-template-columns:41fr 52fr;gap:7%;padding-block:clamp(70px,7.5vw,210px) 1.5vw}
-.context h2{font-size:clamp(31px,3vw,max(58px,2.52vw))}
-.context p{text-wrap:pretty}
-.proposal{border:1px solid #e6e4dd;font-size:clamp(15px,1.12vw,max(21px,.97vw));box-shadow:0 24px 84px -30px #5d473831;line-height:1.5;padding:1.5em 2em;border-radius:1.15em;color:#272724}
-.op-top{gap:1em;border-bottom:1px solid var(--rule);padding-bottom:1em;margin-bottom:.5em;font-size:.92em}
-.op-top small{margin-inline-start:auto;white-space:nowrap;color:#6a665e}
-.members img{height:2.1em;width:2.1em;border-radius:50%;border:2px solid #fff;}
-.members img+img{margin-inline-start:-.55em}
-.op-app{padding-block:.75em;gap:1em;align-items:flex-start}
-.op-app strong{font-weight:600;font-size:.92em;display:inline-block}
-.op-app p{gap:.6em;flex-wrap:wrap;color:#514f48;margin-top:.35em}
-.op-app p del{color:#706e67}
-.op-app p b{color:var(--ink);font-weight:570}
-.op-app .arrow{width:1em}
-.confirm,.undo{margin-top:1em}
-.confirm{gap:1.5em}
-.confirm .primary{padding:.95em 1.45em;font-size:.92em}
-.no,.undo{font-size:.9em;text-decoration:underline;text-underline-offset:.3em}
-.undo{padding-block:.8em}
-.proposal[data-state=approve] .scope{color:#266446}
-.proposal[data-state=approve] :is(del,.arrow){display:none}
-.proposal[data-state=approve] .op-app:after{content:'✓';color:#266446;margin-inline-start:auto}
-.proposal[data-state=keep] .op-app p :is(.arrow,b){display:none}
-.proposal[data-state=keep] .op-app p del{text-decoration:none}
-.proposal[data-state=keep] .op-app+.op-app p{text-decoration:line-through;color:#77746d}
+/* The conversation and the two changes it produced. */
+.sharing{padding-block:clamp(68px,min(7.6vw,10svh),240px) 1vw;font-size:clamp(16px,min(1.23vw,2.05svh),1.4vw)}
+.sync-heading{display:grid;grid-template-columns:51fr 43fr;align-items:center;gap:6%;margin-bottom:2em}
+.sync-heading h2{font-size:2.48em;line-height:1.15}
+.sync-heading h2:is(:lang(zh),:lang(ja),:lang(ko)){letter-spacing:-.03em}
+.sync-heading p{font-size:1.02em;line-height:1.58;color:var(--muted);text-wrap:pretty;max-width:39em}
+.sync-stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:1.4em;overflow:hidden;background:#f7f6f2}
+.sync-scene{position:relative;display:flex;align-items:flex-end;isolation:isolate;min-height:min(35vw,56svh)}
+.sync-photo,.sync-scene:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sync-photo{object-fit:cover;object-position:49% 44%}
+.sync-scene:after{content:'';background:linear-gradient(180deg,transparent 28%,#16140e33 48%,#17130eaf 73%,#17130ef5)}
+.sync-scene figcaption{padding:2.15em 2.45em;width:100%;color:#fff}
+.sync-scene blockquote{font:515 1.86em/1.22 var(--font-display);letter-spacing:-.026em;text-wrap:balance;max-width:21em;text-shadow:0 1px 6px #0003}
+.sync-scene blockquote:lang(ar){letter-spacing:normal}
+.sync-scene blockquote:before{content:open-quote}
+.sync-scene blockquote:after{content:close-quote}
+.sync-player,#sync-play,.sync-wave,.sync-status,.sync-label,.sync-dates,.sync-diff,.sync-message,.undo{display:flex;align-items:center}
+.sync-player{gap:1.1em;margin-top:1.2em;font-size:.86em}
+#sync-play{gap:.8em;line-height:1.3;font-weight:540;text-align:start;max-width:58%}
+#sync-play svg{width:2.95em;height:2.95em;flex:none;color:#222;background:#fff;padding:.82em;border-radius:50%}
+#sync-play:hover svg{background:#ffe6d4}
+#sync-play.playing .sync-go,#sync-play:not(.playing) .sync-stop{display:none}
+.sync-track{position:relative;flex:1;height:2.8em;padding-block:.1em}
+.sync-track input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.sync-track:focus-within{outline:2px solid #ff8a42;outline-offset:3px}
+.sync-wave{height:100%;justify-content:space-between}
+.sync-wave i{width:1%;background:#ffffffa5;border-radius:4px;min-height:2px}
+.sync-wave .past{background:#ffa46a}
+.sync-time{font-variant-numeric:tabular-nums}
+.sync-error{margin-top:.6em}
+.proposal{display:flex;flex-direction:column;justify-content:center;padding:2.2em 2.8em;line-height:1.5}
+.sync-status{gap:.52em;color:#595953;font-size:.83em}
+.sync-status small{margin-inline-start:auto;font-size:1em;color:#66655e}
+.sync-status svg,.sync-dates svg,.undo svg{flex:none;width:1.22em;height:1.22em}
+.sync-notion,.sync-slack{border-top:1px solid #dedcd6;margin-top:1.5em;padding-top:1.5em}
+.sync-label{gap:.6em}
+.sync-label i,.sync-label svg{display:block;width:1.45em;height:1.45em}
+.sync-label strong{font:610 1.21em/1.1 var(--font-display);letter-spacing:-.025em}
+.sync-outcome{font-size:.82em;color:#835221;margin-inline-start:auto}
+.sync-channel,.sync-dates{color:#64635d}
+.sync-dates,.sync-message{margin-top:.9em;font-size:.96em;gap:.65em}
+.sync-dates{flex-wrap:wrap;row-gap:.5em}
+.sync-diff{margin-inline-start:auto;gap:.7em;color:#77746f;letter-spacing:-.02em;font-size:1.06em;white-space:nowrap}
+.sync-diff .old-date{text-decoration:line-through}
+.sync-diff .new-date{color:var(--ink);font-weight:570;background:#f4e2d1;padding:.17em .45em;border-radius:.34em}
+.sync-message{align-items:flex-start;gap:.8em}
+.sync-message img{width:2.2em;height:2.2em;border-radius:.35em;flex:none}
+.sync-message strong{display:block;font-size:.95em}
+.sync-message p{color:#4a4944;line-height:1.48}
+.sync-controls{border-top:1px solid #dedcd6;padding-top:1.5em;margin-top:1.5em}
+.sync-controls button{min-height:2.95em;font-size:.93em;line-height:1.35;font-weight:530}
+.confirm{gap:1.45em}
+.confirm .primary{padding:.8em 1.48em}
+.no,.undo{color:#484743}
+.no:hover,.undo:hover{text-decoration:underline;text-underline-offset:.22em}
+.undo{gap:.7em}
+.proposal[data-state=approve] :is(.sync-status,.sync-outcome,.new-date){color:#246248}
+.proposal[data-state=approve] .new-date{background:#d9ecdf}
+.proposal[data-state=approve] :is(.lock,.old-date,.arrow),.proposal:not([data-state=approve]) .check,.proposal[data-state=keep] :is(.arrow,.new-date){display:none}
+.proposal[data-state=keep] .old-date{text-decoration:none;color:var(--ink)}
+.proposal[data-state=keep] .sync-message p{text-decoration:line-through;color:#716f69}
+@media(max-width:1140px){
+ .proposal{padding:1.6em}
+ .sync-scene figcaption{padding:1.65em}
+ .sync-heading h2{font-size:2.12em}
+}
+@media(max-width:890px){
+ .sharing{max-width:640px;padding-top:clamp(30px,4svh,56px)}
+ .sync-heading,.sync-stage{grid-template-columns:100%;gap:0}
+ .sync-heading{margin-bottom:1.4em}
+ .sync-heading h2{font-size:clamp(28px,7vw,40px)}
+ .sync-heading p{margin-top:.72em;font-size:1em}
+ .sync-scene{min-height:min(69vw,390px)}
+ .sync-scene blockquote{font-size:clamp(21px,5.52vw,30px)}
+ .sync-scene figcaption,.proposal{padding:1.25em}
+ .sync-player{margin-top:.8em;gap:.8em}
+ .sync-stage{border-radius:1.1em}
+ .sync-notion,.sync-slack,.sync-controls{padding-top:1em;margin-top:1em}
+ .sync-label strong{font-size:1.12em}
+ .sync-dates,.sync-message{margin-top:.72em;font-size:.94em}
+ .sync-status{font-size:13px}
+ .sync-diff{gap:.42em}
+ .confirm{gap:1em}
+ .sync-controls button{min-height:44px;font-size:.88em}
+ .confirm .primary{padding:.8em 1.35em}
+}
 @media(max-width:1040px){
  .moment{width:30vw}.moment:has([aria-expanded=true]){width:52vw}
- .sharing{gap:5%;grid-template-columns:38fr 57fr}
- .proposal{padding:1.35em}
+
+
 }
 @media(max-width:820px){
- .sharing{display:block}.proposal{margin-top:32px}
+
  .moment{width:36vw}.moment:has([aria-expanded=true]){width:64vw}
 }
 @media(max-width:720px){
@@ -424,13 +485,6 @@ html:has(dialog[open]){overflow:hidden}
  .moment,.moment:has([aria-expanded=true]){width:min(81vw,410px);height:min(110vw,495px)}
  .moment-body button{font-size:14px;gap:.5em}
  .expand[aria-expanded=true]+.moment-body blockquote{font-size:22px}
- .proposal{padding:1.2em;font-size:14px}
- .confirm{gap:1.1em}
- .op-top{gap:.65em}
- .op-top small{display:none}
- .op-app p{gap:.4em}
- .sharing{padding-top:52px}
- .context h2{font-size:28px}
  .moment-place,.expand-mark{font-size:16px}
 }
 /* Short ultrawides and handheld displays */

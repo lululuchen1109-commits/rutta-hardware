@@ -158,17 +158,64 @@
  });
  $('.prev').onclick=()=>selectStory(activeCard-1);
  $('.next').onclick=()=>selectStory(activeCard+1);
- const proposal=$('.proposal');
+ // This example only changes the local project preview.
+ const proposal=$('#sync .proposal');
  function decide(state){
    proposal.dataset.state=state;
-   const reviewing=state==='review';
-   $('.confirm').hidden=!reviewing;
-   $('.undo').hidden=reviewing;
-   window.ruttaSet($('.scope'),reviewing?'s.preview':state==='approve'?'s.after':'s.keep');
+   const reviewing=state==='review', shared=state==='approve';
+   $('.confirm',proposal).hidden=!reviewing;
+   $('.undo',proposal).hidden=reviewing;
+   $('.sync-notion .sync-outcome',proposal).hidden=!shared;
+   window.ruttaSet($('.sync-slack .sync-outcome',proposal),shared?'sync.sentMessage':'sync.draftLabel');
+   window.ruttaSet($('.scope',proposal),reviewing?'sync.private':shared?'sync.sent':'sync.cancelled');
+   window.ruttaSet($('.undo span',proposal),shared?'sync.undo':'s.reset');
+   $(reviewing?'.yes':'.undo',proposal).focus({preventScroll:true});
  }
- $('.yes').onclick=()=>decide('approve');
- $('.no').onclick=()=>decide('keep');
- $('.undo').onclick=()=>decide('review');
+ $('.yes',proposal).onclick=()=>decide('approve');
+ $('.no',proposal).onclick=()=>decide('keep');
+ $('.undo',proposal).onclick=()=>decide('review');
+
+ const excerpt=$('#sync-audio'), listen=$('#sync-play'), range=$('.sync-track input');
+ let clip;
+ function updateClip(){
+   const duration=excerpt.duration||clip.duration;
+   const elapsed=excerpt.currentTime;
+   const fraction=elapsed/duration;
+   range.value=100*fraction;
+   range.setAttribute('aria-valuetext',formatTime(elapsed)+' / '+formatTime(duration));
+   $('.sync-time').textContent=formatTime(excerpt.ended?duration:duration-elapsed);
+   $('.sync-wave').childNodes.forEach((bar,i,list)=>bar.classList.toggle('past',i<list.length*fraction));
+ }
+ function setTransport(){
+   const playing=!excerpt.paused;
+   listen.classList.toggle('playing',playing);
+   window.ruttaSet($('span',listen),playing?'d.pause':excerpt.ended?'d.again':'sync.listen');
+   updateClip();
+ }
+ function setClip(){
+   excerpt.pause();
+   clip=AUDIO_MANIFEST.notion[isZh()?'zh':'en'];
+   excerpt.src='assets/'+clip.src+'?v=desk2';
+   const peak=Math.max(...clip.waveform);
+   $('.sync-wave').innerHTML=clip.waveform.map(h=>'<i style="height:'+Math.round(100*h/peak)+'%"></i>').join('');
+   range.disabled=false;
+   range.setAttribute('aria-label',t('d.seek'));
+   $('.sync-error').hidden=true;
+   setTransport();
+ }
+ audio.addEventListener('play',()=>excerpt.pause());
+ excerpt.addEventListener('play',()=>audio.pause());
+ excerpt.onplay=excerpt.onpause=excerpt.onended=setTransport;
+ excerpt.ontimeupdate=excerpt.onseeked=excerpt.onloadedmetadata=updateClip;
+ range.oninput=()=>{excerpt.currentTime=Number(range.value)*(excerpt.duration||clip.duration)/100;updateClip()};
+ listen.onclick=()=>{
+   if(!excerpt.paused)return excerpt.pause();
+   $('.sync-error').hidden=true;
+   if(excerpt.error)excerpt.load();
+   if(excerpt.currentTime>=excerpt.duration)excerpt.currentTime=0;
+   excerpt.play().catch(err=>{if(err.name!=='AbortError')$('.sync-error').hidden=false});
+ };
+ document.addEventListener('ruttalang',setClip);
  let first=true;
  document.addEventListener('ruttalang',()=>{
    setSelectors();

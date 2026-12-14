@@ -58,6 +58,11 @@
   function selectFinish(button) {
     const finish = button.dataset.wlTone;
     showcase.dataset.finish = finish;
+    requestId = null;
+    const chip = find('.intent-finish');
+    const swatch = getComputedStyle(button);
+    ['--hi','--lo'].forEach(k => chip.style.setProperty(k,swatch.getPropertyValue(k)));
+    copy(chip.querySelector('b'),'finish.'+finish,button.getAttribute('aria-label'));
     document.dispatchEvent(new CustomEvent('ruttafinish', {detail:finish}));
     find('[data-wl-photo]').src = showcase.dataset.finishPrefix + finish + '.webp';
     tones.forEach(tone => tone.setAttribute('aria-pressed', String(tone === button)));
@@ -78,7 +83,7 @@
     tones.forEach(tone => tone.setAttribute('aria-label', translate('finish.' + tone.dataset.wlTone)));
   });
 
-  if (selected) selectFinish(selected);
+
 
   const form = find('#lead-form');
   const submit = form.querySelector('[type=submit]');
@@ -96,16 +101,60 @@
   // Static previews have no intake service. Let the visitor review and send the message.
   const endpoint = local ? '/__r1/contact' : form.dataset.endpoint;
   const hint = find('#contact-route');
-  if (local) { label(hint,'local'); hint.nextElementSibling.hidden = true; }
+  if (local) { label(hint,'local');  }
   else if (endpoint) hint.hidden = true;
   let requestId, copying;
   submit.disabled = false;
 
+  selectFinish(selected || tones[0]);
+  const extra = form.elements.otherScenario;
+  function toggleOther() {
+    extra.disabled = !find('[value="other"]').checked;
+    find('#custom-case').hidden = extra.disabled;
+  }
+  find('[value="other"]').addEventListener('change', toggleOther);
+  toggleOther();
+  const privacy = find('[aria-controls="intent-privacy"]');
+  privacy.onclick = () => {
+    const note = find('#intent-privacy');
+    note.hidden = !note.hidden;
+    privacy.setAttribute('aria-expanded', String(!note.hidden));
+  };
+  let shareTimer;
+  find('#share-form').onclick = async () => {
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set('lang',document.documentElement.lang);
+    url.searchParams.set('finish',showcase.dataset.finish);
+    url.hash='contact';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      label(find('#share-form span'),'shared');
+      clearTimeout(shareTimer);
+      shareTimer=setTimeout(()=>label(find('#share-form span'),'share'),2100);
+    } catch {
+      const address=find('#share-address');
+      address.hidden=false;
+      address.value=url.href;
+      address.select();
+    }
+  };
+  function details() {
+    return {
+      name:form.elements.name.value.trim(), teamSize:form.elements.teamSize.value,
+      useCases:all('input[name=useCase]:checked').map(input=>input.value),
+      otherScenario:extra.disabled ? '' : extra.value.trim(), finish:showcase.dataset.finish,
+      notes:form.elements.notes.value.trim(), consent:form.elements.consent.checked
+    };
+  }
   function compose() {
     const lines = [t('greeting'), '', t('email') + '  ' + email.value.trim()];
-    const size = form.elements.teamSize.selectedOptions[0];
-    if (size.value) lines.push(t('team') + '  ' + size.textContent);
-    if (form.elements.notes.value.trim()) lines.push('',form.elements.notes.value.trim());
+    const data=details();
+    if (data.name) lines.push(t('name')+'  '+data.name);
+    lines.push(t('team')+'  '+data.teamSize, t('selected')+'  '+window.ruttaT('finish.'+data.finish));
+    if (data.useCases.length) lines.push(t('cases'),data.useCases.map(t).join(' / '));
+    if (data.otherScenario) lines.push(data.otherScenario);
+    if (data.notes) lines.push('',data.notes);
+    lines.push('',t('agree'));
     const body = lines.join('\r\n');
     draftText.value = body;
     open.href = 'mailto:bar@rutta.io?subject=' + encodeURIComponent(t('subject')) + '&body=' + encodeURIComponent(body);
@@ -138,18 +187,27 @@
       email.focus();
       return;
     }
+    if (!form.elements.consent.checked) {
+      report('mustAgree');
+      form.elements.consent.focus();
+      return;
+    }
     if (!endpoint) {
       compose();
       draft.hidden = false;
       showResult('draft');
-      open.click();
+      if (open.href.length < 1900) open.click();
+      else {
+        open.href = 'mailto:bar@rutta.io?subject='+encodeURIComponent(t('subject'));
+        draftText.hidden = false;
+        draftText.select();
+      }
       return;
     }
     requestId = requestId || crypto.randomUUID();
     const payload = {
       leadId:requestId, type:'contact', product:'Rutta Bar R1',
-      email:email.value.trim(), teamSize:form.elements.teamSize.value,
-      notes:form.elements.notes.value.trim(), locale:document.documentElement.lang
+      email:email.value.trim(), ...details(), locale:document.documentElement.lang
     };
     const timer = new AbortController();
     const timeout = setTimeout(() => timer.abort(), 12000);
@@ -164,6 +222,7 @@
       const receipt = await res.json();
       if (!res.ok || receipt.received !== true) throw new Error('Unconfirmed receipt');
       form.reset();
+      toggleOther();
       requestId = null;
       showResult(local ? 'saved' : 'sent');
     } catch {
@@ -171,6 +230,7 @@
     } finally {
       clearTimeout(timeout);
       for (const field of form.elements) field.disabled = false;
+      toggleOther();
       label(submit.querySelector('span'),'submit');
     }
   });
