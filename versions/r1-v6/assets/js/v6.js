@@ -463,7 +463,7 @@
           return;
         }
         const lang = (document.documentElement.lang || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
-        const src = `${ASSET_BASE}audio/${clipId}-${lang}.mp3?v=v6i`;
+        const src = `${ASSET_BASE}audio/${clipId}-${lang}.mp3?v=v6l`;
         if (!miniAudio || !miniAudio.src.includes(`${clipId}-${lang}.mp3`)) {
           miniAudio?.pause();
           miniAudio = new Audio(src);

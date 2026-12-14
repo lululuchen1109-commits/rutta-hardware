@@ -1622,7 +1622,7 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
   color: #525866;
 }
 .v6-pv-head-left h2 {
-  margin-top: 12px;
+  margin-top: 0;
   font-family: var(--font-display);
   font-size: clamp(30px, 3.2vw, 46px);
   line-height: 1.1;
@@ -2294,7 +2294,7 @@ html[lang="ko"] .v6-pv-head-left h2 {
   gap: 20px;
 }
 .v6-dual-head h3 {
-  margin-top: 8px;
+  margin-top: 0;
   font-family: var(--font-display);
   font-size: clamp(24px, 2.4vw, 34px);
   font-weight: 640;

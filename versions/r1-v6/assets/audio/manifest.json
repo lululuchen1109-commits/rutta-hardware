@@ -1,200 +1,200 @@
 {
-  "gmail": {
-    "en": {
-      "src": "audio/gmail-en.mp3",
-      "duration": 10.46,
-      "turns": [
-        {
-          "speaker": "Sam",
-          "start": 0.0,
-          "end": 10.46
-        }
-      ]
-    },
-    "zh": {
-      "src": "audio/gmail-zh.mp3",
-      "duration": 12.4,
-      "turns": [
-        {
-          "speaker": "Sam",
-          "start": 0.0,
-          "end": 12.4
-        }
-      ]
-    }
-  },
   "hubspot": {
     "en": {
-      "src": "audio/hubspot-en.mp3",
-      "duration": 16.76,
+      "duration": 14.45,
       "turns": [
         {
           "speaker": "Sam",
           "start": 0.0,
-          "end": 8.95
+          "end": 6.24
         },
         {
           "speaker": "Maya",
-          "start": 8.95,
-          "end": 16.76
+          "start": 6.24,
+          "end": 14.45
         }
-      ]
+      ],
+      "src": "audio/hubspot-en.mp3"
     },
     "zh": {
-      "src": "audio/hubspot-zh.mp3",
-      "duration": 15.52,
+      "duration": 17.63,
       "turns": [
         {
           "speaker": "Sam",
           "start": 0.0,
-          "end": 8.68
+          "end": 9.68
         },
         {
           "speaker": "Maya",
-          "start": 8.68,
-          "end": 15.52
+          "start": 9.68,
+          "end": 17.63
         }
-      ]
+      ],
+      "src": "audio/hubspot-zh.mp3"
+    }
+  },
+  "gmail": {
+    "en": {
+      "duration": 8.52,
+      "turns": [
+        {
+          "speaker": "Sam",
+          "start": 0.0,
+          "end": 8.52
+        }
+      ],
+      "src": "audio/gmail-en.mp3"
+    },
+    "zh": {
+      "duration": 10.61,
+      "turns": [
+        {
+          "speaker": "Sam",
+          "start": 0.0,
+          "end": 10.61
+        }
+      ],
+      "src": "audio/gmail-zh.mp3"
     }
   },
   "claude": {
     "en": {
-      "src": "audio/claude-en.mp3",
-      "duration": 14.86,
+      "duration": 16.67,
       "turns": [
         {
           "speaker": "Maya",
           "start": 0.0,
-          "end": 7.31
+          "end": 8.08
         },
         {
           "speaker": "Leo",
-          "start": 7.31,
-          "end": 14.86
+          "start": 8.08,
+          "end": 16.67
         }
-      ]
+      ],
+      "src": "audio/claude-en.mp3"
     },
     "zh": {
-      "src": "audio/claude-zh.mp3",
-      "duration": 14.66,
+      "duration": 17.71,
       "turns": [
         {
           "speaker": "Maya",
           "start": 0.0,
-          "end": 6.99
+          "end": 8.8
         },
         {
           "speaker": "Leo",
-          "start": 6.99,
-          "end": 14.66
+          "start": 8.8,
+          "end": 17.71
         }
-      ]
-    }
-  },
-  "apple": {
-    "en": {
-      "src": "audio/apple-en.mp3",
-      "duration": 10.97,
-      "turns": [
-        {
-          "speaker": "Leo",
-          "start": 0.0,
-          "end": 10.97
-        }
-      ]
-    },
-    "zh": {
-      "src": "audio/apple-zh.mp3",
-      "duration": 12.11,
-      "turns": [
-        {
-          "speaker": "Leo",
-          "start": 0.0,
-          "end": 12.11
-        }
-      ]
+      ],
+      "src": "audio/claude-zh.mp3"
     }
   },
   "notion": {
     "en": {
-      "src": "audio/notion-en.mp3",
-      "duration": 9.98,
+      "duration": 9.72,
       "turns": [
         {
           "speaker": "Maya",
           "start": 0.0,
-          "end": 6.37
+          "end": 7.28
         },
         {
           "speaker": "Sam",
-          "start": 6.37,
-          "end": 9.98
+          "start": 7.28,
+          "end": 9.72
         }
-      ]
+      ],
+      "src": "audio/notion-en.mp3"
     },
     "zh": {
-      "src": "audio/notion-zh.mp3",
-      "duration": 10.26,
+      "duration": 12.93,
       "turns": [
         {
           "speaker": "Maya",
           "start": 0.0,
-          "end": 6.18
+          "end": 7.6
         },
         {
           "speaker": "Sam",
-          "start": 6.18,
-          "end": 10.26
+          "start": 7.6,
+          "end": 12.93
         }
-      ]
+      ],
+      "src": "audio/notion-zh.mp3"
     }
   },
   "slack": {
     "en": {
-      "src": "audio/slack-en.mp3",
-      "duration": 6.71,
+      "duration": 6.77,
       "turns": [
         {
           "speaker": "Maya",
           "start": 0.0,
-          "end": 6.71
+          "end": 6.77
         }
-      ]
+      ],
+      "src": "audio/slack-en.mp3"
     },
     "zh": {
-      "src": "audio/slack-zh.mp3",
-      "duration": 7.78,
+      "duration": 9.17,
       "turns": [
         {
           "speaker": "Maya",
           "start": 0.0,
-          "end": 7.78
+          "end": 9.17
         }
-      ]
+      ],
+      "src": "audio/slack-zh.mp3"
     }
   },
   "cursor": {
     "en": {
-      "src": "audio/cursor-en.mp3",
-      "duration": 13.69,
+      "duration": 13.56,
       "turns": [
         {
           "speaker": "Leo",
           "start": 0.0,
-          "end": 13.69
+          "end": 13.56
         }
-      ]
+      ],
+      "src": "audio/cursor-en.mp3"
     },
     "zh": {
-      "src": "audio/cursor-zh.mp3",
-      "duration": 9.84,
+      "duration": 12.83,
       "turns": [
         {
           "speaker": "Leo",
           "start": 0.0,
-          "end": 9.84
+          "end": 12.83
         }
-      ]
+      ],
+      "src": "audio/cursor-zh.mp3"
+    }
+  },
+  "apple": {
+    "en": {
+      "duration": 11.39,
+      "turns": [
+        {
+          "speaker": "Leo",
+          "start": 0.0,
+          "end": 11.39
+        }
+      ],
+      "src": "audio/apple-en.mp3"
+    },
+    "zh": {
+      "duration": 11.39,
+      "turns": [
+        {
+          "speaker": "Leo",
+          "start": 0.0,
+          "end": 11.39
+        }
+      ],
+      "src": "audio/apple-zh.mp3"
     }
   }
 }
