@@ -1403,13 +1403,14 @@ html[dir="rtl"] .r1-ac-stage {
 .v6-story-dots button { width: 18px; height: 3px; padding: 0; border: 0; border-radius: 3px; background: #d5dbe6; transition: width .3s var(--ease), background-color .25s; }
 .v6-story-dots button[aria-current="true"] { width: 34px; background: #0b0d14; }
 
-/* Ecosystem Strip + 4-Tab Living Team Sync */
+/* Ecosystem Strip Bridging Story Gallery -> Hardware Craft */
 .v6-sync-block {
-  margin-top: clamp(56px, 6.5vw, 88px);
+  margin-top: clamp(46px, 5vw, 68px);
 }
 .v6-apps-strip {
-  padding-top: clamp(32px, 3.6vw, 48px);
+  padding: clamp(28px, 3vw, 40px) 0;
   border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   text-align: center;
 }
 .v6-apps-label { font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 22px; }
@@ -2131,9 +2132,9 @@ html[lang="ko"] .v6-pv-head-left h2 {
    SCREEN 4 — CRAFT & 3D SHOWCASE INSIDE CRISP WHITE SECTION
    ========================================================================== */
 .v6-craft-block {
-  margin-top: clamp(72px, 8vw, 112px);
-  padding-top: clamp(56px, 6vw, 84px);
-  border-top: 1px solid var(--border);
+  margin-top: clamp(56px, 6vw, 86px);
+  padding-top: 0;
+  border-top: 0;
 }
 .v6-craft-head {
   text-align: center;
