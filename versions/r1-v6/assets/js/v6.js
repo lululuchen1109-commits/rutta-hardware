@@ -1,4 +1,9 @@
-/* Rutta Bar R1 · v6 Unified Interactive Controller */
+/* Rutta Bar R1 · v6b Unified Interactive Controller
+   - Dual-atmosphere 2-frame Hero (Dark Twilight <-> Warm Stone Editorial with adaptive topbar)
+   - Official calibrated draggable physical orange mute switch
+   - 5-angle 1:1 Industrial CAD macro inspector
+   - Expandable horizontal story rail + 4-tab Living Team Sync
+   - 4 Mac finishes & WebGL 3D workbench + Waitlist 3-card metallic deck */
 (() => {
   'use strict';
 
@@ -21,7 +26,63 @@
     });
   }
 
-  /* 2. Hero & Story-card Jump Buttons -> Live Audio App Demo */
+  /* 2. Dual-Atmosphere 2-Frame Hero Switcher (Dark Cinema <-> Warm Stone Light) */
+  const heroRoot = document.querySelector('[data-hero-carousel]');
+  if (heroRoot) {
+    const slides = [...heroRoot.querySelectorAll('[data-hero-slide]')];
+    const dots = [...heroRoot.querySelectorAll('[data-hero-dot]')];
+    const prevBtn = heroRoot.querySelector('[data-hero-prev]');
+    const nextBtn = heroRoot.querySelector('[data-hero-next]');
+    let heroIdx = 0;
+    let userPaused = false;
+    let hoverPaused = false;
+    let timer = null;
+
+    function goHero(index, manual = false) {
+      if (!slides.length) return;
+      heroIdx = ((index % slides.length) + slides.length) % slides.length;
+      const activeSlide = slides[heroIdx];
+      heroRoot.dataset.heroTheme = activeSlide.dataset.theme || 'dark';
+      slides.forEach((slide, i) => {
+        const on = i === heroIdx;
+        slide.classList.toggle('is-active', on);
+        slide.setAttribute('aria-hidden', String(!on));
+      });
+      dots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === heroIdx)));
+      if (manual) {
+        userPaused = true;
+        clearInterval(timer);
+      }
+    }
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goHero(i, true)));
+    prevBtn?.addEventListener('click', () => goHero(heroIdx - 1, true));
+    nextBtn?.addEventListener('click', () => goHero(heroIdx + 1, true));
+    heroRoot.addEventListener('mouseenter', () => { hoverPaused = true; });
+    heroRoot.addEventListener('mouseleave', () => { hoverPaused = false; });
+    heroRoot.addEventListener('focusin', () => { hoverPaused = true; });
+    heroRoot.addEventListener('focusout', () => { hoverPaused = false; });
+
+    let swipeX = null;
+    heroRoot.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') swipeX = e.clientX;
+    });
+    heroRoot.addEventListener('pointerup', e => {
+      if (swipeX === null) return;
+      const dx = e.clientX - swipeX;
+      swipeX = null;
+      if (Math.abs(dx) > 48) goHero(heroIdx + (dx < 0 ? 1 : -1), true);
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(() => {
+        if (!userPaused && !hoverPaused && !document.hidden) goHero(heroIdx + 1, false);
+      }, 9000);
+    }
+    window.ruttaSetHeroSlide = idx => goHero(idx, true);
+  }
+
+  /* 3. Hero App Chips & Story-card Jump Buttons -> Live Audio App Demo */
   document.querySelectorAll('[data-jump-app]').forEach(btn => {
     btn.addEventListener('click', e => {
       e.preventDefault();
@@ -36,7 +97,124 @@
     });
   });
 
-  /* 3. Horizontal Expandable Scenario Rail (326px / 700px right-peek) */
+  /* 4. Official Calibrated Draggable Physical Mute Switch (Screen 3 Darkroom) */
+  const swSection = document.getElementById('switch');
+  if (swSection) {
+    const photo = swSection.querySelector('.rb-switch-still');
+    const handle = swSection.querySelector('.rb-switch-handle');
+    const callout = handle?.querySelector('.rb-switch-callout span');
+    const reading = swSection.querySelector('.rb-switch-reading');
+    const choices = [...swSection.querySelectorAll('[data-mode]')];
+    const shot = swSection.querySelector('.rb-switch-shot');
+
+    const source = mode => `${ASSET_BASE}media/switch-photo-${mode}.webp`;
+    let beforeMute = 'ready';
+
+    if (shot && handle) {
+      const mechanism = document.createElement('span');
+      mechanism.className = 'rb-switch-mechanism';
+      mechanism.setAttribute('aria-hidden', 'true');
+      ['track', 'knob'].forEach(part => {
+        const image = new Image();
+        image.alt = '';
+        image.src = `${ASSET_BASE}media/switch-${part}.webp`;
+        image.className = `rb-switch-${part}`;
+        mechanism.append(image);
+      });
+      shot.insertBefore(mechanism, handle);
+    }
+
+    let drag = null;
+    let suppressClick = false;
+
+    function setSwitchMode(mode) {
+      if (mode !== 'mute') beforeMute = mode;
+      if (swSection.dataset.state === mode) return;
+      swSection.dataset.state = mode;
+      if (photo) photo.src = source(mode);
+      const muted = mode === 'mute';
+      handle?.setAttribute('aria-checked', String(muted));
+      SET(callout, muted ? 'v6.sw.drag.muted' : 'v6.sw.drag.live');
+      SET(reading, 'v5.pv.cap.' + mode);
+      choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    }
+
+    choices.forEach(b => b.addEventListener('click', () => setSwitchMode(b.dataset.mode)));
+    handle?.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        setSwitchMode(e.key === 'ArrowLeft' ? 'mute' : beforeMute);
+      }
+    });
+    handle?.addEventListener('click', e => {
+      if (e.detail && suppressClick) return;
+      setSwitchMode(swSection.dataset.state === 'mute' ? beforeMute : 'mute');
+    });
+    handle?.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || !e.isPrimary) return;
+      suppressClick = false;
+      drag = {
+        id: e.pointerId,
+        start: e.clientX,
+        initial: swSection.dataset.state === 'mute' ? 0 : 1
+      };
+      handle.setPointerCapture(e.pointerId);
+    });
+    handle?.addEventListener('pointermove', e => {
+      if (drag?.id !== e.pointerId || !shot) return;
+      const distance = e.clientX - drag.start;
+      if (!suppressClick && Math.abs(distance) < 4) return;
+      const travel = Math.max(18, shot.offsetWidth * 0.040033);
+      const fraction = Math.max(0, Math.min(1, drag.initial + distance / travel));
+      shot.dataset.dragging = 'true';
+      shot.style.setProperty('--sw-travel', String(fraction));
+      suppressClick = true;
+      setSwitchMode(fraction < 0.5 ? 'mute' : beforeMute);
+    });
+    handle?.addEventListener('lostpointercapture', () => {
+      if (shot) delete shot.dataset.dragging;
+      drag = null;
+    });
+
+    const warmSwitch = () => {
+      ['ready', 'input'].forEach(m => { const i = new Image(); i.src = source(m); });
+    };
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { warmSwitch(); obs.disconnect(); }
+      }, { rootMargin: '250px' });
+      obs.observe(swSection);
+    } else warmSwitch();
+  }
+
+  /* 5. Interactive 5-Angle 1:1 Industrial CAD Macro Switcher (Zero AI!) */
+  const cadPhoto = document.getElementById('v6-cad-photo');
+  const cadReadout = document.getElementById('v6-cad-readout');
+  const cadBtns = [...document.querySelectorAll('[data-cad-angle]')];
+  const cadMap = {
+    mute: `${ASSET_BASE}media/cad/mute-3a1fba67d2-2000.webp`,
+    closedside: `${ASSET_BASE}media/cad/closedside-2000.webp`,
+    portmacro: `${ASSET_BASE}media/cad/portmacro-2000.webp`,
+    overhead: `${ASSET_BASE}media/cad/overhead-2000.webp`,
+    acoustic: `${ASSET_BASE}media/cad/acoustic-2000.webp`
+  };
+  if (cadPhoto && cadBtns.length) {
+    cadBtns.forEach(btn => {
+      const angle = btn.dataset.cadAngle;
+      btn.addEventListener('pointerenter', () => {
+        if (cadMap[angle]) { const i = new Image(); i.src = cadMap[angle]; }
+      }, { once: true });
+      btn.addEventListener('click', () => {
+        if (!cadMap[angle]) return;
+        cadPhoto.src = cadMap[angle];
+        cadPhoto.dataset.angle = angle;
+        cadBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        SET(cadReadout, 'cad.cap.' + angle);
+      });
+    });
+  }
+
+  /* 6. Horizontal Expandable Scenario Rail (326px / 700px right-peek) */
   document.querySelectorAll('[data-story-rail]').forEach(rail => {
     const track = rail.querySelector('.v6-story-track');
     const cards = [...rail.querySelectorAll('.v6-story')];
@@ -141,7 +319,7 @@
     syncArrows();
   });
 
-  /* 4. Interactive Team Sync Vision Stage */
+  /* 7. Interactive Team Sync Vision Stage */
   document.querySelectorAll('[data-vision-stage]').forEach(stage => {
     const tabs = [...stage.querySelectorAll('[data-vis-tab]')];
     const panels = [...stage.querySelectorAll('[data-vis-panel]')];
@@ -167,49 +345,19 @@
     });
   });
 
-  /* 5. Unified 3-Tab Dark-Obsidian Hardware Workbench (Physical Mute / Finishes / 3D View) */
+  /* 8. Craft Workbench (4 Mac Finishes + 3D View) */
   const wb = document.querySelector('[data-workbench]');
   if (wb) {
     const tabs = [...wb.querySelectorAll('[data-wb-tab]')];
     const panels = [...wb.querySelectorAll('[data-wb-panel]')];
 
     function openWorkbenchTab(name) {
-      tabs.forEach(t => {
-        const active = t.dataset.wbTab === name;
-        t.setAttribute('aria-selected', String(active));
-      });
-      panels.forEach(p => {
-        p.hidden = p.dataset.wbPanel !== name;
-      });
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.wbTab === name)));
+      panels.forEach(p => { p.hidden = p.dataset.wbPanel !== name; });
     }
     tabs.forEach(t => t.addEventListener('click', () => openWorkbenchTab(t.dataset.wbTab)));
     window.ruttaOpenHardwareTab = openWorkbenchTab;
 
-    /* 5a. Physical Mute State Switcher (Muted orange default!) */
-    const pvPhoto = document.getElementById('privacy-photo');
-    const pvStage = wb.querySelector('.v6-mute-stage');
-    const pvCaption = document.getElementById('privacy-caption');
-    const pvBtns = [...wb.querySelectorAll('[data-pstate]')].filter(el => el.tagName === 'BUTTON');
-    const pvOrder = ['mute', 'ready', 'input'];
-    const pvSrc = {
-      mute: `${ASSET_BASE}media/privacy-r1-mute.webp`,
-      ready: `${ASSET_BASE}media/privacy-r1-ready.webp`,
-      input: `${ASSET_BASE}media/privacy-r1-input.webp`
-    };
-    function applyPrivacyState(state) {
-      if (!pvSrc[state] || !pvPhoto) return;
-      pvBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pstate === state)));
-      pvPhoto.src = pvSrc[state];
-      if (pvStage) pvStage.dataset.pstate = state;
-      SET(pvCaption, 'v5.pv.cap.' + state);
-    }
-    pvBtns.forEach(b => b.addEventListener('click', () => applyPrivacyState(b.dataset.pstate)));
-    pvStage?.addEventListener('click', () => {
-      const cur = pvStage.dataset.pstate || 'mute';
-      applyPrivacyState(pvOrder[(pvOrder.indexOf(cur) + 1) % pvOrder.length]);
-    });
-
-    /* 5b. 4-Finish Anodized Aluminum Switcher */
     const finPhoto = document.getElementById('r1-finish-image');
     const finLabel = document.getElementById('r1-finish-name');
     const finBtns = [...wb.querySelectorAll('[data-tone]')];
@@ -225,33 +373,7 @@
     });
   }
 
-  /* 6. Interactive 1:1 Light-Surface CAD Angle Switcher + Live Readout */
-  const cadPhoto = document.getElementById('v6-cad-photo');
-  const cadReadout = document.getElementById('v6-cad-readout');
-  const cadBtns = [...document.querySelectorAll('[data-cad-angle]')];
-  const cadMap = {
-    portmacro: `${ASSET_BASE}media/cad/portmacro-2000.webp`,
-    closedside: `${ASSET_BASE}media/cad/closedside-2000.webp`,
-    overhead: `${ASSET_BASE}media/cad/overhead-2000.webp`,
-    acoustic: `${ASSET_BASE}media/cad/acoustic-2000.webp`
-  };
-  if (cadPhoto && cadBtns.length) {
-    cadBtns.forEach(btn => {
-      const angle = btn.dataset.cadAngle;
-      btn.addEventListener('pointerenter', () => {
-        if (cadMap[angle]) { const i = new Image(); i.src = cadMap[angle]; }
-      }, { once: true });
-      btn.addEventListener('click', () => {
-        if (!cadMap[angle]) return;
-        cadPhoto.src = cadMap[angle];
-        cadPhoto.dataset.angle = angle;
-        cadBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        SET(cadReadout, 'cad.cap.' + angle);
-      });
-    });
-  }
-
-  /* 7. Waitlist 3-Card Metallic Deck + Live 4-Finish Sync */
+  /* 9. Waitlist 3-Card Metallic Deck + Live 4-Finish Sync */
   document.querySelectorAll('[data-wl-showcase]').forEach(box => {
     const img = box.querySelector('[data-wl-photo]');
     const label = box.querySelector('[data-wl-label]');
@@ -311,7 +433,7 @@
     if (initialSwatch) applyTone(initialSwatch);
   });
 
-  /* 8. Specs Opener, 3D Tab Opener & Privacy Dialog */
+  /* 10. Specs Opener, 3D Tab Opener & Privacy Dialog */
   document.querySelectorAll('[data-open-specs]').forEach(a => a.addEventListener('click', () => {
     const specs = document.getElementById('specs');
     if (specs) specs.open = true;

@@ -4,26 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07080d">
-  <title data-i18n-title="v6.meta.title">Rutta Bar R1 | When the meeting app leaves, R1 catches what matters</title>
-  <meta name="description" data-i18n-meta="v6.meta.desc" content="A 32 mm CNC aluminum USB-C audio bar for Mac with no battery and a mechanical mute switch. Quietly turns post-call debriefs and desk promises into ready HubSpot notes, Gmail drafts, and Claude context.">
-  <meta property="og:title" data-i18n-meta="v6.meta.title" content="Rutta Bar R1 | When the meeting app leaves, R1 catches what matters">
+  <title data-i18n-title="v6.meta.title">Rutta Bar R1 | Meeting apps record the call. R1 catches the two minutes after.</title>
+  <meta name="description" data-i18n-meta="v6.meta.desc" content="Mac USB-C AI memory hardware machined in 32 mm CNC aluminum with no battery and a physical mute switch. Turns post-call debriefs and desk promises into ready HubSpot notes, Gmail drafts, Calendar holds, and Claude context.">
+  <meta property="og:title" data-i18n-meta="v6.meta.title" content="Rutta Bar R1 | Meeting apps record the call. R1 catches the two minutes after.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/media/share-studio.jpg">
-  <meta property="og:description" data-i18n-meta="v6.meta.desc" content="32 mm USB-C bar for Mac. Quietly turns post-call debriefs and desk promises into ready work inside HubSpot, Gmail, Calendar, Claude, Notion, Slack and Linear.">
+  <meta property="og:description" data-i18n-meta="v6.meta.desc" content="32 mm USB-C AI memory hardware for Mac. Quietly turns post-call debriefs and desk promises into ready work inside HubSpot, Gmail, Calendar, Claude, Notion, Slack and Cursor.">
   <link rel="icon" type="image/svg+xml" href="assets/media/monogram.svg">
   <link rel="preload" as="font" href="assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/inter-latin-var.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/app-cases.css?v=v6a">
-  <link rel="stylesheet" href="assets/css/research.css?v=v6a">
-  <link rel="stylesheet" href="assets/css/v6.css?v=v6a">
+  <link rel="stylesheet" href="assets/css/app-cases.css?v=v6b">
+  <link rel="stylesheet" href="assets/css/research.css?v=v6b">
+  <link rel="stylesheet" href="assets/css/v6.css?v=v6b">
 </head>
 <body id="top">
   <a class="v6-skip" href="#demo">Skip to content</a>
 
   <!-- ======================================================================
-       SCREEN 1 · FOCUSED CINEMATIC HERO (Single Iconic Frame, 3-Second Hook)
+       SCREEN 1 · DUAL-ATMOSPHERE 2-FRAME HERO
+       Frame 1 (Dark Twilight Cinema): Clear category + Why R1 + 7 Clickable Brand App Icons
+       Frame 2 (Warm Stone Editorial Light): Adaptive light topbar + 1:1 Industrial CAD Orange Switch Macro
        ====================================================================== -->
-  <section class="v6-hero" id="overview" aria-labelledby="hero-title">
+  <section class="v6-hero" id="overview" data-hero-carousel data-hero-theme="dark" aria-labelledby="hero-title">
     <header class="v6-topbar" data-topbar>
       <a class="v6-brand" href="#overview" aria-label="Rutta Bar R1 home">
         <img alt="Rutta" width="26" height="32" src="assets/media/monogram.svg">
@@ -31,8 +33,8 @@
       </a>
       <nav class="v6-nav" id="v6-navigation" aria-label="Page navigation">
         <a href="#demo" data-i18n="v6.nav.demo">Live demo</a>
+        <a href="#privacy" data-i18n="v6.nav.privacy">Physical privacy</a>
         <a href="#moments" data-i18n="v6.nav.moments">Moments</a>
-        <a href="#hardware" data-i18n="v6.nav.hardware">Hardware &amp; Privacy</a>
         <a href="#pricing" data-i18n="v6.nav.pricing">Pricing</a>
       </nav>
       <div class="v6-topbar-right">
@@ -59,32 +61,114 @@
       <button class="v6-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="v6-navigation"><span></span><span></span></button>
     </header>
 
-    <picture class="v6-hero-media">
-      <source media="(max-width: 760px)" srcset="assets/media/hero-r1-twilight-portrait.webp">
-      <img src="assets/media/hero-r1-twilight-wide.webp" width="3840" height="1760" fetchpriority="high" alt="Rutta Bar R1 plugged flush into the USB-C port of a MacBook Pro in warm studio light.">
-    </picture>
-    <div class="v6-hero-scrim" aria-hidden="true"></div>
+    <div class="v6-hero-slides">
+      <!-- FRAME 1: Dark Warm Twilight Cinema (Category + Why R1 + Clickable Brand App Icons) -->
+      <article class="v6-hero-slide v6-hero-slide--dark is-active" data-hero-slide="0" data-theme="dark" aria-hidden="false">
+        <picture class="v6-hero-media">
+          <source media="(max-width: 760px)" srcset="assets/media/hero-r1-twilight-portrait.webp">
+          <img src="assets/media/hero-r1-twilight-wide.webp" width="3840" height="1760" fetchpriority="high" alt="Rutta Bar R1 plugged flush into the USB-C port of a MacBook Pro in warm studio light.">
+        </picture>
+        <div class="v6-hero-scrim" aria-hidden="true"></div>
 
-    <div class="v6-hero-content">
-      <span class="v6-hero-kicker" data-i18n="v6.hero.kicker">Rutta Bar R1 · 32 mm CNC USB-C for Mac</span>
-      <h1 id="hero-title" data-i18n="v6.hero.h1">When the meeting app leaves,<br>R1 catches the two minutes that matter.</h1>
-      <p class="v6-hero-lead" data-i18n="v6.hero.sub">Seated flush on your Mac with no battery and no record button. Quietly turns post-call debriefs and desk promises into ready HubSpot notes, Gmail drafts, and Claude context.</p>
-      <div class="v6-hero-actions">
-        <button type="button" class="v6-btn v6-btn--primary" data-jump-app="hubspot" data-autoplay="true" data-track="hero_listen">
-          <span class="v6-btn-play" aria-hidden="true">▶</span>
-          <span data-i18n="v6.hero.cta1">Hear a 15s desk clip</span>
-        </button>
-        <a class="v6-btn v6-btn--ghost" href="#waitlist" data-track="hero_waitlist" data-i18n="v6.hero.cta2">Apply for Batch 01</a>
-      </div>
-      <p class="v6-hero-meta" data-i18n="v6.hero.meta">1 device covers a shared desk · Mechanical hardware mute · Local Mac processing</p>
+        <div class="v6-hero-content">
+          <span class="v6-hero-kicker" data-i18n="v6.hero.kicker">Mac USB-C AI Memory Hardware · 32 mm CNC Aluminum · No Battery</span>
+          <h1 id="hero-title" data-i18n="v6.hero.h1">Meeting apps record the call.<br>R1 catches the two minutes after.</h1>
+          <p class="v6-hero-lead" data-i18n="v6.hero.sub">Plugged flush into your Mac with no battery and no record button — even with the lid closed. Quietly turns post-call debriefs and desk promises into ready work inside your daily apps:</p>
+
+          <!-- Interactive Official Colorful App Icon Row (Click any icon -> Plays its 15s live demo!) -->
+          <div class="v6-hero-apps" role="group" aria-label="Jump to app voice demos">
+            <button type="button" class="v6-app-chip" data-jump-app="hubspot" data-autoplay="true" data-track="hero_app_hubspot">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="15.2" cy="13.2" r="4.1" stroke="#FF7A59" stroke-width="2.2"/><circle cx="15.2" cy="5.2" r="1.7" fill="#FF7A59"/><path d="M15.2 6.8v2.3" stroke="#FF7A59" stroke-width="2.1" stroke-linecap="round"/><circle cx="6.2" cy="10.2" r="1.9" fill="#FF7A59"/><path d="M7.9 10.8l3.5 1.3" stroke="#FF7A59" stroke-width="2.1" stroke-linecap="round"/><circle cx="8.2" cy="18.3" r="1.6" fill="#FF7A59"/><path d="M9.6 17.3l2.6-1.7" stroke="#FF7A59" stroke-width="2.1" stroke-linecap="round"/></svg>
+              <span>HubSpot</span>
+            </button>
+            <button type="button" class="v6-app-chip" data-jump-app="gmail" data-autoplay="true" data-track="hero_app_gmail">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 7.4v10.2c0 .9.7 1.6 1.6 1.6h2.1v-7.1l4.8 3.6 4.8-3.6v7.1h2.1c.9 0 1.6-.7 1.6-1.6V7.4c0-1.4-1.6-2.2-2.7-1.3L12 10.5 6.2 6.1C5.1 5.2 3.5 6 3.5 7.4z" fill="#EA4335"/><path d="M3.5 7.4v10.2c0 .9.7 1.6 1.6 1.6h2.1v-7.8L3.5 8.6V7.4z" fill="#4285F4"/><path d="M20.5 7.4v10.2c0 .9-.7 1.6-1.6 1.6h-2.1v-7.8l3.7-2.8V7.4z" fill="#34A853"/><path d="M16.8 11.4V6.9l1-.8c1.1-.9 2.7-.1 2.7 1.3v1.2l-3.7 2.8z" fill="#FBBC04"/><path d="M7.2 11.4V6.9l-1-.8C5.1 5.2 3.5 6 3.5 7.4v1.2l3.7 2.8z" fill="#C5221F"/></svg>
+              <span>Gmail</span>
+            </button>
+            <button type="button" class="v6-app-chip" data-jump-app="gmail" data-autoplay="true" data-track="hero_app_calendar">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16.5" rx="2.8" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.8"/><path d="M16.5 4h1.2A2.8 2.8 0 0120.5 6.8V8h-4V4z" fill="#EA4335"/><path d="M20.5 16v1.7a2.8 2.8 0 01-2.8 2.8H16V16h4.5z" fill="#34A853"/><path d="M3.5 16H8v4.5H6.3A2.8 2.8 0 013.5 17.7V16z" fill="#FBBC04"/><text x="12" y="15.4" text-anchor="middle" fill="#1A73E8" font-size="9.5" font-weight="800" font-family="-apple-system,sans-serif">31</text></svg>
+              <span data-i18n="v6.hero.app.cal">Calendar</span>
+            </button>
+            <button type="button" class="v6-app-chip" data-jump-app="claude" data-autoplay="true" data-track="hero_app_claude">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#D97757" d="M12.01 1.8c.58 0 1.02.48 1.07 1.15l.47 5.22 3.85-3.68c.46-.44 1.15-.44 1.54.02.39.46.31 1.15-.16 1.54l-4.24 3.55 5.45-.18c.66-.02 1.18.43 1.2 1.02.02.59-.45 1.07-1.12 1.1l-5.38.28 4.46 3.12c.53.37.65 1.05.27 1.54-.38.49-1.08.56-1.58.18l-4.21-3.27.58 5.44c.07.66-.36 1.19-.95 1.25-.59.06-1.1-.38-1.16-1.05l-.44-5.34-3.7 3.84c-.44.46-1.13.48-1.55.04-.42-.44-.36-1.14.1-1.56l4.08-3.67-5.44.3c-.66.04-1.19-.4-1.22-.99-.03-.59.43-1.08 1.1-1.13l5.37-.39-4.53-3.02c-.54-.36-.68-1.04-.31-1.54.37-.5 1.06-.59 1.57-.22l4.29 3.18-.7-5.43c-.08-.65.34-1.2.93-1.26.05-.01.1-.01.15-.01Z"/></svg>
+              <span>Claude</span>
+            </button>
+            <button type="button" class="v6-app-chip" data-jump-app="notion" data-autoplay="true" data-track="hero_app_notion">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg>
+              <span>Notion</span>
+            </button>
+            <button type="button" class="v6-app-chip" data-jump-app="slack" data-autoplay="true" data-track="hero_app_slack">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#E01E5A" d="M6 15a2 2 0 1 1-2-2h2v2zm1 0a2 2 0 1 1 4 0v5a2 2 0 1 1-4 0v-5z"/><path fill="#36C5F0" d="M9 6a2 2 0 1 1 2-2v2H9zm0 1a2 2 0 1 1 0 4H4a2 2 0 1 1 0-4h5z"/><path fill="#2EB67D" d="M18 9a2 2 0 1 1 2 2h-2V9zm-1 0a2 2 0 1 1-4 0V4a2 2 0 1 1 4 0v5z"/><path fill="#ECB22E" d="M15 18a2 2 0 1 1-2 2v-2h2zm0-1a2 2 0 1 1 0-4h5a2 2 0 1 1 0 4h-5z"/></svg>
+              <span>Slack</span>
+            </button>
+            <button type="button" class="v6-app-chip" data-jump-app="cursor" data-autoplay="true" data-track="hero_app_cursor">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E5E7EB" d="M12 1.5 21 6.7v10.6L12 22.5 3 17.3V6.7L12 1.5Z"/><path fill="#9CA3AF" d="M12 1.5 21 6.7 12 12 3 6.7 12 1.5Z"/><path fill="#0B0D14" d="M12 5.4 18.8 9.3 12 19.2v-7.2L5.2 9.3 12 5.4Z" opacity=".92"/></svg>
+              <span>Cursor</span>
+            </button>
+          </div>
+
+          <div class="v6-hero-actions">
+            <button type="button" class="v6-btn v6-btn--primary" data-jump-app="hubspot" data-autoplay="true" data-track="hero_listen">
+              <span class="v6-btn-play" aria-hidden="true">▶</span>
+              <span data-i18n="v6.hero.cta1">Hear a 15s desk clip</span>
+            </button>
+            <a class="v6-btn v6-btn--ghost" href="#waitlist" data-track="hero_waitlist" data-i18n="v6.hero.cta2">Apply for Batch 01</a>
+          </div>
+          <p class="v6-hero-meta" data-i18n="v6.hero.meta">Works lid-closed · Physical hardware mute · 1 device covers a shared desk</p>
+        </div>
+      </article>
+
+      <!-- FRAME 2: Warm Ceramic Stone Editorial Light (1:1 Real CAD Orange Switch Macro — Zero AI!) -->
+      <article class="v6-hero-slide v6-hero-slide--light" data-hero-slide="1" data-theme="light" aria-hidden="true">
+        <div class="v6-hero-light-grid">
+          <div class="v6-hero-light-copy">
+            <span class="v6-hero-kicker v6-hero-kicker--light"><i class="v6-orange-sq" aria-hidden="true"></i><span data-i18n="v6.hero2.kicker">Physical circuit mute · Two keycaps wide</span></span>
+            <h2 class="v6-hero-h1-light" data-i18n="v6.hero2.h1">Slide to cut the mic.<br>Always on, even lid closed.</h2>
+            <p class="v6-hero-lead v6-hero-lead--light" data-i18n="v6.hero2.sub">No stealth menu-bar recorder. Slide the aluminum switch with your thumb — the top light goes out and a vivid orange hardware block appears. Even when your Mac lid is closed on a monitor, USB-C R1 stays quietly online.</p>
+            <div class="v6-hero-actions">
+              <a class="v6-btn v6-btn--ink" href="#privacy" data-track="hero2_switch" data-i18n="v6.hero2.cta1">Try the physical switch ↓</a>
+              <button type="button" class="v6-btn v6-btn--outline-light" data-jump-app="hubspot" data-autoplay="true" data-track="hero2_listen">
+                <span class="v6-btn-play v6-btn-play--ink" aria-hidden="true">▶</span>
+                <span data-i18n="v6.hero.cta1">Hear a 15s desk clip</span>
+              </button>
+            </div>
+            <p class="v6-hero-meta v6-hero-meta--light" data-i18n="v6.hero2.meta">Local Mac processing · Never trains AI · Zero battery to charge</p>
+          </div>
+
+          <div class="v6-hero-light-visual">
+            <figure class="v6-cad-hero-frame">
+              <img src="assets/media/cad/mute-3a1fba67d2-2000.webp" width="2000" height="800" loading="eager" alt="1:1 true-scale industrial CAD macro of Rutta Bar R1 seated flush beside a MacBook USB-C port, with its side mechanical switch slid open revealing a vivid safety-orange physical mute block.">
+              <figcaption class="v6-cad-hero-badge">
+                <span class="v6-cad-hero-pill"><i class="v6-orange-sq" aria-hidden="true"></i><span data-i18n="v6.hero2.badge">Hardware mic circuit physically cut</span></span>
+                <span class="v6-cad-hero-dim">32.0 × 5.4 × 5.5 mm · CNC</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Subtle Dual-Frame Controls (Dark/Light Theme Adaptive) -->
+    <button type="button" class="v6-hero-arrow v6-hero-arrow--prev" data-hero-prev aria-label="Previous hero view">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg>
+    </button>
+    <button type="button" class="v6-hero-arrow v6-hero-arrow--next" data-hero-next aria-label="Next hero view">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+
+    <div class="v6-hero-switcher" role="tablist" aria-label="Switch hero view">
+      <button type="button" role="tab" data-hero-dot="0" aria-selected="true">
+        <em>01</em><span data-i18n="v6.hero.tab1">Post-call 2 min</span>
+      </button>
+      <button type="button" role="tab" data-hero-dot="1" aria-selected="false">
+        <em>02</em><span data-i18n="v6.hero.tab2">Physical mute</span>
+      </button>
     </div>
   </section>
 
   <main>
     <!-- ======================================================================
-         SCREEN 2 · "15:02 -> 15:04" REAL WORKFLOW TIMELINE + LIVE VOICE DEMO
-         Shows the exact complementary moment meeting apps miss, then proves it
-         live inside warm-oak-desk macOS Apps with 14 real bilingual MP3 clips
+         SCREEN 2 · WARM CERAMIC STONE · "15:02 -> 15:04" TIMELINE + LIVE VOICE APPS
          ====================================================================== -->
     <section id="demo" class="v6-demo" aria-labelledby="demo-title">
       <div class="v6-container">
@@ -94,7 +178,7 @@
           <p data-i18n="v6.demo.lead">Connect the tools you already live in once — zero webhooks, zero new inbox. Press play below to hear a real desk conversation land straight inside HubSpot, Gmail, Calendar, and Claude.</p>
         </header>
 
-        <!-- Signature 3-Beat Live Sequence Strip (Replaces static 3-col cards & boring comparison tables) -->
+        <!-- Signature 3-Beat Live Sequence Strip -->
         <ol class="v6-timeline" aria-label="How R1 complements your meeting app">
           <li class="v6-tl-beat v6-tl-beat--muted">
             <div class="v6-tl-time">14:30 – 15:02</div>
@@ -115,25 +199,115 @@
           </li>
         </ol>
 
-        <!-- Interactive 7-App Stage with Warm Oak Desk Backdrop + 14 MP3 Voice Clips -->
-        <div id="apps" class="v6-apps-shell">
-          <div class="r1-ac-dock-wrap">
-            <div class="r1-ac-dock" role="tablist" aria-label="Choose an app demo" data-appcases-dock></div>
-          </div>
-
-          <div class="r1-ac-stage" data-appcases-stage role="tabpanel" aria-live="polite"></div>
-
+        <!-- Warm-Oak-Desk Native macOS App Stage + 14 Real Bilingual Voice Clips -->
+        <div id="apps" class="v6-apps-shell" data-appcases data-audio-base="assets/audio/" data-default-app="hubspot" data-case-order="hubspot,gmail,claude,notion,slack,cursor,apple" data-primary-count="3">
+          <div class="r1-ac-dock" role="tablist" aria-label="Choose an app workflow" data-appcases-dock></div>
+          <div class="r1-ac-stage" data-appcases-stage aria-live="polite"></div>
           <div class="r1-ac-footbar">
             <p data-i18n="ac.foot">Personal apps stay private on your Mac and are invisible to team admins; team apps sync only after participant confirmation.</p>
-            <a class="r1-ac-footbar-cta" href="apps/" data-keep-lang data-i18n="ac.foot.cta">See the full 24h day across all 7 apps →</a>
+            <a class="r1-ac-footbar-cta" href="apps/" data-keep-lang data-track="apps_view_all" data-i18n="ac.foot.cta">See the full 24h day across all 7 apps →</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SCREEN 3 · SUNLIT EXPANDABLE STORY RAIL + FOCUSED TEAM SYNC STAGE
-         Warm editorial human photography + ecosystem icons + live frosted overlays
+         SCREEN 3 · PROMOTED DEEP OBSIDIAN HARDWARE DARKROOM (ZERO AI!)
+         Right after Demo to immediately resolve trust & privacy objections:
+         3A) Authentic Draggable Mechanical Orange Mute Switch (Defaults to Muted Orange!)
+         3B) 5-Angle 1:1 Industrial CAD Macro + 3 Zero-AI Swiss Engineering Contract Cards
+         ====================================================================== -->
+    <section id="privacy" class="v6-privacy-darkroom" aria-labelledby="privacy-title">
+      <div class="v6-container">
+        <header class="v6-head v6-head--dark">
+          <span class="v6-eyebrow v6-eyebrow--orange" data-i18n="v6.pv.eyebrow">PHYSICAL PRIVACY · ZERO STEALTH SOFTWARE</span>
+          <h2 id="privacy-title" data-i18n="v6.pv.h2">Slide it shut to cut the circuit.<br>Everyone at the table can see it.</h2>
+          <p data-i18n="v6.pv.lead">Real trust never hides inside a menu bar. R1 puts a visible light on top and a machined aluminum mute switch on the side — drag or tap the switch below to see the safety-orange block cut the microphone circuit.</p>
+        </header>
+
+        <!-- 3A: Official Real-Hardware Interactive Draggable Mechanical Switch (Default = Muted Orange!) -->
+        <div id="switch" class="v6-switch-stage rb-switch" data-state="mute">
+          <div class="v6-switch-visual">
+            <div class="rb-switch-shot">
+              <img class="rb-switch-still" src="assets/media/switch-photo-mute.webp" width="1428" height="320" loading="eager" alt="Rutta Bar R1 machined aluminum bar with top status light off and mechanical side switch slid left revealing a vivid safety-orange mute block.">
+              <img class="rb-switch-dim" src="assets/media/switch-photo-mute.webp" width="1428" height="320" loading="lazy" alt="" aria-hidden="true">
+              <button class="rb-switch-handle" type="button" role="switch" aria-label="Toggle R1 physical mute switch" aria-checked="true">
+                <span class="rb-switch-callout" aria-hidden="true">
+                  <i class="v6-callout-arrows">↔</i>
+                  <span data-i18n="v6.sw.drag.muted">Slide right to unmute</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="v6-switch-bar">
+            <div class="v6-state-pills" role="group" aria-label="R1 physical hardware state">
+              <button type="button" data-mode="mute" aria-pressed="true"><i class="v6-dot v6-dot--orange" aria-hidden="true"></i><span data-i18n="v6.sw.pill.mute">Muted · Orange mark</span></button>
+              <button type="button" data-mode="ready" aria-pressed="false"><i class="v6-dot v6-dot--green" aria-hidden="true"></i><span data-i18n="v6.sw.pill.ready">Ready · Green LED</span></button>
+              <button type="button" data-mode="input" aria-pressed="false"><i class="v6-dot v6-dot--amber" aria-hidden="true"></i><span data-i18n="v6.sw.pill.input">Active · Amber LED</span></button>
+            </div>
+            <p class="v6-switch-reading rb-switch-reading" aria-live="polite" data-i18n="v5.pv.cap.mute">Top light off · Orange physical marker visible — mic circuit cut at hardware level.</p>
+          </div>
+        </div>
+
+        <!-- 3B: Zero-AI Precision Engineering Bento (5-Angle 1:1 CAD + 3 Clean Hardware Contract Cards) -->
+        <div class="v6-dark-bento">
+          <!-- Left Major Card: 1:1 Industrial CAD Macro Inspector (Zero AI!) -->
+          <article class="v6-cad-card v6-cad-card--darkroom">
+            <div class="v6-cad-stage">
+              <img id="v6-cad-photo" data-angle="mute" src="assets/media/cad/mute-3a1fba67d2-2000.webp" width="2000" height="800" loading="lazy" alt="1:1 true-scale industrial CAD macro of Rutta Bar R1 physical mute switch revealing the safety-orange block beside a MacBook USB-C port.">
+            </div>
+            <div class="v6-cad-foot">
+              <div class="v6-cad-pills" role="group" aria-label="1:1 industrial CAD views">
+                <button type="button" data-cad-angle="mute" aria-pressed="true" data-i18n="v6.cad.t0">Orange mute</button>
+                <button type="button" data-cad-angle="closedside" aria-pressed="false" data-i18n="v5.cad.t2">Lid closed</button>
+                <button type="button" data-cad-angle="portmacro" aria-pressed="false" data-i18n="v5.cad.t1">MagSafe open</button>
+                <button type="button" data-cad-angle="overhead" aria-pressed="false" data-i18n="v5.cad.t3">2 keycaps</button>
+                <button type="button" data-cad-angle="acoustic" aria-pressed="false" data-i18n="v5.cad.t4">Dual mics</button>
+              </div>
+              <h3 data-i18n="v6.cad.h3">Real industrial geometry — zero mockups.</h3>
+              <p id="v6-cad-readout" aria-live="polite" data-i18n="cad.cap.mute">Physical slide switch exposes a vivid safety-orange mechanical block inside the CNC aluminum housing — cutting microphone power at the circuit level.</p>
+            </div>
+          </article>
+
+          <!-- Right Stack: 3 Zero-AI Swiss-Precision Privacy Contract Cards -->
+          <div class="v6-contract-stack">
+            <article class="v6-contract-card">
+              <div class="v6-contract-top">
+                <span class="v6-contract-num">01</span>
+                <span class="v6-contract-tag" data-i18n="v6.trust.1.tag">ON-MAC PROCESSING</span>
+                <svg class="v6-contract-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+              </div>
+              <h3 data-i18n="v5.pv.2.h">Processed on Mac. Never trains AI.</h3>
+              <p data-i18n="v5.pv.2.p">Raw audio stays and processes locally on your Mac. Admins never get access to raw audio, and your team’s conversations are never used to train models.</p>
+            </article>
+
+            <article class="v6-contract-card">
+              <div class="v6-contract-top">
+                <span class="v6-contract-num">02</span>
+                <span class="v6-contract-tag" data-i18n="v6.trust.2.tag">LOCAL VOICEPRINTS</span>
+                <svg class="v6-contract-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>
+              </div>
+              <h3 data-i18n="v5.pv.3.h">Enrolled voices only. Visitors discarded.</h3>
+              <p data-i18n="v5.pv.3.p">Local voiceprints recognize only teammates who opted in. Passing colleagues and unrecognized visitors are discarded in memory — never transcribed or stored.</p>
+            </article>
+
+            <article class="v6-contract-card">
+              <div class="v6-contract-top">
+                <span class="v6-contract-num">03</span>
+                <span class="v6-contract-tag" data-i18n="v6.trust.3.tag">SPEAKER CONFIRMATION &amp; LOCKS</span>
+                <svg class="v6-contract-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7.4 2.8v5.6c0 4.9-3.1 8.6-7.4 10-4.3-1.4-7.4-5.1-7.4-10V5.6L12 2.8z"/><path d="M9 12.1l2.1 2.1 4.2-4.4"/></svg>
+              </div>
+              <h3 data-i18n="v6.trust.3.h">Speakers confirm first. Sensitive actions locked.</h3>
+              <p data-i18n="v6.trust.3.p">Only people in the conversation see a note first — one tap confirms team sync. Emails stay draft-only (never auto-sent), and CRM deal amounts stay hard-locked.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4 · CRISP WHITE · HORIZONTAL STORY RAIL + TEAM SYNC + 4 FINISHES/3D
          ====================================================================== -->
     <section id="moments" class="v6-moments" aria-labelledby="moments-title">
       <header class="v6-head">
@@ -310,7 +484,6 @@
             </div>
 
             <div class="v6-vis-screen">
-              <!-- Panel 0: Speaker-confirmed team knowledge -->
               <div class="v6-vis-panel" id="v6-vis-0" role="tabpanel" data-vis-panel="0">
                 <img class="v6-vis-bg" src="assets/media/vision-01-knowledge.webp" width="1280" height="720" loading="lazy" alt="Three teammates having an informal sunlit desk discussion beside an untouched MacBook.">
                 <div class="v6-vis-overlay">
@@ -350,7 +523,6 @@
                 </div>
               </div>
 
-              <!-- Panel 1: Tasks follow through -->
               <div class="v6-vis-panel" id="v6-vis-1" role="tabpanel" data-vis-panel="1" hidden>
                 <img class="v6-vis-bg" src="assets/media/value-commitments-editorial.webp" width="1200" height="900" loading="lazy" alt="Teammate smiling and committing to a follow-up across a sunlit desk.">
                 <div class="v6-vis-overlay">
@@ -371,7 +543,6 @@
                 </div>
               </div>
 
-              <!-- Panel 2: Agents pick up the work -->
               <div class="v6-vis-panel" id="v6-vis-2" role="tabpanel" data-vis-panel="2" hidden>
                 <img class="v6-vis-bg" src="assets/media/vision-04-agent.webp" width="1280" height="720" loading="lazy" alt="Developer reviewing code and Agent tasks on a MacBook at a sunlit oak studio desk.">
                 <div class="v6-vis-overlay">
@@ -388,7 +559,6 @@
                 </div>
               </div>
 
-              <!-- Panel 3: Weekly digest of loose ends -->
               <div class="v6-vis-panel" id="v6-vis-3" role="tabpanel" data-vis-panel="3" hidden>
                 <img class="v6-vis-bg" src="assets/media/vision-05-weekly.webp" width="1280" height="720" loading="lazy" alt="Team lead calmly reviewing the weekly team summary on a MacBook in golden afternoon light.">
                 <div class="v6-vis-overlay">
@@ -415,153 +585,84 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ======================================================================
-         SCREEN 4 · UNIFIED APPLE-GRADE HARDWARE & PHYSICAL PRIVACY CHAPTER
-         Zero static 3-col cards:
-         4A) Dark Obsidian Interactive 3-Tab Studio (Physical Mute / Finishes / 3D)
-         4B) Asymmetric Light Architectural Bento (1:1 Interactive CAD + Stacked Local/Voiceprint Proofs)
-         ====================================================================== -->
-    <section id="hardware" class="v6-hardware" aria-labelledby="hardware-title">
-      <div class="v6-container">
-        <header class="v6-head">
-          <span class="v6-eyebrow" data-i18n="v6.hw.eyebrow">WHY IT HAD TO BE HARDWARE</span>
-          <h2 id="hardware-title" data-i18n="v6.hw.h2">Slide it shut to cut the circuit.<br>Works even with the lid closed.</h2>
-          <p data-i18n="v6.hw.lead">Real trust never hides in a background menu-bar app. R1 puts a visible light on top and a mechanical mute switch on the side — machined in CNC aluminum to stay flush on your Mac with zero battery to charge.</p>
-        </header>
-
-        <!-- 4A: Unified Dark-Obsidian Interactive 3-Tab Workbench -->
-        <div class="v6-workbench" data-workbench>
-          <nav class="v6-wb-tabs" role="tablist" aria-label="R1 interactive hardware views">
-            <button type="button" id="hw-tab-mute" role="tab" aria-controls="hw-panel-mute" aria-selected="true" data-wb-tab="mute" data-i18n="v6.wb.tab1">Physical mute</button>
-            <button type="button" id="hw-tab-finish" role="tab" aria-controls="hw-panel-finish" aria-selected="false" data-wb-tab="finish" data-i18n="v6.wb.tab2">4 Mac finishes</button>
-            <button type="button" id="hw-tab-explore" role="tab" aria-controls="explore" aria-selected="false" data-wb-tab="explore" data-i18n="hw.tab.explore">3D view</button>
-          </nav>
-
-          <!-- Panel 1 (Default): Pixel-Locked MacBook-Mounted Physical Mute Showcase (Muted Orange Default!) -->
-          <div id="hw-panel-mute" class="v6-wb-panel v6-wb-panel--mute" role="tabpanel" aria-labelledby="hw-tab-mute" data-wb-panel="mute">
-            <div class="v6-mute-stage" data-pstate="mute" title="Click to cycle R1 hardware states">
-              <img id="privacy-photo" src="assets/media/privacy-r1-mute.webp" width="1600" height="900" loading="lazy" alt="Close-up of Rutta Bar R1 plugged into a silver MacBook Pro: top light off and mechanical switch slid back revealing a vivid orange physical mute marker.">
-            </div>
-            <div class="v6-wb-bar">
-              <div class="v6-state-pills" role="group" aria-label="Preview R1 physical state">
-                <button type="button" data-pstate="mute" aria-pressed="true"><i class="v6-dot v6-dot--orange" aria-hidden="true"></i><span data-i18n="state.mute">Muted</span></button>
-                <button type="button" data-pstate="ready" aria-pressed="false"><i class="v6-dot v6-dot--green" aria-hidden="true"></i><span data-i18n="state.ready">Ready</span></button>
-                <button type="button" data-pstate="input" aria-pressed="false"><i class="v6-dot v6-dot--amber" aria-hidden="true"></i><span data-i18n="state.input">Active</span></button>
-              </div>
-              <p class="v6-wb-caption" id="privacy-caption" aria-live="polite" data-i18n="v5.pv.cap.mute">Top light off · Orange physical marker visible — mic circuit cut at hardware level.</p>
-            </div>
+        <!-- Compact Craft Showcase: 4 Mac Anodized Finishes + 3D View + Collapsible Specs -->
+        <div id="hardware" class="v6-craft-block">
+          <div class="v6-craft-head">
+            <span class="v6-eyebrow" data-i18n="v5.hw.eyebrow">PRECISION CRAFT</span>
+            <h3 data-i18n="v5.hw.h2">CNC aluminum matched to your Mac.</h3>
+            <p data-i18n="v5.hw.lead">Four anodized finishes milled to sit flush along your MacBook. Inspect every angle in interactive 3D.</p>
           </div>
 
-          <!-- Panel 2: 4 Anodized Aluminum Mac Finishes -->
-          <div id="hw-panel-finish" class="v6-wb-panel v6-wb-panel--finish" role="tabpanel" aria-labelledby="hw-tab-finish" data-wb-panel="finish" data-finish="silver" hidden>
-            <div class="v6-finish-visual">
-              <img id="r1-finish-image" src="assets/media/hero-silver.webp" width="1783" height="673" loading="lazy" alt="Rutta Bar R1 in Silver machined aluminum.">
+          <div class="v6-workbench" data-workbench>
+            <nav class="v6-wb-tabs" role="tablist" aria-label="R1 finishes and 3D views">
+              <button type="button" id="hw-tab-finish" role="tab" aria-controls="hw-panel-finish" aria-selected="true" data-wb-tab="finish" data-i18n="v6.wb.tab2">4 Mac finishes</button>
+              <button type="button" id="hw-tab-explore" role="tab" aria-controls="explore" aria-selected="false" data-wb-tab="explore" data-i18n="hw.tab.explore">3D view</button>
+            </nav>
+
+            <!-- Panel 1: 4 Anodized Aluminum Mac Finishes -->
+            <div id="hw-panel-finish" class="v6-wb-panel v6-wb-panel--finish" role="tabpanel" aria-labelledby="hw-tab-finish" data-wb-panel="finish" data-finish="silver">
+              <div class="v6-finish-visual">
+                <img id="r1-finish-image" src="assets/media/hero-silver.webp" width="1783" height="673" loading="lazy" alt="Rutta Bar R1 in Silver machined aluminum.">
+              </div>
+              <div class="v6-wb-bar">
+                <strong class="v6-finish-name" id="r1-finish-name" aria-live="polite" data-i18n="finish.silver">R1 · Silver</strong>
+                <div class="v6-swatches" role="group" aria-label="R1 finishes">
+                  <button type="button" data-tone="silver" aria-label="Silver" aria-pressed="true"></button>
+                  <button type="button" data-tone="sky" aria-label="Sky Blue" aria-pressed="false"></button>
+                  <button type="button" data-tone="starlight" aria-label="Starlight" aria-pressed="false"></button>
+                  <button type="button" data-tone="midnight" aria-label="Midnight" aria-pressed="false"></button>
+                </div>
+              </div>
             </div>
-            <div class="v6-wb-bar">
-              <strong class="v6-finish-name" id="r1-finish-name" aria-live="polite" data-i18n="finish.silver">R1 · Silver</strong>
-              <div class="v6-swatches" role="group" aria-label="R1 finishes">
-                <button type="button" data-tone="silver" aria-label="Silver" aria-pressed="true"></button>
-                <button type="button" data-tone="sky" aria-label="Sky Blue" aria-pressed="false"></button>
-                <button type="button" data-tone="starlight" aria-label="Starlight" aria-pressed="false"></button>
-                <button type="button" data-tone="midnight" aria-label="Midnight" aria-pressed="false"></button>
+
+            <!-- Panel 2: Interactive 3D Hardware Inspector -->
+            <div id="explore" class="v6-wb-panel v6-wb-panel--explore" role="tabpanel" aria-labelledby="hw-tab-explore" data-wb-panel="explore" hidden>
+              <div class="v6-explore-view">
+                <img class="rb-explore-still" src="assets/media/hero-silver.webp" width="1783" height="673" loading="lazy" alt="R1 in silver seen from above.">
+                <canvas width="820" height="410" tabindex="-1" aria-label="Drag or use arrow keys to rotate. Press plus or minus to zoom."></canvas>
+                <span class="rb-explore-focus" hidden></span>
+              </div>
+              <div class="v6-wb-bar v6-wb-bar--explore">
+                <div class="v6-explore-copy">
+                  <p class="rb-explore-intro" data-i18n="ex.intro">Drag to rotate, or choose a detail.</p>
+                  <p class="rb-explore-caption" aria-live="polite" data-i18n="ex.home">R1 in silver</p>
+                </div>
+                <div class="v6-explore-btns" role="group" aria-label="Hardware details">
+                  <button type="button" data-rb-part="ports" aria-pressed="false" data-i18n="hw.ex.ports">Mic inlets</button>
+                  <button type="button" data-rb-part="plug" aria-pressed="false">USB-C</button>
+                  <button type="button" data-rb-part="mute" aria-pressed="false" data-i18n="hw.ex.switch">Switch</button>
+                  <button type="button" class="rb-explore-reset" hidden data-i18n="hw.ex.reset">Reset</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Panel 3: Interactive 3D Hardware Inspector -->
-          <div id="explore" class="v6-wb-panel v6-wb-panel--explore" role="tabpanel" aria-labelledby="hw-tab-explore" data-wb-panel="explore" hidden>
-            <div class="v6-explore-view">
-              <img class="rb-explore-still" src="assets/media/hero-silver.webp" width="1783" height="673" loading="lazy" alt="R1 in silver seen from above.">
-              <canvas width="820" height="410" tabindex="-1" aria-label="Drag or use arrow keys to rotate. Press plus or minus to zoom."></canvas>
-              <span class="rb-explore-focus" hidden></span>
-            </div>
-            <div class="v6-wb-bar v6-wb-bar--explore">
-              <div class="v6-explore-copy">
-                <p class="rb-explore-intro" data-i18n="ex.intro">Drag to rotate, or choose a detail.</p>
-                <p class="rb-explore-caption" aria-live="polite" data-i18n="ex.home">R1 in silver</p>
-              </div>
-              <div class="v6-explore-btns" role="group" aria-label="Hardware details">
-                <button type="button" data-rb-part="ports" aria-pressed="false" data-i18n="hw.ex.ports">Mic inlets</button>
-                <button type="button" data-rb-part="plug" aria-pressed="false">USB-C</button>
-                <button type="button" data-rb-part="mute" aria-pressed="false" data-i18n="hw.ex.switch">Switch</button>
-                <button type="button" class="rb-explore-reset" hidden data-i18n="hw.ex.reset">Reset</button>
-              </div>
-            </div>
+          <!-- Collapsible Technical Specs & Gallery Link -->
+          <details class="v6-specs" id="specs">
+            <summary data-i18n="spec.summary">Technical specifications</summary>
+            <dl>
+              <div><dt data-i18n="spec.model">Model</dt><dd>Rutta Bar R1</dd></div>
+              <div><dt data-i18n="spec.host">Compatibility</dt><dd data-i18n="spec.host.v">MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio &amp; Mac Pro (Thunderbolt / USB-C Macs)</dd></div>
+              <div><dt data-i18n="spec.body">Body</dt><dd data-i18n="spec.body.v">32.0 × 5.4 × 5.5 mm CNC aluminum</dd></div>
+              <div><dt data-i18n="spec.mic">Mic inlets</dt><dd data-i18n="spec.mic.v">Two Ø 0.40 mm pinholes, 15.7 mm apart</dd></div>
+              <div><dt data-i18n="spec.ctrl">Controls</dt><dd data-i18n="spec.ctrl.v">Physical mute switch + status light</dd></div>
+              <div><dt data-i18n="spec.power">Power</dt><dd data-i18n="spec.power.v">Thunderbolt / USB-C from your Mac · no battery</dd></div>
+              <div><dt data-i18n="spec.finish">Finishes</dt><dd data-i18n="spec.finish.v">Silver, Sky Blue, Starlight, Midnight</dd></div>
+              <div><dt data-i18n="spec.where">Works in</dt><dd data-i18n="spec.where.v">At your desk and in huddle rooms</dd></div>
+            </dl>
+            <p class="v6-specs-note" data-i18n="spec.note">Plug-and-play over Mac Thunderbolt / USB-C with direct power and audio — no battery, charging dock, or extra drivers required.</p>
+          </details>
+
+          <div class="v6-hw-link-row">
+            <a class="v6-text-link" href="https://bar.rutta.io/product/r1/" target="_blank" rel="noopener" data-track="hardware_gallery" data-i18n="hw.gallery">Open the full product gallery ↗</a>
           </div>
-        </div>
-
-        <!-- 4B: Asymmetric Light Architectural Bento (1:1 Interactive CAD Inspector + Stacked Editorial Trust Proofs) -->
-        <div class="v6-proof-bento" id="privacy">
-          <!-- Left Major Interactive Card: 1:1 Light-Studio CAD Angle Switcher -->
-          <article class="v6-cad-card">
-            <div class="v6-cad-stage">
-              <img id="v6-cad-photo" data-angle="portmacro" src="assets/media/cad/portmacro-2000.webp" width="2000" height="1333" loading="lazy" alt="1:1 true scale CAD macro of Rutta Bar R1 seated flush beside MacBook MagSafe and Thunderbolt ports.">
-            </div>
-            <div class="v6-cad-foot">
-              <div class="v6-cad-pills" role="group" aria-label="1:1 hardware scale views">
-                <button type="button" data-cad-angle="portmacro" aria-pressed="true" data-i18n="v5.cad.t1">MagSafe open</button>
-                <button type="button" data-cad-angle="closedside" aria-pressed="false" data-i18n="v5.cad.t2">Lid closed</button>
-                <button type="button" data-cad-angle="overhead" aria-pressed="false" data-i18n="v5.cad.t3">2 keycaps</button>
-                <button type="button" data-cad-angle="acoustic" aria-pressed="false" data-i18n="v5.cad.t4">Dual mics</button>
-              </div>
-              <h3 data-i18n="v5.pv.1.h">Two keycaps wide. Works lid-closed.</h3>
-              <p id="v6-cad-readout" aria-live="polite" data-i18n="cad.cap.portmacro">32.0 × 5.4 × 5.5 mm · Leaves MagSafe and adjacent Thunderbolt ports completely open.</p>
-            </div>
-          </article>
-
-          <!-- Right Stacked Pair: Warm Sunlit Editorial Privacy & Local Voiceprint Cards -->
-          <div class="v6-trust-stack">
-            <article class="v6-trust-card">
-              <div class="v6-trust-photo">
-                <img src="assets/media/privacy-05-localmac.webp" width="1120" height="840" loading="lazy" alt="Rutta Bar R1 seated flush into the USB-C port of a silver MacBook on a sunlit oak desk.">
-              </div>
-              <div class="v6-trust-copy">
-                <span class="v6-trust-tag" data-i18n="v6.trust.1.tag">ON-MAC PROCESSING</span>
-                <h3 data-i18n="v5.pv.2.h">Processed on Mac. Never trains AI.</h3>
-                <p data-i18n="v5.pv.2.p">Raw audio stays and processes locally on your Mac. Admins never get access to raw audio, and your team’s conversations are never used to train models.</p>
-              </div>
-            </article>
-
-            <article class="v6-trust-card">
-              <div class="v6-trust-photo">
-                <img src="assets/media/value-optin-editorial.webp" width="1200" height="900" loading="lazy" alt="Two opted-in teammates talking at a sunlit desk while a visitor passes softly separated behind fluted glass.">
-              </div>
-              <div class="v6-trust-copy">
-                <span class="v6-trust-tag" data-i18n="v6.trust.2.tag">LOCAL VOICEPRINTS</span>
-                <h3 data-i18n="v5.pv.3.h">Enrolled voices only. Visitors discarded.</h3>
-                <p data-i18n="v5.pv.3.p">Local voiceprints recognize only teammates who opted in. Passing colleagues and unrecognized visitors are discarded in memory — never transcribed or stored.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Collapsible Technical Specs & Gallery Link -->
-        <details class="v6-specs" id="specs">
-          <summary data-i18n="spec.summary">Technical specifications</summary>
-          <dl>
-            <div><dt data-i18n="spec.model">Model</dt><dd>Rutta Bar R1</dd></div>
-            <div><dt data-i18n="spec.host">Compatibility</dt><dd data-i18n="spec.host.v">MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio &amp; Mac Pro (Thunderbolt / USB-C Macs)</dd></div>
-            <div><dt data-i18n="spec.body">Body</dt><dd data-i18n="spec.body.v">32.0 × 5.4 × 5.5 mm CNC aluminum</dd></div>
-            <div><dt data-i18n="spec.mic">Mic inlets</dt><dd data-i18n="spec.mic.v">Two Ø 0.40 mm pinholes, 15.7 mm apart</dd></div>
-            <div><dt data-i18n="spec.ctrl">Controls</dt><dd data-i18n="spec.ctrl.v">Physical mute switch + status light</dd></div>
-            <div><dt data-i18n="spec.power">Power</dt><dd data-i18n="spec.power.v">Thunderbolt / USB-C from your Mac · no battery</dd></div>
-            <div><dt data-i18n="spec.finish">Finishes</dt><dd data-i18n="spec.finish.v">Silver, Sky Blue, Starlight, Midnight</dd></div>
-            <div><dt data-i18n="spec.where">Works in</dt><dd data-i18n="spec.where.v">At your desk and in huddle rooms</dd></div>
-          </dl>
-          <p class="v6-specs-note" data-i18n="spec.note">Plug-and-play over Mac Thunderbolt / USB-C with direct power and audio — no battery, charging dock, or extra drivers required.</p>
-        </details>
-
-        <div class="v6-hw-link-row">
-          <a class="v6-text-link" href="https://bar.rutta.io/product/r1/" target="_blank" rel="noopener" data-track="hardware_gallery" data-i18n="hw.gallery">Open the full product gallery ↗</a>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SCREEN 5 · LOW-BARRIER PRICING + ORIGINAL 3-CARD DECK WAITLIST + 4 FAQS
+         SCREEN 5 · WARM CERAMIC STONE · LOW-BARRIER PRICING + ORIGINAL 3-CARD WAITLIST
          ====================================================================== -->
     <section id="pricing" class="v6-pricing" aria-labelledby="pricing-title">
       <div class="v6-container">
@@ -590,7 +691,7 @@
       </div>
     </section>
 
-    <!-- Original 3-Card Metallic Deck + 100% Preserved Waitlist Form Schema -->
+    <!-- Original 3-Card Metallic Deck + 100% Preserved Waitlist Form Schema (Upgraded to Zero-AI Real CAD Cards!) -->
     <section id="waitlist" class="v6-waitlist" aria-labelledby="waitlist-title">
       <div class="r1-research">
         <div class="r1-research-head">
@@ -620,15 +721,15 @@
                 </article>
 
                 <article class="r1-wl-dcard r1-wl-dcard--photo r1-wl-dcard--fit" data-deck-card="1" data-pos="1" aria-hidden="true">
-                  <div class="r1-wl-dcard-top"><span data-i18n="wl.deck.t2">On Mac</span><em>2 / 3</em></div>
-                  <img src="assets/media/privacy-05-localmac.webp" width="1120" height="840" loading="lazy" alt="Rutta Bar R1 seated flush into the USB-C port of a silver MacBook on a sunlit oak desk.">
+                  <div class="r1-wl-dcard-top"><span data-i18n="wl.deck.t2">Flush fit</span><em>2 / 3</em></div>
+                  <img src="assets/media/cad/portmacro-2000.webp" width="2000" height="1333" loading="lazy" alt="1:1 CAD close-up of Rutta Bar R1 seated flush beside MacBook MagSafe and Thunderbolt ports.">
                   <div class="r1-wl-dcard-cap"><span data-i18n="wl.deck.cap2">32.0 × 5.4 mm · USB-C direct, no battery</span></div>
                 </article>
 
                 <article class="r1-wl-dcard r1-wl-dcard--photo r1-wl-dcard--mute" data-deck-card="2" data-pos="2" aria-hidden="true">
                   <div class="r1-wl-dcard-top"><span data-i18n="wl.deck.t3">Mute switch</span><em>3 / 3</em></div>
-                  <img src="assets/media/privacy-r1-mute.webp" width="1600" height="900" loading="lazy" alt="Rutta Bar R1 physical mute switch with visible orange indicator.">
-                  <div class="r1-wl-dcard-cap"><span data-i18n="wl.deck.cap3">Physical mute · Visible status light</span></div>
+                  <img src="assets/media/cad/mute-3a1fba67d2-2000.webp" width="2000" height="800" loading="lazy" alt="1:1 CAD close-up of Rutta Bar R1 physical mute switch revealing the safety-orange block.">
+                  <div class="r1-wl-dcard-cap"><span data-i18n="wl.deck.cap3">Physical mute · Visible orange marker</span></div>
                 </article>
               </div>
             </div>
@@ -832,9 +933,9 @@ Daily apps ready.</h2>
         <div class="v6-foot-col">
           <strong data-i18n="foot.c1">Explore</strong>
           <a href="#demo" data-i18n="v6.nav.demo">Live demo</a>
+          <a href="#privacy" data-i18n="v6.nav.privacy">Physical privacy</a>
           <a href="#moments" data-i18n="v6.nav.moments">Moments</a>
           <a href="apps/" data-keep-lang data-i18n="nav.apps">Apps in action</a>
-          <a href="#hardware" data-i18n="v6.nav.hardware">Hardware &amp; Privacy</a>
         </div>
         <div class="v6-foot-col">
           <strong data-i18n="foot.c2">Specs &amp; Hardware</strong>
@@ -875,12 +976,12 @@ Daily apps ready.</h2>
     </div>
   </dialog>
 
-  <script defer src="assets/js/i18n.js?v=v6a"></script>
-  <script defer src="assets/js/v6.js?v=v6a"></script>
-  <script defer src="assets/js/app-cases.js?v=v6a"></script>
-  <script defer src="assets/js/explore.js?v=v6a"></script>
-  <script defer src="assets/js/leads.js?v=v6a"></script>
-  <script defer src="assets/js/research.js?v=v6a"></script>
-  <script defer src="assets/js/analytics.js?v=v6a"></script>
+  <script defer src="assets/js/i18n.js?v=v6b"></script>
+  <script defer src="assets/js/v6.js?v=v6b"></script>
+  <script defer src="assets/js/app-cases.js?v=v6b"></script>
+  <script defer src="assets/js/explore.js?v=v6b"></script>
+  <script defer src="assets/js/leads.js?v=v6b"></script>
+  <script defer src="assets/js/research.js?v=v6b"></script>
+  <script defer src="assets/js/analytics.js?v=v6b"></script>
 </body>
 </html>
