@@ -648,7 +648,7 @@
                       </span>
                     </div>
                     <ul class="hs-bullets">
-                      <li><mark data-result="1">${zh ? '录音会上传云端吗？' : 'Does audio leave the Mac?'}</mark> ${zh ? '客户的技术总监问了两次。' : 'The CTO asked twice.'}</li>
+                      <li><mark data-result="1">${zh ? '录音会上传云端吗？' : 'Does audio leave the Mac?'}</mark> ${zh ? '技术总监问了两遍。' : 'The CTO asked twice.'}</li>
                       <li><mark data-result="2">${zh ? '周二演示本机存储' : 'Tuesday demo of local storage'}</mark> ${zh ? '请她试试实体静音开关。' : 'Let her try the mute switch.'}</li>
                     </ul>
                     <div class="hs-card-foot">

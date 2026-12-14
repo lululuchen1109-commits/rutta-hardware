@@ -81,11 +81,9 @@
     selectFinish(selected || tones[0]);
   }
   const en = {
-    "title": "Considering R1 for your team?",
-    "intro": "Get a one-page example to share with your team. See how a change of plans becomes a Gmail draft and a Notion update, and who approves each one.",
     "email": "Email",
-    "submit": "Request PDF",
-    "privacy": "We’ll only use your email to reply to this request. No marketing emails.",
+    "submit": "Learn more",
+    "privacy": "Only for this conversation. No marketing emails.",
     "invalid": "Enter a valid email address.",
     "error": "We couldn’t submit your details. Please try again.",
     "draft": "Your message is ready. Send it from your email app to reach us.",
@@ -93,14 +91,13 @@
     "copy": "Copy message",
     "copied": "Copied",
     "edit": "Edit email",
-    "subject": "Rutta Bar R1 workflow example",
-    "greeting": "Hi, could you send me the one-page Rutta Bar R1 example for Gmail and Notion?",
+    "subject": "A question about Rutta Bar R1",
+    "greeting": "Hi, I’d like to learn more about Rutta Bar R1 and how our team could use it.",
     "sending": "Sending…",
-    "emailHint": "Send the request in your email app.",
     "saved": "Email saved on this Mac. No message was sent.",
     "emailPh": "you@company.com",
     "dismiss": "Dismiss invitation",
-    "invite": "Get the R1 team guide · PDF",
+    "invite": "Want to know more about R1?",
     "collapse": "Collapse email form"
   };
   const t = key => window.ruttaT('lead.' + key, en[key]);
@@ -240,12 +237,7 @@
   function render() {
     updateToggle();
     quick.setAttribute('aria-label',t('submit'));
-    quick.querySelector('#quick-notice').textContent = t('privacy') + (local ? '' : ' ' + t('emailHint'));
-    if (panel) {
-      const notice = panel.querySelector('#contact-route');
-      notice.hidden = local;
-      notice.textContent = local ? '' : t('emailHint');
-    }
+    quick.querySelector('#quick-notice').textContent = t('privacy');
     for (const entry of forms) {
       const {form,input,button,error,status,actions,open,copy,edit,result} = entry;
       const done = state === 'saved' || state === 'draft';

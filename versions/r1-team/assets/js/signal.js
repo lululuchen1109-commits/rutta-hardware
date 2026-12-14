@@ -1,7 +1,13 @@
 // The routes live in the gutter. Only a short pulse travels over the actual words.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const canHover = matchMedia('(hover: hover)');
   const rect = node => node.getBoundingClientRect();
+  // Start and finish on a real line of text when a highlighted phrase wraps.
+  function fragment(node) {
+    const lines=[...node.getClientRects()];
+    return lines.reduce((a,b)=>a.width>b.width ? a : b,lines[0]) || rect(node);
+  }
   const center = (a,b) => (a+b)/2;
   const clamp = (x,min,max) => Math.max(min,Math.min(max,x));
   const point = (x,y) => Math.round(x*10)/10 + ',' + Math.round(y*10)/10;
@@ -17,19 +23,63 @@
     const svg = link.querySelector('svg');
     const core = link.querySelector('.signal-core');
     const bars=[...core.querySelectorAll('i')];
-    const seen = new IntersectionObserver(entries => link.classList.toggle('in-view',entries[0].isIntersecting));
-    seen.observe(root);
-    let source, fields=[], paths=[], flights=[];
+    let source, fields=[], paths=[], flights=[], pulses=[];
     let layoutKey='';
-    const cancel = () => { flights.forEach(e=>e.remove()); flights=[] };
+    const cancel = () => {
+      flights.forEach(e=>e.remove());
+      pulses.forEach(a=>a.cancel());
+      flights=[];
+      pulses=[];
+    };
+
+    // The silent preview follows the same cues as listening. Only explicit clicks
+    // may move the page or start audio. Give manual exploration priority.
+    const events = new AbortController();
+    let timer, visible=false, audio, preview, resumeAt=0;
+    function schedule(delay, first=false) {
+      clearTimeout(timer);
+      if (!visible || document.hidden || reduce.matches || !audio?.paused) return;
+      timer=setTimeout(()=>{
+        const occupied=root.querySelector('.trace-source:focus-visible,.sync-line:focus-visible,dialog[open],.proposal:not([data-state="review"])');
+        const hovering=canHover.matches && root.querySelector('.trace-source:hover,.sync-line:hover');
+        if (!occupied && !hovering) preview(first || root.dataset.signal==='2' ? 1 : 2);
+        schedule(3600);
+      },delay);
+    }
+    function reset() {
+      cancel();
+      const hold=resumeAt-performance.now();
+      schedule(Math.max(450,hold),hold<=0);
+    }
+    const seen = new IntersectionObserver(entries=>{
+      visible=entries[entries.length-1].isIntersecting;
+      link.classList.toggle('in-view',visible);
+      reset();
+    },{rootMargin:'-24px 0px -56px'});
+    function guide(player, step) {
+      audio=player;
+      preview=step;
+      const options={signal:events.signal};
+      const hold=()=>{
+        resumeAt=performance.now()+5200;
+        schedule(5200);
+      };
+      for(const event of ['play','pause','seeked']) audio.addEventListener(event,hold,options);
+      for(const event of ['pointerdown','focusin','pointerout']) root.addEventListener(event,e=>{
+        if(e.target.closest('.trace-source,.sync-line,.meet-open,.confirm,.undo')) hold();
+      },options);
+      document.addEventListener('visibilitychange',reset,options);
+      reduce.addEventListener('change',reset,options);
+      seen.observe(core);
+    }
 
     function draw() {
       if (!source || !source.isConnected || !fields.length || !fields[0].isConnected) return;
-      const base=rect(root), from=rect(sourceBox), to=destinations.map(rect), word=rect(source);
+      const base=rect(root), from=rect(sourceBox), to=destinations.map(rect), word=fragment(source);
       const stack=to[0].top>=from.bottom-1;
       const rtl=!stack && to[0].right<=from.left+1;
       const localX=x=>x-base.left, localY=y=>y-base.top;
-      const ends=fields.map(rect);
+      const ends=fields.map(fragment);
       const startY=localY(center(word.top,word.bottom));
       const startX=localX(center(word.left,word.right));
       const ys=ends.map(box=>localY(center(box.top,box.bottom)));
@@ -91,9 +141,21 @@
       svg.innerHTML=markup;
     }
 
+    function breathe(node,delay) {
+      // Only paint the highlight. The baseline and glyphs stay still, even on wraps.
+      pulses.push(node.animate([
+        {offset:.38, backgroundColor:'color-mix(in srgb,var(--tint) 54%,var(--wire-a))',
+          boxShadow:'inset 0 -1.5px var(--wire-b),0 0 0 3px rgb(var(--wire-rgb)/.21),0 0 16px rgb(var(--wire-rgb)/.38)'}
+      ],{duration:1850,delay,easing:'ease-in-out'}));
+    }
     function send() {
-      if(reduce.matches || !paths.length || !CSS.supports('offset-path','path("M0 0L1 1")'))return;
-      cancel();
+      if(reduce.matches || !paths.length) return;
+      // A quote can include both a customer name and the quantity from a second speaker.
+      const phrases=sourceBox.querySelectorAll('.trace-source[data-point="'+root.dataset.signal+'"]');
+      if (phrases.length>1 && audio?.paused) phrases.forEach(node=>breathe(node,0));
+      else breathe(source,0);
+      fields.forEach((field,i)=>breathe(field,500+i*115));
+      if(!CSS.supports('offset-path','path("M0 0L1 1")'))return;
       paths.forEach((d,i)=>{
         const packet=document.createElement('span');
         packet.className='signal-flight';
@@ -104,18 +166,15 @@
           {offsetDistance:'0%',opacity:0},{offsetDistance:'12%',opacity:1,offset:.15},
           {offsetDistance:'95%',opacity:1,offset:.93},{offsetDistance:'100%',opacity:0}
         ],{duration:780+i*115,easing:'cubic-bezier(.32,.05,.28,1)'});
-        const target=fields[i];
-        move.onfinish=()=>{
-          if (!packet.isConnected) return;
-          packet.remove();
-          target.animate([{boxShadow:'0 0 0 1px var(--wire-a)'},{boxShadow:'0 0 0 9px transparent'}],{duration:470,easing:'ease-out'});
-        };
+        move.onfinish=()=>packet.remove();
       });
     }
     const resize = new ResizeObserver(draw);
     [root,sourceBox,...destinations].forEach(node=>resize.observe(node));
     return {
+      guide,
       show(word,targets,n,animate=true) {
+        cancel();
         source=word;
         fields=targets;
         root.dataset.signal=n;
@@ -136,6 +195,8 @@
         });
       },
       dispose() {
+        clearTimeout(timer);
+        events.abort();
         cancel();
         resize.disconnect();
         seen.disconnect();

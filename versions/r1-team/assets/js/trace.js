@@ -34,7 +34,16 @@
       label.setAttribute('aria-describedby',field.id);
       label.setAttribute('aria-label',phrase.textContent + ' → ' + tag(id, +n-1));
       label.title = tag(id,+n-1);
-      phrase.replaceWith(label);
+      // Keep punctuation with its phrase on narrow screens.
+      const tail=phrase.nextSibling;
+      const suffix=tail?.textContent.match(/^[.,?!，。！？、”]+/)?.[0];
+      if (suffix) {
+        const group=document.createElement('span');
+        group.className='trace-phrase';
+        group.append(label,suffix);
+        tail.deleteData(0,suffix.length);
+        phrase.replaceWith(group);
+      } else phrase.replaceWith(label);
       return label;
     });
 
@@ -71,6 +80,7 @@
       cue = i;
     }
     select(buttons[0]);
+    signal.guide(audio,n=>select(n===1 ? buttons[0] : buttons[buttons.length-1],true));
     const resume = () => { cue = null; follow(); };
     audio.addEventListener('play',resume);
     audio.addEventListener('seeked',resume);

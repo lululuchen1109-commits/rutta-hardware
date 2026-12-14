@@ -175,8 +175,7 @@
 .lead-control .contact-primary:disabled { opacity:.6; cursor:default }
 :is(.contact-panel,#quick-contact) .contact-primary:enabled:hover { background:#373736 }
 .lead-capture .lead-error { margin:.65em 0 0; color:#a53521; font-size:var(--join-small); line-height:1.35 }
-.lead-capture .lead-policy,.lead-capture .lead-mode { font-size:var(--join-small); margin-top:1.05em; line-height:1.55; color:#54534e; text-wrap:pretty }
-.lead-capture .lead-mode { margin-top:.18em; color:#62615b }
+.lead-capture .lead-policy { font-size:var(--join-small); margin-top:1.05em; line-height:1.55; color:#54534e; text-wrap:pretty }
 .contact-response { overflow-wrap:anywhere }
 .contact-response [role=status]:focus { outline:none }
 .contact-response .draft-actions { margin-top:.95em; display:flex; align-items:center; flex-wrap:wrap; gap:.28em 1em }

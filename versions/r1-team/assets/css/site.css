@@ -707,7 +707,7 @@ html:has(dialog[open]){overflow:hidden}
 #sync .sync-lines{display:grid;gap:.4em}
 #sync .sync-line{
   display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:.55em;text-align:start;
-  align-items:baseline;line-height:1.62;font-weight:480;color:white;font-size:1.02em;
+  align-items:baseline;line-height:1.85;font-weight:480;color:white;font-size:1.02em;
   text-shadow:0 1px 5px #0007;padding-block:.18em;border-radius:.32em;
 }
 #sync .sync-line b{font-size:.85em;font-weight:560;color:#fffc}
@@ -720,7 +720,7 @@ html:has(dialog[open]){overflow:hidden}
 #sync [data-point]{
   --accent:#934900;--tint:#ffdfad;--foreground:#66380e;
   background:var(--tint);color:var(--foreground);text-shadow:none;position:relative;
-  display:inline-flex;align-items:center;gap:.32em;padding:.08em .38em .08em .23em;
+  display:inline-flex;align-items:center;gap:.27em;padding:.04em .3em .06em .21em;
   border-radius:.32em;line-height:1.32;font-weight:560;white-space:nowrap;
   vertical-align:baseline;transition:box-shadow .18s;
 }
@@ -728,10 +728,10 @@ html:has(dialog[open]){overflow:hidden}
 #sync [data-point]:before{
   content:attr(data-point);display:grid;place-items:center;border-radius:50%;
   background:var(--accent);color:white;width:1.44em;height:1.44em;
-  font:630 .75em/1 var(--font-body);flex:none;align-self:center;
+  font:630 .71em/1 var(--font-body);flex:none;align-self:center;
 }
-#sync .sl-new p{line-height:1.76;text-wrap:pretty}
-#sync .sl-new [data-point]{font-size:.97em}
+#sync .sl-new p{line-height:1.9;text-wrap:pretty}
+#sync .sync-line [data-point],#sync .sl-new [data-point]{font-size:.97em;margin-inline:.24em}
 #sync .meeting-paper .nt-agenda{display:none}
 #sync .meeting-paper .nt-fields{row-gap:.78em}
 #sync .meeting-paper .nt-content{padding-block:1.15em 1.35em}
@@ -748,7 +748,7 @@ html:has(dialog[open]){overflow:hidden}
   #sync .sync-scene:after{background:linear-gradient(180deg,transparent 11%,#17140f40 23%,#17140fcc 45%,#17140ff5 90%)}
   #sync .sync-photo{object-position:50% 20%}
   #sync .sync-lines{gap:.2em}
-  #sync .sync-line{font-size:.94em;line-height:1.55;min-height:2.2em}
+  #sync .sync-line{font-size:.94em;line-height:1.8;min-height:2.2em}
   #sync .sync-line b{font-size:.82em}
 }
 @media(max-width:480px){

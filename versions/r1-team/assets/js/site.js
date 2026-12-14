@@ -210,10 +210,11 @@
  let lastTurn=-1;
  function projectTurn(turn,animate=true){
    const n=turn===0?'1':'2';
-   const source=$('[data-point]',lines[turn]) || lines[turn].lastElementChild;
+   const source=$('[data-point]',lines[turn===0 ? 0 : 1]);
    const targets=papers.map(p=>p.querySelector('[data-point="'+n+'"]'));
    if (targets.every(Boolean)) routes.show(source,targets,n,animate);
  }
+ routes.guide(excerpt,n=>projectTurn(n-1));
  lines.forEach((line,i)=>{
    const preview=()=>{if(excerpt.paused)projectTurn(i)};
    line.onpointerenter=e=>{if (e.pointerType==='mouse') preview()};
