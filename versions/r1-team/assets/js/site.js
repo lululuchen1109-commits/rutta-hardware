@@ -1,0 +1,182 @@
+(() => {
+ const $ = (s, root=document) => root.querySelector(s);
+ const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+ const {BRAND_SVGS, AUDIO_MANIFEST, DAY_ORDER, getCase, isZh, pick, buildRightColumn, APP_ALIASES} = R1;
+ const t = key => window.ruttaT(key);
+ const mast=$('.mast'), burger=$('#burger');
+ function restyle(){mast.classList.toggle('solid',scrollY>26)}
+ addEventListener('scroll',restyle,{passive:true}); restyle();
+ function menu(state){
+   burger.setAttribute('aria-expanded',state);
+   $('#menu').classList.toggle('open',state);
+ }
+ burger.onclick=()=>menu(!$('#menu').classList.contains('open'));
+ document.addEventListener('click',ev=>{if (!burger.contains(ev.target)) menu(false)});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape') menu(false)});
+ // One player drives the recording, speaker highlights and CRM detail.
+ const audio=$('#audio'), play=$('#play'), seek=$('.seek input');
+ const initial=APP_ALIASES[(new URLSearchParams(location.search).get('app')||'').toLowerCase()];
+ let selected=DAY_ORDER.includes(initial)?initial:'hubspot', recording, frame;
+ const headings={hubspot:['title','intro'],gmail:['gm','gmi'],claude:['cl','cli'],notion:['nt','nti'],slack:['sl','sli'],cursor:['cu','cui'],apple:['ap','api']};
+ const formatTime=s=>'0:'+String(Math.round(s)).padStart(2,'0');
+ function render(id){
+   audio.pause();
+   selected=id;
+   const zh=isZh(), item=getCase(id);
+   recording=AUDIO_MANIFEST[id][zh?'zh':'en'];
+   audio.src='assets/'+recording.src;
+   $('#waveform').innerHTML=recording.waveform.map(h=>'<i style="height:'+h+'px"></i>').join('');
+   $('#audio-error').textContent='';
+   const pair=headings[id];
+   window.ruttaSet($('#case-title'),'d.'+pair[0]);
+   window.ruttaSet($('#case-intro'),'d.'+pair[1]);
+
+   $('#case-context').hidden=id!=='hubspot';
+   $('#case-name').innerHTML=BRAND_SVGS[id]+pick(item.dockName,zh);
+   showSelected();
+   $('#safeguard').hidden=!['hubspot','gmail'].includes(id);
+   window.ruttaSet($('#safeguard'),id==='gmail'?'d.gnote':'d.note');
+   $('#voices').innerHTML=item.turns.map((turn,i)=>
+     '<div class="speaker" dir="ltr"><img width="36" height="36" src="'+turn.avatar+'" alt=""><div><strong>'+turn.name+'</strong><time>'+formatTime(recording.turns[i].start)+'</time><p>'+pick(turn.html,zh)+'</p></div></div>').join('');
+   const desk=$('#desktop');
+   desk.dataset.case=id;
+   desk.innerHTML=buildRightColumn(item,zh);
+   // The app window is an illustration, not a second set of controls.
+   desk.querySelectorAll('a,button,input').forEach(node=>{node.tabIndex=-1;node.setAttribute('inert','')});
+   update();
+ }
+ function update(){
+   if(!recording)return;
+   const length=audio.duration||recording.duration, now=audio.currentTime;
+   const percent=Math.min(100,now*100/length);
+   const on=!audio.paused, done=audio.ended;
+   seek.value=percent;
+   Array.from(document.getElementById("waveform").children).forEach((el,i)=>el.classList.toggle("past",i<percent*recording.waveform.length/100));
+   $('#duration').textContent=formatTime(!now||done?length:now);
+   play.classList.toggle('playing',on);
+   play.setAttribute('aria-label',t(on?'d.pause':done?'d.again':'d.play'));
+   const index=recording.turns.findIndex(({start,end})=>now>=start&&now<end);
+   $$('.speaker').forEach((el,i)=>el.classList.toggle('speaking',i===index&&on));
+   $$('.hs-bullets li',$('#desktop')).forEach((el,i)=>el.classList.toggle('highlight',i===index&&on));
+ }
+ function tick(){
+   cancelAnimationFrame(frame);
+   const loop=()=>{update();if(!audio.paused)frame=requestAnimationFrame(loop)};
+   loop();
+ }
+ function start(){
+   $('#audio-error').textContent='';
+   if(audio.error)audio.load();
+   audio.play().catch(e=>{if(e.name!=='AbortError')$('#audio-error').textContent=t('d.error')});
+ }
+ play.onclick=()=>audio.paused?start():audio.pause();
+ audio.onplay=tick;
+ audio.onpause=audio.onended=audio.onseeked=audio.onloadedmetadata=update;
+ seek.oninput=()=>{audio.currentTime=Number(seek.value)*(audio.duration||recording.duration)/100;update()};
+
+ // A destination is a shortcut to a specific recording and its proposed output.
+ const wires=$('.paths'), map=$('.spread'), places=$$('.destination');
+ const buttons=$('.examples');
+ const compact=matchMedia('(max-width:720px)');
+ const mutedMotion=matchMedia('(prefers-reduced-motion:reduce)');
+ const label=id=>pick(getCase(id).dockName,isZh());
+ const colors=['#ee7748','#da574a','#3982e9','#d97848','#544f4c','#358a77'];
+ function drawPaths(){
+   wires.setAttribute('viewBox',compact.matches?'0 0 360 300':'0 0 1000 300');
+   wires.innerHTML=places.map((place,i)=>{
+     const side=i<3?-1:1, k=i%3;
+     const ex=500+side*(k===1?340:290), ey=36+k*114, sx=500+side*118, sy=150+side*17;
+     const mx=180+side*[92,145,38][k], my=[30,135,260][k];
+     const path=compact.matches ?
+      (k===1?'M180 140 L'+mx+' '+my:'M180 140 C180 '+my+' '+mx+' 150 '+mx+' '+my):
+      'M'+sx+' '+sy+' C'+(sx+side*112)+' '+sy+' '+(ex-side*94)+' '+ey+' '+ex+' '+ey;
+     return '<g style="--tone:'+colors[i]+';--delay:'+(-i*.86)+'s"><path d="'+path+'"/><path class="packet" pathLength="100" d="'+path+'"/></g>';
+   }).join('');
+ }
+ drawPaths();
+ compact.addEventListener('change',drawPaths);
+ places.forEach((el,i)=>{
+   $('.app-symbol',el).innerHTML=BRAND_SVGS[el.dataset.icon];
+   const hover=value=>wires.children[i].classList.toggle('active',value);
+   el.onpointerenter=el.onfocus=()=>hover(true);
+   el.onpointerleave=el.onblur=()=>hover(false);
+   el.onclick=()=>openExample(el.dataset.app,false);
+ });
+ $$('[data-brand]').forEach(el=>el.innerHTML=BRAND_SVGS[el.dataset.brand]);
+ const photo=$('#fit-view');
+ $$('.preview,.hardware-shot').forEach(b=>b.onclick=()=>photo.showModal());
+ $('.close-view').onclick=()=>photo.close();
+ $('.fit-text a').onclick=()=>photo.close();
+ photo.onclick=e=>{if(e.target===photo)photo.close()};
+ function choose(id){
+   if(selected!==id)render(id);
+ }
+ function openExample(id,listen){
+   choose(id);
+   if(listen){
+     if(!audio.paused || audio.ended)audio.currentTime=0;
+     start();
+   }
+   const target=compact.matches&&listen?$('.playback'):$('.examples');
+   target.scrollIntoView({block:'start'});
+   if(listen)play.focus({preventScroll:true});
+ }
+ $('.actions [data-demo]').onclick=()=>openExample('hubspot',true);
+ function setSelectors(){
+   buttons.innerHTML=DAY_ORDER.map(id=>'<button type="button" data-app="'+id+'" aria-pressed="'+(id===selected)+'">'+BRAND_SVGS[id]+'<span>'+label(id)+'</span></button>').join('');
+   $$('button',buttons).forEach(btn=>btn.onclick=()=>choose(btn.dataset.app));
+ }
+ function showSelected(){
+   const item=$('[data-app="'+selected+'"]',buttons);
+   if(!item)return;
+   for(const b of buttons.children)b.setAttribute('aria-pressed',b===item);
+   if(buttons.scrollWidth>buttons.clientWidth){
+     const diff=item.getBoundingClientRect().left-buttons.getBoundingClientRect().left;
+     buttons.scrollBy({left:diff+(item.offsetWidth-buttons.clientWidth)/2,behavior:'instant'});
+   }
+ }
+ // The gallery changes only on request. Each quote links back to its own sample.
+ const rail=$('.rail'), cards=$$('.moment');
+ let activeCard=0;
+ function selectStory(i){
+   activeCard=(i+cards.length)%cards.length;
+   cards.forEach((el,k)=>{
+     $('.expand',el).setAttribute('aria-expanded',k===activeCard);
+     $('.moment-body',el).inert=k!==activeCard;
+     $('[data-listen]',el).tabIndex=k===activeCard?0:-1;
+   });
+   const current=cards[activeCard], rtl=document.dir==='rtl';
+   const shift=(rtl?current.getBoundingClientRect().right-innerWidth:current.getBoundingClientRect().left);
+   const inset=parseFloat(getComputedStyle(rail).paddingInlineStart);
+   rail.scrollBy({left:shift+(rtl?inset:-inset),behavior:mutedMotion.matches?'instant':'smooth'});
+ }
+ cards.forEach((card,i)=>{
+   $('.moment-body',card).inert=i!==0;
+   $('.expand',card).onclick=()=>selectStory(i);
+   $('[data-listen]',card).onclick=()=>openExample(card.dataset.for,true);
+ });
+ $('.prev').onclick=()=>selectStory(activeCard-1);
+ $('.next').onclick=()=>selectStory(activeCard+1);
+ const proposal=$('.proposal');
+ function decide(state){
+   proposal.dataset.state=state;
+   const reviewing=state==='review';
+   $('.confirm').hidden=!reviewing;
+   $('.undo').hidden=reviewing;
+   window.ruttaSet($('.scope'),reviewing?'s.preview':state==='approve'?'s.after':'s.keep');
+ }
+ $('.yes').onclick=()=>decide('approve');
+ $('.no').onclick=()=>decide('keep');
+ $('.undo').onclick=()=>decide('review');
+ let first=true;
+ document.addEventListener('ruttalang',()=>{
+   setSelectors();
+   render(selected);
+   $('.seek input').setAttribute('aria-label',t('d.seek'));
+   if(first){
+     const target=location.hash?document.getElementById(location.hash.slice(1)):initial&&buttons;
+     if(target)target.scrollIntoView({behavior:'instant'});
+   }
+   first=false;
+ });
+})();
