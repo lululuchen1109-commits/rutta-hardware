@@ -202,7 +202,7 @@
   "lead.greeting": "Hi, I’d like to learn more about Rutta Bar R1 and how our team could use it.",
   "lead.sending": "Sending…",
   "lead.saved": "Email saved on this Mac. No message was sent.",
-  "lead.emailPh": "you@company.com",
+  "lead.emailPh": "Enter your email",
   "sync.title": "Friday’s meeting just moved.",
   "sync.quote": "I’ve got a client meeting Friday afternoon. Can we move our weekly check-in to <mark data-point=\"1\">ten that morning</mark>?",
   "sync.listen": "Hear the conversation",

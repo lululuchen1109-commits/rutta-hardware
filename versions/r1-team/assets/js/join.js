@@ -91,7 +91,7 @@
     "greeting": "Hi, I’d like to learn more about Rutta Bar R1 and how our team could use it.",
     "sending": "Sending…",
     "saved": "Email saved on this Mac. No message was sent.",
-    "emailPh": "you@company.com",
+    "emailPh": "Enter your email",
     "dismiss": "Dismiss invitation",
     "invite": "Want to know more about R1?",
     "collapse": "Collapse email form"
