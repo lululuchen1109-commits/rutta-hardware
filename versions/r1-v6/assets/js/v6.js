@@ -97,24 +97,13 @@
     });
   });
 
-  /* 4a. Screen 3 Contained Privacy Stage Tabs (Draggable Switch | 1:1 CAD Macro) */
-  document.querySelectorAll('[data-pv-tabs]').forEach(frame => {
-    const tabs = [...frame.querySelectorAll('[data-pv-tab]')];
-    const panels = [...frame.querySelectorAll('[data-pv-panel]')];
-    function selectPv(name) {
-      frame.dataset.pvActive = name;
-      tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.pvTab === name)));
-      panels.forEach(p => { p.hidden = p.dataset.pvPanel !== name; });
-    }
-    tabs.forEach(t => t.addEventListener('click', () => selectPv(t.dataset.pvTab)));
-  });
-
   /* 4. Official Calibrated Draggable Physical Mute Switch (Screen 3 Stage) */
   const swSection = document.getElementById('switch');
   if (swSection) {
     const photo = swSection.querySelector('.rb-switch-still');
     const handle = swSection.querySelector('.rb-switch-handle');
     const callout = handle?.querySelector('.rb-switch-callout span');
+    const badge = swSection.querySelector('[data-switch-badge]');
     const reading = swSection.querySelector('.rb-switch-reading');
     const choices = [...swSection.querySelectorAll('[data-mode]')];
     const shot = swSection.querySelector('.rb-switch-shot');
@@ -147,6 +136,7 @@
       const muted = mode === 'mute';
       handle?.setAttribute('aria-checked', String(muted));
       SET(callout, muted ? 'v6.sw.drag.muted' : 'v6.sw.drag.live');
+      SET(badge, 'v6.sw.badge.' + mode);
       SET(reading, 'v5.pv.cap.' + mode);
       choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     }
@@ -364,6 +354,7 @@
     const panels = [...wb.querySelectorAll('[data-wb-panel]')];
 
     function openWorkbenchTab(name) {
+      wb.dataset.wbActive = name;
       tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.wbTab === name)));
       panels.forEach(p => { p.hidden = p.dataset.wbPanel !== name; });
     }
