@@ -610,5 +610,7 @@
   "cad.cap.mute": "Physical slide switch exposes a vivid safety-orange mechanical block inside the CNC aluminum housing — cutting microphone power at the circuit level.",
   "v6.trust.3.tag": "SPEAKER CONFIRMATION &amp; LOCKS",
   "v6.trust.3.h": "Speakers confirm first. Sensitive actions locked.",
-  "v6.trust.3.p": "Only people in the conversation see a note first — one tap confirms team sync. Emails stay draft-only (never auto-sent), and CRM deal amounts stay hard-locked."
+  "v6.trust.3.p": "Only people in the conversation see a note first — one tap confirms team sync. Emails stay draft-only (never auto-sent), and CRM deal amounts stay hard-locked.",
+  "v6.pv.tab1": "Physical mute switch",
+  "v6.pv.tab2": "1:1 true-scale macro"
 }

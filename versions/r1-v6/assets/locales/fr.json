@@ -610,5 +610,7 @@
   "cad.cap.mute": "L’interrupteur mécanique découvre un bloc orange vif dans le boîtier CNC et coupe l’alimentation du micro au niveau du circuit.",
   "v6.trust.3.tag": "VALIDATION &amp; VERROUS",
   "v6.trust.3.h": "Validé par les participants. Actions sensibles verrouillées.",
-  "v6.trust.3.p": "Seuls les participants voient la note d’abord. Les e-mails restent en brouillon et les montants CRM restent verrouillés."
+  "v6.trust.3.p": "Seuls les participants voient la note d’abord. Les e-mails restent en brouillon et les montants CRM restent verrouillés.",
+  "v6.pv.tab1": "Interrupteur physique",
+  "v6.pv.tab2": "Macro 1:1 réelle"
 }

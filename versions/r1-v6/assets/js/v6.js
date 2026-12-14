@@ -97,7 +97,19 @@
     });
   });
 
-  /* 4. Official Calibrated Draggable Physical Mute Switch (Screen 3 Darkroom) */
+  /* 4a. Screen 3 Contained Privacy Stage Tabs (Draggable Switch | 1:1 CAD Macro) */
+  document.querySelectorAll('[data-pv-tabs]').forEach(frame => {
+    const tabs = [...frame.querySelectorAll('[data-pv-tab]')];
+    const panels = [...frame.querySelectorAll('[data-pv-panel]')];
+    function selectPv(name) {
+      frame.dataset.pvActive = name;
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.pvTab === name)));
+      panels.forEach(p => { p.hidden = p.dataset.pvPanel !== name; });
+    }
+    tabs.forEach(t => t.addEventListener('click', () => selectPv(t.dataset.pvTab)));
+  });
+
+  /* 4. Official Calibrated Draggable Physical Mute Switch (Screen 3 Stage) */
   const swSection = document.getElementById('switch');
   if (swSection) {
     const photo = swSection.querySelector('.rb-switch-still');

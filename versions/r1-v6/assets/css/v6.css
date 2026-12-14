@@ -973,8 +973,10 @@ html[dir="rtl"] .r1-ac-stage {
    SCREEN 3 — SUNLIT HORIZONTAL EXPANDABLE STORY RAIL + LIVING TEAM SYNC
    ========================================================================== */
 .v6-moments {
-  background: #ffffff;
-  padding: clamp(76px, 8vw, 120px) 0 clamp(84px, 9vw, 132px);
+  background: var(--stone);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: clamp(76px, 8vw, 116px) 0 clamp(80px, 8.5vw, 124px);
 }
 
 .v6-story-wrap {
@@ -1355,43 +1357,106 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
 .v6-vis-assign.is-assigned { background: #0b0d14; color: #ffffff; border-color: #0b0d14; }
 
 /* ==========================================================================
-   SCREEN 3 — PROMOTED DEEP OBSIDIAN HARDWARE DARKROOM (ZERO AI!)
-   3A: Official Real-Hardware Interactive Draggable Orange Mechanical Switch
-   3B: 5-Angle 1:1 Industrial CAD Macro + 3 Swiss Engineering Privacy Contract Cards
+   SCREEN 3 — PURE ARCHITECTURAL WHITE · TIGHT PHYSICAL PRIVACY CHAPTER
+   Zero full-bleed black void; one contained 1120px hardware frame + hairline strip
    ========================================================================== */
-.v6-privacy-darkroom {
-  background: radial-gradient(ellipse 84% 48% at 50% 0%, #151926 0%, #0b0d13 54%, #090b10 100%);
-  padding: clamp(84px, 8.8vw, 132px) 0 clamp(84px, 8.8vw, 132px);
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, .06);
+.v6-container--tight { max-width: 1120px; }
+.v6-head--compact { margin-bottom: clamp(24px, 2.8vw, 34px); }
+
+.v6-privacy {
+  background: #ffffff;
+  padding: clamp(72px, 7.5vw, 108px) 0 clamp(76px, 7.5vw, 112px);
 }
 
-/* 3A: Interactive Draggable Mechanical Switch Hero Stage */
+/* 3A: Single Contained Hardware Stage Floating Cleanly on Pure White */
+.v6-pv-frame {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #0d1017;
+  border: 1px solid rgba(11, 13, 20, .11);
+  box-shadow: 0 32px 72px -38px rgba(11, 13, 20, .34), 0 4px 14px -6px rgba(11, 13, 20, .06);
+}
+.v6-pv-tabs {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 20px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(12, 15, 22, .74);
+  border: 1px solid rgba(255, 255, 255, .15);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background .25s, border-color .25s;
+}
+.v6-pv-tabs button {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 6.5px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, .74);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 560;
+  white-space: nowrap;
+  transition: background-color .18s, color .18s;
+}
+.v6-pv-tabs button:hover { color: #ffffff; }
+.v6-pv-tabs button[aria-selected="true"] {
+  background-color: #ffffff;
+  color: #0b0d14;
+  font-weight: 650;
+}
+.v6-pv-frame[data-pv-active="cad"] { background: #e9ebef; }
+.v6-pv-frame[data-pv-active="cad"] .v6-pv-tabs {
+  background: rgba(255, 255, 255, .84);
+  border-color: rgba(11, 13, 20, .12);
+}
+.v6-pv-frame[data-pv-active="cad"] .v6-pv-tabs button { color: #525866; }
+.v6-pv-frame[data-pv-active="cad"] .v6-pv-tabs button:hover { color: #0b0d14; }
+.v6-pv-frame[data-pv-active="cad"] .v6-pv-tabs button[aria-selected="true"] {
+  background-color: #0b0d14;
+  color: #ffffff;
+}
+
+/* Tab 1 (Default): Official Calibrated Draggable Mechanical Orange Switch */
 .v6-switch-stage {
   --sw-slot-x: 18.6201%;
   --sw-slot-y: 63.3898%;
-  border-radius: 28px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .1);
-  background: radial-gradient(ellipse 68% 66% at 32% 46%, rgba(249, 115, 22, .16) 0%, rgba(249, 115, 22, .03) 44%, #10131d 76%);
-  box-shadow: 0 42px 92px -42px rgba(0, 0, 0, .82);
+  background: radial-gradient(ellipse 66% 64% at 42% 46%, #1f2431 0%, #0d1017 76%);
+  color: #ffffff;
   transition: background .35s var(--ease);
 }
+.v6-switch-stage[data-state="mute"] {
+  background:
+    radial-gradient(ellipse 46% 48% at 32% 52%, rgba(249, 115, 22, .13), transparent 64%),
+    radial-gradient(ellipse 66% 64% at 50% 46%, #1f2431 0%, #0d1017 76%);
+}
 .v6-switch-stage[data-state="ready"] {
-  background: radial-gradient(ellipse 62% 60% at 32% 46%, rgba(52, 211, 153, .17) 0%, rgba(52, 211, 153, .03) 44%, #10131d 76%);
+  background:
+    radial-gradient(ellipse 46% 48% at 34% 40%, rgba(52, 211, 153, .14), transparent 64%),
+    radial-gradient(ellipse 66% 64% at 50% 46%, #1f2431 0%, #0d1017 76%);
 }
 .v6-switch-stage[data-state="input"] {
-  background: radial-gradient(ellipse 62% 60% at 32% 46%, rgba(245, 176, 65, .18) 0%, rgba(245, 176, 65, .03) 44%, #10131d 76%);
+  background:
+    radial-gradient(ellipse 46% 48% at 34% 40%, rgba(245, 176, 65, .15), transparent 64%),
+    radial-gradient(ellipse 66% 64% at 50% 46%, #1f2431 0%, #0d1017 76%);
 }
 
 .v6-switch-visual {
   display: grid;
   place-items: center;
-  padding: clamp(86px, 8.5vw, 128px) clamp(24px, 5vw, 72px) clamp(56px, 5.5vw, 84px);
+  padding: clamp(86px, 7.2vw, 108px) clamp(24px, 5vw, 68px) clamp(44px, 4vw, 62px);
 }
 .v6-switch-stage .rb-switch-shot {
   position: relative;
-  width: min(100%, 760px);
+  width: min(100%, 700px);
   line-height: 0;
   direction: ltr;
 }
@@ -1399,7 +1464,7 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 30px 28px rgba(0, 0, 0, .78));
+  filter: drop-shadow(0 28px 26px rgba(0, 0, 0, .76));
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -1438,7 +1503,7 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
 .v6-switch-stage .rb-switch-callout {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 18px);
+  bottom: calc(100% + 16px);
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
@@ -1446,34 +1511,25 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
   white-space: nowrap;
   font-family: var(--font-display);
   font-weight: 650;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.2;
   background-color: #ffffff;
   color: #0b0d14;
-  padding: 7px 14px;
+  padding: 6.5px 13px;
   border-radius: 999px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .52), 0 0 0 2px rgba(249, 115, 22, .45);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .48), 0 0 0 1.5px rgba(249, 115, 22, .45);
 }
-.v6-callout-arrows {
-  font-style: normal;
-  color: var(--orange);
-  font-weight: 700;
-}
+.v6-callout-arrows { font-style: normal; color: var(--orange); font-weight: 700; }
 .v6-switch-stage .rb-switch-callout::after {
   content: "";
   position: absolute;
-  height: 16px;
+  height: 14px;
   width: 1.5px;
   top: 100%;
   left: 50%;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, .85), rgba(249, 115, 22, .65));
+  background: rgba(255, 255, 255, .65);
 }
-.v6-switch-stage .rb-switch-mechanism {
-  opacity: 0;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
+.v6-switch-stage .rb-switch-mechanism { opacity: 0; position: absolute; inset: 0; pointer-events: none; }
 .v6-switch-stage .rb-switch-mechanism img { position: absolute; height: auto; }
 .v6-switch-stage .rb-switch-track { left: 10.8478%; top: 50.9113%; width: 15.5567%; }
 .v6-switch-stage .rb-switch-knob { left: calc(11.8774% + var(--sw-travel, 0) * 4.0033%); top: 56.5261%; width: 9.4935%; }
@@ -1484,55 +1540,50 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px 24px;
-  padding: 18px 26px;
-  background: rgba(15, 18, 28, .92);
-  border-top: 1px solid rgba(255, 255, 255, .09);
+  gap: 12px 24px;
+  padding: 16px 24px;
+  background: #12151f;
+  border-top: 1px solid rgba(255, 255, 255, .08);
 }
 .v6-switch-reading {
-  font-size: 14px;
+  font-size: 13.8px;
   color: rgba(235, 240, 248, .86);
   line-height: 1.5;
 }
 
-/* 3B: Zero-AI Darkroom Bento (1:1 Industrial CAD + 3 Swiss Contract Cards) */
-.v6-dark-bento {
-  margin-top: clamp(24px, 3vw, 34px);
-  display: grid;
-  grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
-  gap: clamp(18px, 2.2vw, 24px);
-  align-items: stretch;
-}
-.v6-cad-card--darkroom {
+/* Tab 2: Clean Light-Silver 1:1 Industrial CAD Macro inside Same Contained Frame */
+.v6-cad-panel {
   display: flex;
   flex-direction: column;
-  background: #12151f;
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 24px;
-  overflow: hidden;
+  background: #ffffff;
+  color: var(--ink);
 }
-.v6-cad-stage {
+.v6-cad-viewport {
   position: relative;
-  flex: 1;
-  min-height: 310px;
-  background: #e7e9ee;
+  height: clamp(300px, 31vw, 410px);
+  background: #e9ebef;
   overflow: hidden;
 }
-.v6-cad-stage img {
+.v6-cad-viewport img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: 44% center;
 }
-.v6-cad-stage img[data-angle="overhead"] {
+.v6-cad-viewport img[data-angle="overhead"] {
   object-fit: contain;
   background: #eceef2;
 }
-.v6-cad-foot {
-  padding: 22px 24px 24px;
-  display: grid;
-  gap: 10px;
+.v6-cad-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 16px 24px;
+  background: #faf9f6;
+  border-top: 1px solid var(--border);
 }
 .v6-cad-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .v6-cad-pills button {
@@ -1540,91 +1591,72 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
   appearance: none;
   padding: 5.5px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .14);
-  background-color: rgba(255, 255, 255, .05);
-  color: rgba(226, 232, 245, .76);
+  border: 1px solid rgba(11, 13, 20, .14);
+  background-color: #ffffff;
+  color: #525866;
   font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 560;
+  font-weight: 580;
   transition: background-color .16s, color .16s, border-color .16s;
 }
-.v6-cad-pills button:hover { border-color: rgba(255, 255, 255, .36); color: #ffffff; }
+.v6-cad-pills button:hover { border-color: rgba(11, 13, 20, .36); color: #0b0d14; }
 .v6-cad-pills button[aria-pressed="true"] {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: #0b0d14;
-  font-weight: 650;
-}
-.v6-cad-card--darkroom .v6-cad-foot h3 {
-  font-size: clamp(18.5px, 1.45vw, 21.5px);
-  font-weight: 630;
-  letter-spacing: -.022em;
+  background-color: #0b0d14;
+  border-color: #0b0d14;
   color: #ffffff;
+  font-weight: 640;
 }
-.v6-cad-card--darkroom .v6-cad-foot p {
-  font-size: 13.8px;
-  line-height: 1.6;
-  color: rgba(226, 232, 245, .76);
+.v6-cad-readout {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 56ch;
 }
 
-/* 3 Zero-AI Swiss-Precision Hardware Privacy Contract Cards */
-.v6-contract-stack {
+/* 3B: Razor-Tight 3-Column Architectural Hairline Privacy Strip (Pure Typography on White) */
+.v6-pv-strip {
+  list-style: none;
+  margin: clamp(28px, 3vw, 38px) 0 0;
+  padding: 0;
   display: grid;
-  grid-template-rows: repeat(3, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(11, 13, 20, .11);
+  border-bottom: 1px solid rgba(11, 13, 20, .11);
 }
-.v6-contract-card {
+.v6-pv-strip li {
+  padding: clamp(20px, 2.2vw, 26px) clamp(18px, 2.2vw, 26px);
+  border-inline-start: 1px solid rgba(11, 13, 20, .09);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  padding: 20px 24px;
-  border-radius: 20px;
-  background: #12151f;
-  border: 1px solid rgba(255, 255, 255, .09);
-  transition: border-color .2s;
+  gap: 7px;
 }
-.v6-contract-card:hover { border-color: rgba(249, 115, 22, .35); }
-.v6-contract-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.v6-pv-strip li:first-child {
+  padding-inline-start: 4px;
+  border-inline-start: 0;
 }
-.v6-contract-num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #fb923c;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: rgba(249, 115, 22, .14);
+.v6-pv-strip li:last-child {
+  padding-inline-end: 4px;
 }
-.v6-contract-tag {
+.v6-pv-kicker {
   font-family: var(--font-display);
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 660;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: rgba(214, 222, 238, .64);
+  color: #7c8496;
 }
-.v6-contract-ico {
-  width: 19px;
-  height: 19px;
-  margin-inline-start: auto;
-  color: rgba(226, 232, 245, .64);
-  flex: none;
-}
-.v6-contract-card h3 {
-  font-size: 17.5px;
-  font-weight: 630;
+.v6-pv-strip h3 {
+  font-size: 16.5px;
+  font-weight: 640;
   letter-spacing: -.018em;
-  line-height: 1.3;
-  color: #ffffff;
+  line-height: 1.32;
+  color: var(--ink);
 }
-.v6-contract-card p {
+.v6-pv-strip p {
   font-size: 13.5px;
-  line-height: 1.58;
-  color: rgba(226, 232, 245, .74);
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
 }
 
 /* ==========================================================================
@@ -1902,18 +1934,16 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
    SCREEN 5 — WARM CERAMIC STONE PRICING + WAITLIST + CRISP FAQ + OBSIDIAN CLOSING
    ========================================================================== */
 .v6-pricing {
-  background: var(--stone);
-  border-top: 1px solid var(--border);
-  padding: clamp(76px, 8vw, 116px) 0 clamp(36px, 4vw, 52px);
+  background: #ffffff;
+  padding: clamp(76px, 8vw, 112px) 0 clamp(36px, 4vw, 52px);
 }
 .v6-price-card {
   max-width: 1080px;
   margin: 0 auto;
   padding: clamp(26px, 3vw, 38px) clamp(24px, 3.2vw, 44px);
   border-radius: 24px;
-  background: #ffffff;
+  background: var(--stone);
   border: 1px solid var(--border);
-  box-shadow: 0 18px 44px -32px rgba(11, 13, 20, .18);
 }
 .v6-price-grid {
   display: grid;
@@ -1952,12 +1982,11 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
 
 .v6-waitlist {
   padding: 0 clamp(18px, 3.2vw, 44px) clamp(64px, 7vw, 96px);
-  background: var(--stone);
-  border-bottom: 1px solid var(--border);
+  background: #ffffff;
 }
 .v6-waitlist .r1-research {
   margin-bottom: 0;
-  background: #faf9f6;
+  background: var(--stone);
   border-color: rgba(11, 13, 20, .09);
 }
 
@@ -2174,8 +2203,9 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
   .v6-hero-arrow { display: none; }
   .v6-timeline { grid-template-columns: 1fr; gap: 10px; }
   .v6-tl-arrow { display: none; }
-  .v6-dark-bento { grid-template-columns: 1fr; }
-  .v6-contract-stack { grid-template-rows: auto; }
+  .v6-pv-strip { grid-template-columns: 1fr; }
+  .v6-pv-strip li { border-inline-start: 0; border-top: 1px solid rgba(11, 13, 20, .09); padding: 18px 4px; }
+  .v6-pv-strip li:first-child { border-top: 0; }
 }
 
 @media (max-width: 940px) {
@@ -2270,11 +2300,15 @@ html[dir="rtl"] .v6-vis-item { padding: 2px 24px 2px 0; }
   .r1-ac-dock-wrap::-webkit-scrollbar { display: none; }
   .r1-ac-dock { padding: 0 4px; }
 
-  .v6-switch-visual { padding: 74px 16px 38px; }
+  .v6-pv-tabs { position: static; margin: 14px 14px 0; width: calc(100% - 28px); justify-content: space-between; }
+  .v6-pv-tabs button { flex: 1; padding: 7px 10px; font-size: 12px; }
+  .v6-switch-visual { padding: 48px 16px 34px; }
   .v6-switch-stage .rb-switch-callout { font-size: 11px; padding: 5px 10px; bottom: calc(100% + 12px); }
-  .v6-switch-bar { padding: 16px; }
+  .v6-switch-bar { padding: 14px 16px; }
   .v6-state-pills { border-radius: 999px; width: 100%; justify-content: space-between; }
   .v6-state-pills button { flex: 1; justify-content: center; padding: 7px 6px; font-size: 11px; gap: 5px; white-space: nowrap; }
+  .v6-cad-viewport { height: 220px; }
+  .v6-cad-bar { padding: 14px 16px; }
   .v6-wb-tabs { position: static; margin: 14px 14px 0; width: calc(100% - 28px); justify-content: space-between; }
   .v6-wb-tabs button { flex: 1; padding: 7px 10px; font-size: 12px; }
   .v6-wb-bar { padding: 16px; }

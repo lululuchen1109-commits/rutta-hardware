@@ -610,5 +610,7 @@
   "cad.cap.mute": "Der mechanische Schiebeschalter legt einen leuchtend orangen Block im CNC-Gehäuse frei und trennt die Mikrofonversorgung physisch.",
   "v6.trust.3.tag": "BESTÄTIGUNG &amp; SPERREN",
   "v6.trust.3.h": "Beteiligte bestätigen zuerst. Sensible Felder gesperrt.",
-  "v6.trust.3.p": "Nur Gesprächspartner sehen die Notiz zuerst. E-Mails bleiben immer Entwürfe und CRM-Beträge sind dauerhaft gesperrt."
+  "v6.trust.3.p": "Nur Gesprächspartner sehen die Notiz zuerst. E-Mails bleiben immer Entwürfe und CRM-Beträge sind dauerhaft gesperrt.",
+  "v6.pv.tab1": "Physischer Mute-Schalter",
+  "v6.pv.tab2": "1:1 Makro-Ansicht"
 }

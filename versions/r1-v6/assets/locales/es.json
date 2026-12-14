@@ -610,5 +610,7 @@
   "cad.cap.mute": "El interruptor deslizante descubre un bloque naranja de seguridad dentro del chasis CNC y corta la corriente del micrófono a nivel de circuito.",
   "v6.trust.3.tag": "CONFIRMACIÓN Y BLOQUEOS",
   "v6.trust.3.h": "Confirma quien habló. Campos sensibles bloqueados.",
-  "v6.trust.3.p": "Solo los participantes ven la nota primero. Los correos quedan siempre en borrador y los montos del CRM están bloqueados."
+  "v6.trust.3.p": "Solo los participantes ven la nota primero. Los correos quedan siempre en borrador y los montos del CRM están bloqueados.",
+  "v6.pv.tab1": "Interruptor físico",
+  "v6.pv.tab2": "Macro 1:1 real"
 }

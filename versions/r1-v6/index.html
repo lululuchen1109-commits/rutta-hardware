@@ -13,9 +13,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/media/monogram.svg">
   <link rel="preload" as="font" href="assets/fonts/instrument.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/inter-latin-var.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/app-cases.css?v=v6b">
-  <link rel="stylesheet" href="assets/css/research.css?v=v6b">
-  <link rel="stylesheet" href="assets/css/v6.css?v=v6b">
+  <link rel="stylesheet" href="assets/css/app-cases.css?v=v6c">
+  <link rel="stylesheet" href="assets/css/research.css?v=v6c">
+  <link rel="stylesheet" href="assets/css/v6.css?v=v6c">
 </head>
 <body id="top">
   <a class="v6-skip" href="#demo">Skip to content</a>
@@ -212,52 +212,57 @@
     </section>
 
     <!-- ======================================================================
-         SCREEN 3 · PROMOTED DEEP OBSIDIAN HARDWARE DARKROOM (ZERO AI!)
-         Right after Demo to immediately resolve trust & privacy objections:
-         3A) Authentic Draggable Mechanical Orange Mute Switch (Defaults to Muted Orange!)
-         3B) 5-Angle 1:1 Industrial CAD Macro + 3 Zero-AI Swiss Engineering Contract Cards
+         SCREEN 3 · PURE ARCHITECTURAL WHITE · TIGHT PHYSICAL PRIVACY CHAPTER
+         Zero full-bleed dark void, zero bloated dark-box AI cards:
+         3A) One Contained 1120px Interactive Stage (Draggable Orange Switch | 1:1 CAD Macro)
+         3B) Razor-Tight 3-Column Hairline Privacy Contract Strip directly on crisp white
          ====================================================================== -->
-    <section id="privacy" class="v6-privacy-darkroom" aria-labelledby="privacy-title">
-      <div class="v6-container">
-        <header class="v6-head v6-head--dark">
-          <span class="v6-eyebrow v6-eyebrow--orange" data-i18n="v6.pv.eyebrow">PHYSICAL PRIVACY · ZERO STEALTH SOFTWARE</span>
+    <section id="privacy" class="v6-privacy" aria-labelledby="privacy-title">
+      <div class="v6-container v6-container--tight">
+        <header class="v6-head v6-head--compact">
+          <span class="v6-eyebrow" data-i18n="v6.pv.eyebrow">PHYSICAL PRIVACY · ZERO STEALTH SOFTWARE</span>
           <h2 id="privacy-title" data-i18n="v6.pv.h2">Slide it shut to cut the circuit.<br>Everyone at the table can see it.</h2>
-          <p data-i18n="v6.pv.lead">Real trust never hides inside a menu bar. R1 puts a visible light on top and a machined aluminum mute switch on the side — drag or tap the switch below to see the safety-orange block cut the microphone circuit.</p>
+          <p data-i18n="v6.pv.lead">Real trust never hides inside a menu bar. R1 puts a visible light on top and a machined aluminum mute switch on the side — drag or tap the switch below to feel the safety-orange hardware cutoff.</p>
         </header>
 
-        <!-- 3A: Official Real-Hardware Interactive Draggable Mechanical Switch (Default = Muted Orange!) -->
-        <div id="switch" class="v6-switch-stage rb-switch" data-state="mute">
-          <div class="v6-switch-visual">
-            <div class="rb-switch-shot">
-              <img class="rb-switch-still" src="assets/media/switch-photo-mute.webp" width="1428" height="320" loading="eager" alt="Rutta Bar R1 machined aluminum bar with top status light off and mechanical side switch slid left revealing a vivid safety-orange mute block.">
-              <img class="rb-switch-dim" src="assets/media/switch-photo-mute.webp" width="1428" height="320" loading="lazy" alt="" aria-hidden="true">
-              <button class="rb-switch-handle" type="button" role="switch" aria-label="Toggle R1 physical mute switch" aria-checked="true">
-                <span class="rb-switch-callout" aria-hidden="true">
-                  <i class="v6-callout-arrows">↔</i>
-                  <span data-i18n="v6.sw.drag.muted">Slide right to unmute</span>
-                </span>
-              </button>
+        <!-- 3A: One Contained Hardware Frame (Tab 1: Draggable Physical Switch | Tab 2: 1:1 CAD Macro) -->
+        <div class="v6-pv-frame" data-pv-tabs>
+          <nav class="v6-pv-tabs" role="tablist" aria-label="Physical privacy views">
+            <button type="button" id="pv-tab-switch" role="tab" aria-controls="switch" aria-selected="true" data-pv-tab="switch" data-i18n="v6.pv.tab1">Physical mute switch</button>
+            <button type="button" id="pv-tab-cad" role="tab" aria-controls="pv-panel-cad" aria-selected="false" data-pv-tab="cad" data-i18n="v6.pv.tab2">1:1 true-scale macro</button>
+          </nav>
+
+          <!-- Panel 1 (Default): Official Calibrated Draggable Mechanical Orange Switch -->
+          <div id="switch" class="v6-switch-stage rb-switch" data-pv-panel="switch" data-state="mute" role="tabpanel" aria-labelledby="pv-tab-switch">
+            <div class="v6-switch-visual">
+              <div class="rb-switch-shot">
+                <img class="rb-switch-still" src="assets/media/switch-photo-mute.webp" width="1428" height="320" loading="eager" alt="Rutta Bar R1 machined aluminum bar with top status light off and mechanical side switch slid left revealing a vivid safety-orange mute block.">
+                <img class="rb-switch-dim" src="assets/media/switch-photo-mute.webp" width="1428" height="320" loading="lazy" alt="" aria-hidden="true">
+                <button class="rb-switch-handle" type="button" role="switch" aria-label="Toggle R1 physical mute switch" aria-checked="true">
+                  <span class="rb-switch-callout" aria-hidden="true">
+                    <i class="v6-callout-arrows">↔</i>
+                    <span data-i18n="v6.sw.drag.muted">Slide right to unmute</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="v6-switch-bar">
+              <div class="v6-state-pills" role="group" aria-label="R1 physical hardware state">
+                <button type="button" data-mode="mute" aria-pressed="true"><i class="v6-dot v6-dot--orange" aria-hidden="true"></i><span data-i18n="v6.sw.pill.mute">Muted · Orange mark</span></button>
+                <button type="button" data-mode="ready" aria-pressed="false"><i class="v6-dot v6-dot--green" aria-hidden="true"></i><span data-i18n="v6.sw.pill.ready">Ready · Green LED</span></button>
+                <button type="button" data-mode="input" aria-pressed="false"><i class="v6-dot v6-dot--amber" aria-hidden="true"></i><span data-i18n="v6.sw.pill.input">Active · Amber LED</span></button>
+              </div>
+              <p class="v6-switch-reading rb-switch-reading" aria-live="polite" data-i18n="v5.pv.cap.mute">Top light off · Orange physical marker visible — mic circuit cut at hardware level.</p>
             </div>
           </div>
 
-          <div class="v6-switch-bar">
-            <div class="v6-state-pills" role="group" aria-label="R1 physical hardware state">
-              <button type="button" data-mode="mute" aria-pressed="true"><i class="v6-dot v6-dot--orange" aria-hidden="true"></i><span data-i18n="v6.sw.pill.mute">Muted · Orange mark</span></button>
-              <button type="button" data-mode="ready" aria-pressed="false"><i class="v6-dot v6-dot--green" aria-hidden="true"></i><span data-i18n="v6.sw.pill.ready">Ready · Green LED</span></button>
-              <button type="button" data-mode="input" aria-pressed="false"><i class="v6-dot v6-dot--amber" aria-hidden="true"></i><span data-i18n="v6.sw.pill.input">Active · Amber LED</span></button>
-            </div>
-            <p class="v6-switch-reading rb-switch-reading" aria-live="polite" data-i18n="v5.pv.cap.mute">Top light off · Orange physical marker visible — mic circuit cut at hardware level.</p>
-          </div>
-        </div>
-
-        <!-- 3B: Zero-AI Precision Engineering Bento (5-Angle 1:1 CAD + 3 Clean Hardware Contract Cards) -->
-        <div class="v6-dark-bento">
-          <!-- Left Major Card: 1:1 Industrial CAD Macro Inspector (Zero AI!) -->
-          <article class="v6-cad-card v6-cad-card--darkroom">
-            <div class="v6-cad-stage">
+          <!-- Panel 2: 5-Angle 1:1 Industrial CAD Macro (Zero AI, Clean Silver Studio inside Same Frame) -->
+          <div id="pv-panel-cad" class="v6-cad-panel" data-pv-panel="cad" role="tabpanel" aria-labelledby="pv-tab-cad" hidden>
+            <div class="v6-cad-viewport">
               <img id="v6-cad-photo" data-angle="mute" src="assets/media/cad/mute-3a1fba67d2-2000.webp" width="2000" height="800" loading="lazy" alt="1:1 true-scale industrial CAD macro of Rutta Bar R1 physical mute switch revealing the safety-orange block beside a MacBook USB-C port.">
             </div>
-            <div class="v6-cad-foot">
+            <div class="v6-cad-bar">
               <div class="v6-cad-pills" role="group" aria-label="1:1 industrial CAD views">
                 <button type="button" data-cad-angle="mute" aria-pressed="true" data-i18n="v6.cad.t0">Orange mute</button>
                 <button type="button" data-cad-angle="closedside" aria-pressed="false" data-i18n="v5.cad.t2">Lid closed</button>
@@ -265,44 +270,29 @@
                 <button type="button" data-cad-angle="overhead" aria-pressed="false" data-i18n="v5.cad.t3">2 keycaps</button>
                 <button type="button" data-cad-angle="acoustic" aria-pressed="false" data-i18n="v5.cad.t4">Dual mics</button>
               </div>
-              <h3 data-i18n="v6.cad.h3">Real industrial geometry — zero mockups.</h3>
-              <p id="v6-cad-readout" aria-live="polite" data-i18n="cad.cap.mute">Physical slide switch exposes a vivid safety-orange mechanical block inside the CNC aluminum housing — cutting microphone power at the circuit level.</p>
+              <p id="v6-cad-readout" class="v6-cad-readout" aria-live="polite" data-i18n="cad.cap.mute">Physical slide switch exposes a vivid safety-orange mechanical block inside the CNC aluminum housing — cutting microphone power at the circuit level.</p>
             </div>
-          </article>
-
-          <!-- Right Stack: 3 Zero-AI Swiss-Precision Privacy Contract Cards -->
-          <div class="v6-contract-stack">
-            <article class="v6-contract-card">
-              <div class="v6-contract-top">
-                <span class="v6-contract-num">01</span>
-                <span class="v6-contract-tag" data-i18n="v6.trust.1.tag">ON-MAC PROCESSING</span>
-                <svg class="v6-contract-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
-              </div>
-              <h3 data-i18n="v5.pv.2.h">Processed on Mac. Never trains AI.</h3>
-              <p data-i18n="v5.pv.2.p">Raw audio stays and processes locally on your Mac. Admins never get access to raw audio, and your team’s conversations are never used to train models.</p>
-            </article>
-
-            <article class="v6-contract-card">
-              <div class="v6-contract-top">
-                <span class="v6-contract-num">02</span>
-                <span class="v6-contract-tag" data-i18n="v6.trust.2.tag">LOCAL VOICEPRINTS</span>
-                <svg class="v6-contract-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></svg>
-              </div>
-              <h3 data-i18n="v5.pv.3.h">Enrolled voices only. Visitors discarded.</h3>
-              <p data-i18n="v5.pv.3.p">Local voiceprints recognize only teammates who opted in. Passing colleagues and unrecognized visitors are discarded in memory — never transcribed or stored.</p>
-            </article>
-
-            <article class="v6-contract-card">
-              <div class="v6-contract-top">
-                <span class="v6-contract-num">03</span>
-                <span class="v6-contract-tag" data-i18n="v6.trust.3.tag">SPEAKER CONFIRMATION &amp; LOCKS</span>
-                <svg class="v6-contract-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7.4 2.8v5.6c0 4.9-3.1 8.6-7.4 10-4.3-1.4-7.4-5.1-7.4-10V5.6L12 2.8z"/><path d="M9 12.1l2.1 2.1 4.2-4.4"/></svg>
-              </div>
-              <h3 data-i18n="v6.trust.3.h">Speakers confirm first. Sensitive actions locked.</h3>
-              <p data-i18n="v6.trust.3.p">Only people in the conversation see a note first — one tap confirms team sync. Emails stay draft-only (never auto-sent), and CRM deal amounts stay hard-locked.</p>
-            </article>
           </div>
         </div>
+
+        <!-- 3B: Razor-Tight 3-Column Architectural Hairline Privacy Strip (Pure Typography on White) -->
+        <ol class="v6-pv-strip" aria-label="Privacy guarantees">
+          <li>
+            <span class="v6-pv-kicker" data-i18n="v6.trust.1.tag">ON-MAC PROCESSING</span>
+            <h3 data-i18n="v5.pv.2.h">Processed on Mac. Never trains AI.</h3>
+            <p data-i18n="v5.pv.2.p">Raw audio stays and processes locally on your Mac. Admins never get access to raw audio, and your team’s conversations are never used to train models.</p>
+          </li>
+          <li>
+            <span class="v6-pv-kicker" data-i18n="v6.trust.2.tag">LOCAL VOICEPRINTS</span>
+            <h3 data-i18n="v5.pv.3.h">Enrolled voices only. Visitors discarded.</h3>
+            <p data-i18n="v5.pv.3.p">Local voiceprints recognize only teammates who opted in. Passing colleagues and unrecognized visitors are discarded in memory — never transcribed or stored.</p>
+          </li>
+          <li>
+            <span class="v6-pv-kicker" data-i18n="v6.trust.3.tag">SPEAKER CONFIRMATION &amp; LOCKS</span>
+            <h3 data-i18n="v6.trust.3.h">Speakers confirm first. Sensitive actions locked.</h3>
+            <p data-i18n="v6.trust.3.p">Only people in the conversation see a note first — one tap confirms team sync. Emails stay draft-only (never auto-sent), and CRM deal amounts stay hard-locked.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -976,12 +966,12 @@ Daily apps ready.</h2>
     </div>
   </dialog>
 
-  <script defer src="assets/js/i18n.js?v=v6b"></script>
-  <script defer src="assets/js/v6.js?v=v6b"></script>
-  <script defer src="assets/js/app-cases.js?v=v6b"></script>
-  <script defer src="assets/js/explore.js?v=v6b"></script>
-  <script defer src="assets/js/leads.js?v=v6b"></script>
-  <script defer src="assets/js/research.js?v=v6b"></script>
-  <script defer src="assets/js/analytics.js?v=v6b"></script>
+  <script defer src="assets/js/i18n.js?v=v6c"></script>
+  <script defer src="assets/js/v6.js?v=v6c"></script>
+  <script defer src="assets/js/app-cases.js?v=v6c"></script>
+  <script defer src="assets/js/explore.js?v=v6c"></script>
+  <script defer src="assets/js/leads.js?v=v6c"></script>
+  <script defer src="assets/js/research.js?v=v6c"></script>
+  <script defer src="assets/js/analytics.js?v=v6c"></script>
 </body>
 </html>
