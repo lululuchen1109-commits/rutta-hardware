@@ -12,15 +12,15 @@
   <link rel="stylesheet" href="assets/css/app-cases.css?v=glow1">
   <link rel="stylesheet" href="assets/css/site.css?v=breath1">
   <link rel="stylesheet" href="assets/css/device.css?v=breath1">
-  <link rel="stylesheet" href="assets/css/join.css?v=glow1">
+  <link rel="stylesheet" href="assets/css/join.css?v=reply1">
   <link rel="stylesheet" href="assets/css/trace.css?v=breath1">
-  <script defer src="assets/js/i18n.js?v=email1"></script>
+  <script defer src="assets/js/i18n.js?v=reply1"></script>
   <script defer src="assets/js/apps.js?v=glow1"></script>
   <script defer src="assets/js/signal.js?v=breath1"></script>
   <script defer src="assets/js/trace.js?v=breath1"></script>
   <script defer src="assets/js/site.js?v=glow1"></script>
   <script defer src="assets/js/device.js?v=breath1"></script>
-  <script defer src="assets/js/join.js?v=email1"></script>
+  <script defer src="assets/js/join.js?v=reply1"></script>
   <script defer src="assets/js/metrics.js?v=glow1"></script>
 </head>
 <body id="top">
@@ -317,12 +317,13 @@
           </form>
           <div class="contact-response" hidden>
             <p id="contact-status" role="status" tabindex="-1"></p>
+            <p class="contact-direct"></p>
             <div class="draft-actions" hidden>
-              <a class="contact-primary" data-i18n="lead.open" id="open-draft">Open email app</a>
-              <bdi dir="ltr">bar@rutta.io</bdi>
+              <a class="contact-primary" data-i18n="lead.open" id="open-draft">Open draft</a>
               <button type="button" id="copy-draft" data-i18n="lead.copy">Copy message</button>
             </div>
             <button type="button" id="edit-contact" data-i18n="lead.edit">Edit email</button>
+            <p class="contact-reassure"></p>
           </div>
         </div>
         <div class="intent-product">

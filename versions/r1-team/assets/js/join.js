@@ -77,26 +77,31 @@
     selectFinish(selected || tones[0]);
   }
   const en = {
+    "title": "Want to know more about R1?",
     "email": "Email",
     "submit": "Learn more",
     "privacy": "Only for this conversation. No marketing emails.",
     "invalid": "Enter a valid email address.",
     "error": "We couldn’t submit your details. Please try again.",
-    "draft": "Your message is ready. Send it from your email app to reach us.",
-    "open": "Open email app",
+    "draft": "Once you send the draft, we’ll get back to you by email.",
+    "open": "Open draft",
     "copy": "Copy message",
     "copied": "Copied",
     "edit": "Edit email",
     "subject": "A question about Rutta Bar R1",
     "greeting": "Hi, I’d like to learn more about Rutta Bar R1 and how our team could use it.",
     "sending": "Sending…",
-    "saved": "Email saved on this Mac. No message was sent.",
+    "saved": "Your email is saved only on this Mac. To get a reply, write to us directly.",
     "emailPh": "Enter your email",
     "dismiss": "Dismiss invitation",
     "invite": "Want to know more about R1?",
-    "collapse": "Collapse email form"
+    "collapse": "Collapse email form",
+    "thanks": "Thanks for your interest in R1!",
+    "direct": "You can also email us at {email}.",
+    "reassure": "We’ll only reply about R1. No marketing emails or repeated follow-ups."
   };
   const t = key => window.ruttaT('lead.' + key, en[key]);
+  const contactEmail = 'bar@rutta.io';
   const local = /^127\.0\.0\.1:489[12]$/.test(location.host);
   const quick = document.createElement('aside');
   quick.id = 'quick-contact';
@@ -125,17 +130,21 @@
       </form>
       <div class="contact-response" hidden>
         <p role="status" tabindex="-1"></p>
+        <p class="contact-direct"></p>
         <div class="draft-actions" hidden>
-          <a class="contact-primary"></a><bdi dir="ltr">bar@rutta.io</bdi>
+          <a class="contact-primary"></a>
           <button type="button"></button>
         </div>
         <button type="button"></button>
+        <p class="contact-reassure"></p>
       </div>
     </div></div>`;
   quick.querySelector('img').src = new URL('../media/hero-silver.webp',document.currentScript.src).href;
   document.body.append(quick);
 
   const panel = root?.querySelector('.contact-panel');
+  const title = panel?.querySelector('#lead-title');
+  const intro = panel?.querySelector('.contact-intro');
   const first = document.getElementById('overview');
   const switcher = quick.querySelector('.quick-toggle');
   const close = quick.querySelector('.quick-close');
@@ -144,7 +153,7 @@
   const viewport = window.visualViewport;
   let expanded = false, dismissed = false;
   function updateToggle() {
-    const invitation = state === 'draft' ? t('open') : t('invite');
+    const invitation = t(hasResponse() ? 'thanks' : 'invite');
     switcher.querySelector('span').textContent = invitation;
     switcher.setAttribute('aria-label', expanded ? t('collapse') : invitation);
     switcher.setAttribute('aria-expanded', String(expanded));
@@ -218,11 +227,16 @@
   const forms = [panel,quick].filter(Boolean).map(container => {
     const form = container.querySelector('form');
     const result = container.querySelector('.contact-response');
+    const link = document.createElement('a');
+    link.href = 'mailto:' + contactEmail;
+    link.textContent = contactEmail;
+    link.dir = 'ltr';
     return {
       form, result,
       input:form.elements.email, button:form.querySelector('[type=submit]'), error:form.querySelector('.lead-error'),
       status:result.querySelector('[role=status]'), actions:result.querySelector('.draft-actions'),
-      open:result.querySelector('a'), copy:result.querySelector('.draft-actions button'),
+      link, direct:result.querySelector('.contact-direct'), reassure:result.querySelector('.contact-reassure'),
+      open:result.querySelector('.draft-actions a'), copy:result.querySelector('.draft-actions button'),
       edit:result.querySelector(':scope > button')
     };
   });
@@ -230,13 +244,22 @@
   function message() {
     return t('greeting')+'\r\n\r\n'+t('email')+'  '+address;
   }
+  function hasResponse() {
+    return state === 'saved' || state === 'draft';
+  }
   function render() {
+    const done = hasResponse();
+    if (panel) {
+      const key = done ? 'thanks' : 'title';
+      title.dataset.i18n = 'lead.' + key;
+      title.textContent = t(key);
+      intro.hidden = done;
+    }
     updateToggle();
     quick.setAttribute('aria-label',t('submit'));
     quick.querySelector('#quick-notice').textContent = t('privacy');
     for (const entry of forms) {
       const {form,input,button,error,status,actions,open,copy,edit,result} = entry;
-      const done = state === 'saved' || state === 'draft';
       form.hidden = done;
       result.hidden = !done;
       input.disabled = button.disabled = state === 'sending';
@@ -248,11 +271,16 @@
       input.setAttribute('aria-invalid',String(state === 'invalid'));
       actions.hidden = state !== 'draft';
       status.textContent = done ? t(state) : '';
+      if (done) {
+        const [before, after] = (state === 'draft' ? t('direct') : '{email}').split('{email}');
+        entry.direct.replaceChildren(before, entry.link, after);
+        entry.reassure.textContent = t('reassure');
+      }
       open.textContent = t('open');
       edit.textContent = t('edit');
       copy.textContent = t(copied ? 'copied' : 'copy');
       if (state === 'draft') {
-        open.href = 'mailto:bar@rutta.io?subject='+encodeURIComponent(t('subject'))+'&body='+encodeURIComponent(message());
+        open.href = entry.link.href + '?subject='+encodeURIComponent(t('subject'))+'&body='+encodeURIComponent(message());
       } else open.removeAttribute('href');
     }
     place();

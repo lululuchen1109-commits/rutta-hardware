@@ -173,14 +173,17 @@
 .contact-primary svg { width:1.22em; height:1.22em }
 .contact-primary:dir(rtl) svg { transform:scaleX(-1) }
 .lead-control .contact-primary:disabled { opacity:.6; cursor:default }
-:is(.contact-panel,#quick-contact) .contact-primary:enabled:hover { background:#373736 }
+:is(.contact-panel,#quick-contact) .contact-primary:is(:enabled,a):hover { background:#373736 }
 .lead-capture .lead-error { margin:.65em 0 0; color:#a53521; font-size:var(--join-small); line-height:1.35 }
 .lead-capture .lead-policy { font-size:var(--join-small); margin-top:1.05em; line-height:1.55; color:#54534e; text-wrap:pretty }
-.contact-response { overflow-wrap:anywhere }
+.contact-response { display:flex; flex-wrap:wrap; align-items:center; gap:.3em 1.1em; overflow-wrap:anywhere }
+.contact-response p { flex-basis:100%; margin:0; color:var(--join-body,#464640); text-wrap:pretty }
 .contact-response [role=status]:focus { outline:none }
-.contact-response .draft-actions { margin-top:.95em; display:flex; align-items:center; flex-wrap:wrap; gap:.28em 1em }
+.contact-response .contact-direct { margin-bottom:.85em }
+.contact-direct a { color:var(--ink); white-space:nowrap; font-weight:550; text-decoration:underline; text-underline-offset:.16em; user-select:all }
+.contact-response .draft-actions { display:contents }
 .contact-response button { min-height:44px; font-size:var(--join-small); text-decoration:underline; text-underline-offset:4px }
-.contact-response bdi { user-select:all }
+.contact-response .contact-reassure { margin-top:.85em; font-size:var(--join-small); color:#595853; line-height:1.5 }
 @media(max-width:900px) {
   .contact-panel { grid-column:1; grid-row:1 }
   .intent-product { grid-row:2 }
@@ -217,8 +220,10 @@
   #quick-contact .contact-primary { padding:.72em 1em; line-height:1.25; font-size:14px }
   #quick-contact .lead-policy { font-size:12px; margin:8px .7em 0; line-height:1.45 }
   #quick-contact .lead-error { margin-inline:.65em }
-  #quick-contact .contact-response { padding:0 20px 6px }
-  #quick-contact .draft-actions { margin-top:.5em; font-size:14px }
+  #quick-contact.is-open:has(.contact-response:not([hidden])) { background:#fff }
+  #quick-contact .contact-response { padding:2px 18px 16px; gap:.25em .95em; font-size:14px; line-height:1.5 }
+  #quick-contact .contact-direct { margin-bottom:.55em }
+  #quick-contact .contact-reassure { margin-top:.6em; font-size:12px }
   #quick-contact:lang(ar) button { letter-spacing:normal }
   body:has(#quick-contact:not([hidden])) > footer { padding-bottom:calc(85px + env(safe-area-inset-bottom)) }
   body:has(#quick-contact.is-open:not([hidden])) > footer { padding-bottom:calc(208px + env(safe-area-inset-bottom)) }
@@ -242,5 +247,7 @@
 @media(max-width:370px) {
   .quick-header .quick-toggle { gap:8px; font-size:13px }
   .quick-toggle img { width:46px }
+  #quick-contact .contact-response { column-gap:.7em; padding-inline:14px }
+  #quick-contact .contact-response .contact-primary { padding-inline:.7em; font-size:13px }
   :is(#quick-contact,#contact) .lead-control .contact-primary { padding-inline:.8em; font-size:13px }
 }

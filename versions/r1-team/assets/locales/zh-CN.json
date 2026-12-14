@@ -193,15 +193,15 @@
   "lead.privacy": "仅用于这次交流，不发推广邮件。",
   "lead.invalid": "请填写有效的邮箱地址。",
   "lead.error": "提交失败，请稍后重试。",
-  "lead.draft": "邮件草稿已准备好。在邮箱中发送后，我们才能收到你的咨询。",
-  "lead.open": "打开邮箱",
+  "lead.draft": "请在邮箱里点「发送」，我们会回信给你。",
+  "lead.open": "打开草稿",
   "lead.copy": "复制邮件内容",
   "lead.copied": "已复制",
   "lead.edit": "修改邮箱",
   "lead.subject": "咨询 Rutta Bar R1",
   "lead.greeting": "你好，我想进一步了解 Rutta Bar R1，聊聊我们的团队可以怎么使用它。",
   "lead.sending": "提交中…",
-  "lead.saved": "邮箱已保存在这台 Mac 上，未发送邮件。",
+  "lead.saved": "邮箱仅保存在这台 Mac 上。想收到回复，请直接给我们写信。",
   "lead.emailPh": "请输入邮箱",
   "sync.title": "周会改时间了。",
   "sync.quote": "周五下午得去见客户，咱们把周会挪到<mark data-point=\"1\">上午十点</mark>吧。",
@@ -247,5 +247,8 @@
   "sync.notice": "周五例会提前到<mark data-point=\"1\">上午 10 点</mark>，地点还是<mark data-point=\"2\">2 号会议室</mark>。",
   "lead.dismiss": "关闭邀请",
   "lead.invite": "想进一步了解 R1？",
-  "lead.collapse": "收起邮箱栏"
+  "lead.collapse": "收起邮箱栏",
+  "lead.thanks": "感谢你关注 R1！",
+  "lead.direct": "你也可以直接写信到 {email}。",
+  "lead.reassure": "邮箱仅用于这次交流，不发推广邮件，也不会反复打扰。"
 }

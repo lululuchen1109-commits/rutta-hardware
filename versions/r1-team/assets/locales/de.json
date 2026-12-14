@@ -193,15 +193,15 @@
   "lead.privacy": "Nur für dieses Gespräch. Keine Werbemails.",
   "lead.invalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
   "lead.error": "Deine Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.",
-  "lead.draft": "Deine Nachricht ist vorbereitet. Sende sie aus deiner E-Mail-App, damit sie uns erreicht.",
-  "lead.open": "E-Mail-App öffnen",
+  "lead.draft": "Sende den Entwurf in deiner E-Mail-App ab. Wir antworten dir per E-Mail.",
+  "lead.open": "Entwurf öffnen",
   "lead.copy": "Nachricht kopieren",
   "lead.copied": "Kopiert",
   "lead.edit": "Adresse ändern",
   "lead.subject": "Frage zu Rutta Bar R1",
   "lead.greeting": "Hallo, ich würde gerne mehr über Rutta Bar R1 erfahren und darüber, wie wir es im Team nutzen könnten.",
   "lead.sending": "Wird gesendet…",
-  "lead.saved": "Adresse auf diesem Mac gespeichert. Es wurde keine E-Mail gesendet.",
+  "lead.saved": "Deine Adresse ist nur auf diesem Mac gespeichert. Schreib uns direkt, damit wir dir antworten können.",
   "lead.emailPh": "Deine E-Mail",
   "sync.title": "Neue Uhrzeit fürs Teammeeting.",
   "sync.quote": "Freitagnachmittag haben wir einen Kundentermin. Ziehen wir das Meeting auf <mark data-point=\"1\">zehn Uhr</mark> vor?",
@@ -247,5 +247,8 @@
   "sync.notice": "Wir ziehen unser Meeting am Freitag auf <mark data-point=\"1\">10 Uhr</mark> vor. Wir treffen uns wie gewohnt in <mark data-point=\"2\">Raum 2</mark>.",
   "lead.dismiss": "Einladung schließen",
   "lead.invite": "Mehr über R1 erfahren?",
-  "lead.collapse": "Eingabe einklappen"
+  "lead.collapse": "Eingabe einklappen",
+  "lead.thanks": "Danke für dein Interesse an R1!",
+  "lead.direct": "Du kannst uns auch direkt an {email} schreiben.",
+  "lead.reassure": "Wir antworten nur zu R1. Keine Werbung, kein ständiges Nachhaken."
 }

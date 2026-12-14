@@ -193,15 +193,15 @@
   "lead.privacy": "Uniquement pour cet échange, sans publicité.",
   "lead.invalid": "Saisissez une adresse e-mail valide.",
   "lead.error": "L’envoi a échoué. Veuillez réessayer.",
-  "lead.draft": "Votre message est prêt. Envoyez-le depuis votre messagerie pour qu’il nous parvienne.",
-  "lead.open": "Ouvrir la messagerie",
+  "lead.draft": "Envoyez le brouillon depuis votre messagerie et nous vous répondrons par e-mail.",
+  "lead.open": "Ouvrir le brouillon",
   "lead.copy": "Copier le message",
   "lead.copied": "Message copié",
   "lead.edit": "Modifier l’adresse",
   "lead.subject": "À propos de Rutta Bar R1",
   "lead.greeting": "Bonjour, j’aimerais en savoir plus sur Rutta Bar R1 et son utilisation dans notre équipe.",
   "lead.sending": "Envoi en cours…",
-  "lead.saved": "Adresse enregistrée sur ce Mac. Aucun message envoyé.",
+  "lead.saved": "Votre adresse est enregistrée uniquement sur ce Mac. Pour obtenir une réponse, écrivez-nous directement.",
   "lead.emailPh": "Votre e-mail",
   "sync.title": "Le point d’équipe change d’heure.",
   "sync.quote": "On voit un client vendredi après-midi. On avance le point à <mark data-point=\"1\">10 h</mark> ?",
@@ -247,5 +247,8 @@
   "sync.notice": "Le point de vendredi est avancé à <mark data-point=\"1\">10 h</mark>, toujours en <mark data-point=\"2\">salle 2</mark>.",
   "lead.dismiss": "Fermer l’invitation",
   "lead.invite": "Envie d’en savoir plus sur R1 ?",
-  "lead.collapse": "Réduire le formulaire"
+  "lead.collapse": "Réduire le formulaire",
+  "lead.thanks": "Merci de votre intérêt pour R1 !",
+  "lead.direct": "Vous pouvez aussi nous écrire directement à {email}.",
+  "lead.reassure": "Nous répondrons uniquement au sujet de R1, sans publicité ni relances répétées."
 }

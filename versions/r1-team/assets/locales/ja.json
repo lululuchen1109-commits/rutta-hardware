@@ -193,15 +193,15 @@
   "lead.privacy": "今回のご連絡にのみ使用し、広告メールは送りません。",
   "lead.invalid": "有効なメールアドレスを入力してください。",
   "lead.error": "送信できませんでした。もう一度お試しください。",
-  "lead.draft": "下書きができました。メールアプリから送信すると、お問い合わせが届きます。",
-  "lead.open": "メールアプリを開く",
+  "lead.draft": "メールアプリで下書きを送信してください。メールでお返事します。",
+  "lead.open": "下書きを開く",
   "lead.copy": "本文をコピー",
   "lead.copied": "コピーしました",
   "lead.edit": "アドレスを変更",
   "lead.subject": "Rutta Bar R1 について",
   "lead.greeting": "こんにちは。Rutta Bar R1 について詳しく知りたいです。チームでの活用方法を教えていただけますか。",
   "lead.sending": "送信中…",
-  "lead.saved": "この Mac にアドレスを保存しました。メールは送信されていません。",
+  "lead.saved": "メールアドレスはこの Mac にのみ保存されました。返信をご希望の場合は、直接メールでご連絡ください。",
   "lead.emailPh": "メールアドレス",
   "sync.title": "定例会の時間が変わりました。",
   "sync.quote": "金曜の午後はお客さんと会うから、定例を<mark data-point=\"1\">午前10時</mark>にしようか。",
@@ -247,5 +247,8 @@
   "sync.notice": "金曜の定例は<mark data-point=\"1\">午前10時</mark>に繰り上げます。場所は引き続き<mark data-point=\"2\">第2会議室</mark>です。",
   "lead.dismiss": "案内を閉じる",
   "lead.invite": "R1 についてもっと知りたいですか？",
-  "lead.collapse": "入力欄を折りたたむ"
+  "lead.collapse": "入力欄を折りたたむ",
+  "lead.thanks": "R1 にご関心をお寄せいただき、ありがとうございます。",
+  "lead.direct": "{email} 宛てに直接メールをお送りいただくこともできます。",
+  "lead.reassure": "R1 に関するお問い合わせにのみ返信します。広告メールや繰り返しのご連絡はいたしません。"
 }

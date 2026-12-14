@@ -193,15 +193,15 @@
   "lead.privacy": "Solo para esta conversación. Sin correos publicitarios.",
   "lead.invalid": "Introduce una dirección de correo válida.",
   "lead.error": "No se pudo enviar tu consulta. Vuelve a intentarlo.",
-  "lead.draft": "Tu mensaje está listo. Envíalo desde tu aplicación de correo para que nos llegue.",
-  "lead.open": "Abrir el correo",
+  "lead.draft": "Envía el borrador desde tu aplicación de correo y te responderemos por email.",
+  "lead.open": "Abrir borrador",
   "lead.copy": "Copiar mensaje",
   "lead.copied": "Copiado",
   "lead.edit": "Editar correo",
   "lead.subject": "Consulta sobre Rutta Bar R1",
   "lead.greeting": "Hola, me gustaría saber más sobre Rutta Bar R1 y cómo podríamos usarlo en nuestro equipo.",
   "lead.sending": "Enviando…",
-  "lead.saved": "Correo guardado en este Mac. No se ha enviado ningún mensaje.",
+  "lead.saved": "Tu dirección solo se ha guardado en este Mac. Para recibir una respuesta, escríbenos directamente.",
   "lead.emailPh": "Tu correo",
   "sync.title": "La reunión semanal cambia de hora.",
   "sync.quote": "El viernes por la tarde tenemos una cita con un cliente. ¿Pasamos la reunión a <mark data-point=\"1\">las diez de la mañana</mark>?",
@@ -247,5 +247,8 @@
   "sync.notice": "Adelantamos la reunión del viernes a <mark data-point=\"1\">las 10:00</mark>. Seguimos en la <mark data-point=\"2\">sala 2</mark>.",
   "lead.dismiss": "Cerrar invitación",
   "lead.invite": "¿Quieres saber más sobre R1?",
-  "lead.collapse": "Contraer formulario"
+  "lead.collapse": "Contraer formulario",
+  "lead.thanks": "¡Gracias por tu interés en R1!",
+  "lead.direct": "También puedes escribirnos directamente a {email}.",
+  "lead.reassure": "Solo responderemos a tu consulta sobre R1. Sin publicidad ni mensajes insistentes."
 }

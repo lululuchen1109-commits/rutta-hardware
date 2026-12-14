@@ -193,15 +193,15 @@
   "lead.privacy": "僅用於這次交流，不寄送推廣信件。",
   "lead.invalid": "請輸入有效的電子信箱。",
   "lead.error": "資料未送出，請再試一次。",
-  "lead.draft": "草稿已備妥。請在郵件 App 中寄出，我們才能收到你的訊息。",
-  "lead.open": "開啟郵件 App",
+  "lead.draft": "請在郵件 App 中寄出草稿，我們會透過電子郵件回覆你。",
+  "lead.open": "開啟草稿",
   "lead.copy": "複製訊息",
   "lead.copied": "已複製",
   "lead.edit": "修改信箱",
   "lead.subject": "詢問 Rutta Bar R1",
   "lead.greeting": "你好，我想進一步了解 Rutta Bar R1，聊聊我們的團隊可以怎麼使用它。",
   "lead.sending": "傳送中…",
-  "lead.saved": "信箱已儲存在這台 Mac 上，未寄出郵件。",
+  "lead.saved": "電子信箱僅儲存在這台 Mac 上。如需回覆，請直接寄信給我們。",
   "lead.emailPh": "請輸入電子信箱",
   "sync.title": "週會改時間了。",
   "sync.quote": "週五下午要去見客戶，我們把週會改到<mark data-point=\"1\">上午十點</mark>吧。",
@@ -247,5 +247,8 @@
   "sync.notice": "週五例會提前到<mark data-point=\"1\">上午 10 點</mark>，地點一樣在<mark data-point=\"2\">2 號會議室</mark>。",
   "lead.dismiss": "關閉邀請",
   "lead.invite": "想進一步了解 R1？",
-  "lead.collapse": "收合信箱欄"
+  "lead.collapse": "收合信箱欄",
+  "lead.thanks": "謝謝你對 R1 的關注！",
+  "lead.direct": "你也可以直接寄信到 {email}。",
+  "lead.reassure": "我們只回覆你對 R1 的提問，不寄推廣信，也不會反覆打擾。"
 }
