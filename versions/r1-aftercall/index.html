@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101319">
   <meta name="robots" content="noindex">
-  <title data-i18n-title="meta.title">Rutta Bar R1 | The call ends. The real talk starts.</title>
+  <title data-i18n-title="meta.title">Rutta Bar R1 | Turn desk talk into client follow-ups.</title>
   <meta name="description" data-i18n-meta="meta.desc" content="Rutta Bar R1 turns desk conversations into CRM notes, email drafts and next steps in the apps you use.">
   <link rel="icon" href="assets/media/monogram.svg">
   <link rel="preload" href="assets/fonts/instrument.woff2" as="font" crossorigin>
-  <link rel="stylesheet" href="assets/css/app-cases.css">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/device.css">
-  <link rel="stylesheet" href="assets/css/join.css">
-  <script defer src="assets/js/i18n.js"></script>
-  <script defer src="assets/js/apps.js"></script>
-  <script defer src="assets/js/site.js"></script>
-  <script defer src="assets/js/device.js"></script>
-  <script defer src="assets/js/join.js"></script>
+  <link rel="stylesheet" href="assets/css/app-cases.css?rev=2">
+  <link rel="stylesheet" href="assets/css/site.css?rev=2">
+  <link rel="stylesheet" href="assets/css/device.css?rev=2">
+  <link rel="stylesheet" href="assets/css/join.css?rev=2">
+  <script defer src="assets/js/i18n.js?rev=2"></script>
+  <script defer src="assets/js/apps.js?rev=2"></script>
+  <script defer src="assets/js/site.js?rev=2"></script>
+  <script defer src="assets/js/device.js?rev=2"></script>
+  <script defer src="assets/js/join.js?rev=2"></script>
 </head>
 <body id="top">
   <header class="mast">
-    <div class="mast-inner">
-      <a class="wordmark" dir="ltr" href="#top"><img src="assets/media/monogram.svg" alt="" width="29" height="35">Rutta</a>
-      <nav id="menu"><a href="#apps" data-i18n="nav.demo">Live demo</a><a href="#scenarios" data-i18n="nav.stories">Use cases</a><a href="#hardware" data-i18n="nav.device">Hardware</a><a href="#waitlist" data-i18n="nav.price">Pricing</a></nav>
+    <div class="mast-inner shell">
+      <a class="wordmark" dir="ltr" href="#top"><img src="assets/media/monogram.svg" alt="" width="29" height="35">Rutta <span>Bar R1</span></a>
+      <nav id="menu"><a href="#apps" data-i18n="nav.demo">How it works</a><a href="#privacy" data-i18n="nav.device">Privacy</a><a href="#waitlist" data-i18n="nav.price">Pricing</a></nav>
       <div class="tools">
         <div data-locale-picker>
           <button class="r1-locale-btn" aria-label="Language" aria-haspopup="menu" aria-expanded="false"><svg class="ico globe" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.5 12h19"/></svg><span data-locale-current>EN</span><svg class="ico chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -37,45 +37,37 @@
 <button role="menuitemradio" aria-checked="false" data-lang="es" lang="es">Español</button>
 <button role="menuitemradio" aria-checked="false" data-lang="ar" lang="ar">العربية</button></div>
         </div>
-        <a class="primary" href="#waitlist"><span data-i18n="nav.join">Get early access</span><svg class="ico dr" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a class="primary" href="#waitlist"><span data-i18n="nav.join">Apply for early access</span><span data-i18n="nav.short">Early access</span><svg class="ico dr" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="ico menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg><svg class="ico close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       </div>
     </div>
   </header>
   <main>
     <section class="hero" id="overview">
-      <picture>
+      <picture class="photo">
         <source media="(max-width:740px)" srcset="assets/media/hero-r1-twilight-portrait.webp">
         <img fetchpriority="high" class="hero-photo" src="assets/media/hero-r1-twilight-wide.webp" alt="Rutta Bar R1 connected to the USB-C port on a MacBook">
       </picture>
-      <div class="hero-body shell">
+      <a href="#privacy" class="pointer"><i aria-hidden="true"></i><span data-i18n="h.privacy">Slide to cut mic power</span><svg class="ico down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+
+      <div class="shell hero-body">
         <div class="hero-copy">
-          <div class="model" dir="ltr"><svg class="ico wave" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.5" d="M2 11v2m5-7v12m5-16v20m5-15v10m5-7v4"/></svg> Rutta Bar R1</div>
-          <h1 data-i18n="h.title">The call ends.<br>The real talk starts.</h1>
-          <p data-i18n="h.body">Plug Rutta Bar R1 into your Mac. It turns desk conversations into CRM notes, email drafts and next steps in the apps you use.</p>
+          <div class="model" data-i18n="h.category">USB-C microphone for Mac</div>
+          <h1 data-i18n="h.title">Turn desk talk into<br>client follow-ups.</h1>
+          <p data-i18n="h.body">After a call, talk through next steps with your team. R1 drafts the HubSpot note, follow-up email and calendar hold for you to review.</p>
           <div class="actions">
-            <button class="primary" data-demo="hubspot"><svg class="ico play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.8Q6 3 7.6 3.9l12.1 7.2q1.4.9 0 1.8L7.6 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg><span data-i18n="h.play">Hear the demo</span><span class="length">0:15</span></button>
-            <a href="#hardware"><span data-i18n="h.more">Explore R1</span><svg class="ico down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+            <button class="primary" data-demo="hubspot"><svg class="ico play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.8Q6 3 7.6 3.9l12.1 7.2q1.4.9 0 1.8L7.6 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg><span data-i18n="h.play">Hear an example</span><span class="length" dir="ltr">0:15</span></button>
+            <a href="#waitlist"><span data-i18n="h.more">See pricing</span><svg class="ico arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
-      <button class="zoom" aria-haspopup="dialog"><svg class="ico plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="h.detail">A closer look</span></button>
-      <div class="integrations shell"><span data-i18n="h.works">Works with</span><div id="partners" dir="ltr"></div></div>
     </section>
-    <dialog class="macro" aria-label="Rutta Bar R1">
-      <button aria-label="Close"><svg class="ico close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-      <picture><source media="(max-width:740px)" srcset="assets/media/hero-r1-keynote-portrait.webp"><img loading="lazy" src="assets/media/hero-r1-keynote-wide.webp" alt="Rutta Bar R1"></picture>
-      <div><strong>Rutta Bar R1</strong><span>32 × 5.4 × 5.5 mm</span><a href="#hardware"><span data-i18n="nav.device">Hardware</span><svg class="ico arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-    </dialog>
-    <section class="demo chapter shell" id="apps">
-      <div class="demo-heading">
-        <h2 class="display" id="case-title" data-i18n="d.title">From desk talk to deal notes.</h2>
-        <p class="lead" id="case-intro" data-i18n="d.intro">Forty seconds after the call, Sam and Maya agree on a new pitch. Here’s what R1 adds to HubSpot.</p>
-      </div>
-      <div class="dock" aria-label="Apps" role="group"></div>
-      <div class="showcase">
+    <section id="apps" class="example shell" aria-labelledby="case-title">
+      <div class="example-story">
+        <div class="app-context" dir="ltr"><span id="case-name"></span><span id="case-context" data-i18n="d.context">After a customer call</span></div>
+        <h2 id="case-title" data-i18n="d.title">What’s holding up the deal?</h2>
+        <p class="lead" id="case-intro" data-i18n="d.intro">The client asked for more time. Forty seconds later, Sam and Maya work out why. See how R1 captures their plan in a HubSpot note.</p>
         <div class="playback">
-          <div id="timepoints"><span><time>15:02</time><span data-i18n="d.before">Call ended</span></span><span><time>15:02:40</time><span data-i18n="d.talk">At the desk</span></span><span><time>15:04</time><span data-i18n="d.after">Deal updated</span></span></div>
           <div class="transport">
             <button id="play"><svg class="ico play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.8Q6 3 7.6 3.9l12.1 7.2q1.4.9 0 1.8L7.6 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="pause"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button>
             <div class="seek" dir="ltr"><div id="waveform"></div><input type="range" aria-label="Seek" min="0" max="100" step="0.1" value="0"></div>
@@ -85,87 +77,49 @@
           <audio preload="none" id="audio"></audio>
           <span role="status" id="audio-error"></span>
         </div>
+
+      </div>
+      <div class="example-output">
         <div id="desktop" dir="ltr"></div>
+        <p class="safety"><span data-i18n="d.rule">Only people in the conversation see the suggestion first. You decide what to share.</span> <span id="safeguard" data-i18n="d.note">Only the note changes. The deal amount stays locked.</span></p>
       </div>
-      <div class="demo-bottom"><p id="safeguard" data-i18n="d.note">Only the note changes. The deal amount stays locked.</p><a href="apps/" data-keep-lang><span data-i18n="d.more">Explore all 7 workflows</span><svg class="ico arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-    </section>
-    <section id="scenarios" class="scenes chapter">
-      <div class="shell">
-        <div class="rail-heading">
-          <div><h2 class="display" data-i18n="s.title">The moments between meetings.</h2><p class="lead" data-i18n="s.desc">Connect your apps once. R1 recognizes teammates who opt in, so nobody has to remember to press record.</p></div>
-          <div class="arrows"><button aria-label="Previous"><svg class="ico prev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg></button><button aria-label="Next"><svg class="ico arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
-        </div>
-        <div class="rail">
-        <article class="shot" data-scene="hubspot">
-          <img alt="" loading="lazy" src="assets/media/scene-3-meetings.webp">
-          <button class="expand" aria-expanded="true"><span data-i18n="s.deal">After a call</span><svg class="ico plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-          <div class="quote"><h3 data-i18n="s.1">“The CTO’s real worry is raw audio going to the cloud.”</h3><button class="listen" data-demo="hubspot"><svg class="ico play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.8Q6 3 7.6 3.9l12.1 7.2q1.4.9 0 1.8L7.6 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg><span data-i18n="s.listen">Hear this conversation</span><b>·</b>HubSpot</button></div>
-        </article>
-        <article class="shot" data-scene="gmail">
-          <img alt="" loading="lazy" src="assets/media/scene-5-lead.webp">
-          <button class="expand" aria-expanded="false"><span data-i18n="s.mail">A promise in passing</span><svg class="ico plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-          <div class="quote"><h3 data-i18n="s.2">“I’ll email Sarah the 10-unit pilot quote tonight.”</h3><button class="listen" data-demo="gmail"><svg class="ico play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.8Q6 3 7.6 3.9l12.1 7.2q1.4.9 0 1.8L7.6 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg><span data-i18n="s.listen">Hear this conversation</span><b>·</b>Gmail</button></div>
-        </article>
-        <article class="shot" data-scene="claude">
-          <img alt="" loading="lazy" src="assets/media/scene-1-desk.webp">
-          <button class="expand" aria-expanded="false"><span data-i18n="s.idea">At the screen</span><svg class="ico plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-          <div class="quote"><h3 data-i18n="s.3">“Don’t pitch another dashboard.”</h3><button class="listen" data-demo="claude"><svg class="ico play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.8Q6 3 7.6 3.9l12.1 7.2q1.4.9 0 1.8L7.6 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg><span data-i18n="s.listen">Hear this conversation</span><b>·</b>Claude</button></div>
-        </article>
-        <article class="shot" data-scene="notion">
-          <img alt="" loading="lazy" src="assets/media/scene-2-standup.webp">
-          <button class="expand" aria-expanded="false"><span data-i18n="s.plan">At the whiteboard</span><svg class="ico plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-          <div class="quote"><h3 data-i18n="s.4">“Let’s move launch from Dec 3 to Dec 10.”</h3><button class="listen" data-demo="notion"><svg class="ico play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.8Q6 3 7.6 3.9l12.1 7.2q1.4.9 0 1.8L7.6 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg><span data-i18n="s.listen">Hear this conversation</span><b>·</b>Notion</button></div>
-        </article>
-        </div>
-        <div class="team">
-          <div><h2 class="display" data-i18n="s.team">You decide what gets shared.</h2><p class="lead" data-i18n="s.teamdesc">The people in the conversation see the suggestion first. Confirm it together to update the team’s tools.</p></div>
-          <div class="team-pic">
-            <img src="assets/media/vision-01-knowledge.webp" alt="" loading="lazy">
-            <div class="approval">
-              <div class="team-avatars"><img src="assets/media/av-maya.webp" alt="Maya"><img src="assets/media/av-sam.webp" alt="Sam"></div>
-              <div aria-live="polite"><span data-i18n="s.suggest">Proposed launch date</span><strong dir="ltr">Dec 3 <svg class="ico arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Dec 10</strong></div>
-              <button data-i18n="stage.cnf.btn">Confirm</button>
-            </div>
-          </div>
-        </div>
+      <div class="examples-more">
+        <div class="more-label" data-i18n="d.other">More examples</div>
+        <div class="suggestions"></div>
+        <a href="apps/" data-keep-lang><span data-i18n="d.more">See all 7 app examples</span><svg class="ico arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
       </div>
     </section>
-    <section id="hardware" aria-labelledby="device-name">
-      <div class="shell">
-        <div class="device-head">
-          <span id="device-name">Rutta Bar R1</span>
-          <div role="tablist" aria-labelledby="device-name">
-            <button type="button" role="tab" id="device-tab-mute" aria-controls="device-mute" aria-selected="true" tabindex="0" data-i18n="device.tab">Privacy</button>
-            <button type="button" role="tab" id="device-tab-fit" aria-controls="device-fit" aria-selected="false" tabindex="-1" data-i18n="device.size">Fit</button>
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="privacy-scene shell">
+        <div class="privacy-words">
+          <h2 id="privacy-title" data-i18n="device.title">Off the record.</h2>
+          <p class="privacy-status" aria-live="polite" data-i18n="device.mute">Slide the switch to cut mic power. The light goes out and an orange mark appears so everyone at the desk can see.</p>
+        </div>
+        <button type="button" class="device-switch" aria-pressed="true" aria-labelledby="device-label">
+          <span class="device-macro" aria-hidden="true">
+            <img src="assets/media/mute-body.webp" loading="lazy" draggable="false" width="2400" height="1200" alt="">
+            <img class="device-grip" src="assets/media/mute-grip.webp" loading="lazy" draggable="false" width="523" height="182" alt="">
+            <span class="device-led"></span>
+          </span>
+          <span class="device-hint"><span id="device-label" data-i18n="sw.unmute">Slide to unmute</span>
+            <svg viewBox="0 0 32 16" width="32" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h29m-7-7 7 7-7 7"/></svg>
+          </span>
+        </button>
+        <p class="privacy-rule" data-i18n="device.lead">R1 recognizes enrolled teammates by voice on your Mac and filters out visitors. Raw audio stays on your Mac and is never used for training.</p>
+      </div>
+    </section>
+    <details id="hardware">
+      <summary><span id="device-name" data-i18n="device.more">Explore R1 and its specs</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h16M10 2v16"/></svg></summary>
+      <div class="device-details shell">
+        <div class="device-head" role="tablist" aria-labelledby="device-name">
+            <button type="button" role="tab" id="device-tab-fit" aria-controls="device-fit" aria-selected="true" tabindex="0" data-i18n="device.size">Fit</button>
             <button type="button" role="tab" id="device-tab-finish" aria-controls="device-finish" aria-selected="false" tabindex="-1" data-i18n="hw.tab.finish">Finishes</button>
             <button type="button" role="tab" id="device-tab-explore" aria-controls="device-explore" aria-selected="false" tabindex="-1" data-i18n="hw.tab.explore">3D view</button>
-          </div>
+            <button type="button" role="tab" id="device-tab-spec" aria-controls="specs" aria-selected="false" tabindex="-1" data-i18n="spec.summary">Technical specifications</button>
         </div>
-      <div class="device-panel" id="device-mute" role="tabpanel" aria-labelledby="device-tab-mute">
+      <div class="device-panel" id="device-fit" role="tabpanel" aria-labelledby="device-tab-fit">
         <div class="device-copy">
-          <h2 data-i18n="device.title">Mute you can see.</h2>
-          <p data-i18n="device.lead">R1 recognizes teammates who opt in and ignores visitors. The original audio stays on your Mac and is never used for training.</p>
-        </div>
-        <div class="device-media">
-          <button class="device-switch" type="button" role="switch" aria-checked="true" aria-labelledby="device-label">
-            <img src="assets/media/privacy-r1-mute.webp" width="1600" height="900" alt="" loading="lazy" draggable="false">
-            <span class="device-hint"><span id="device-label" data-i18n="sw.unmute">Slide to unmute</span>
-              <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg>
-            </span>
-          </button>
-        </div>
-        <div class="device-interact">
-          <div class="device-options" role="group" aria-labelledby="device-tab-mute">
-            <button type="button" data-choice="mute" aria-pressed="true" data-i18n="state.mute">Muted</button>
-            <button type="button" data-choice="ready" aria-pressed="false" data-i18n="state.ready">Ready</button>
-            <button type="button" data-choice="input" aria-pressed="false" data-i18n="state.input">Active</button>
-          </div>
-          <p aria-live="polite" data-i18n="device.mute">When the orange mark shows, the light is off and the switch cuts power to the mic.</p>
-        </div>
-      </div>
-      <div class="device-panel" id="device-fit" role="tabpanel" aria-labelledby="device-tab-fit" hidden>
-        <div class="device-copy">
-          <h2 data-i18n="device.fit">Two keys wide.</h2>
+          <h3 data-i18n="device.fit">Two keys wide.</h3>
           <p data-i18n="hw.lead">A thin aluminum bar that sits flush along the side of your Mac and draws power from it — no battery, no charging, no record button.</p>
         </div>
         <div class="device-media"><img src="assets/media/cad/portmacro-2000.webp" width="2000" height="1333" loading="lazy" alt=""></div>
@@ -181,7 +135,7 @@
       </div>
       <div class="device-panel" id="device-finish" role="tabpanel" aria-labelledby="device-tab-finish" hidden>
         <div class="device-copy">
-          <h2 data-i18n="v5.hw.h2">Machined to match your Mac.</h2>
+          <h3 data-i18n="v5.hw.h2">Machined to match your Mac.</h3>
           <p data-i18n="v5.hw.lead">CNC anodized aluminum in four Mac finishes — explore the colors or inspect the hardware in 3D.</p>
         </div>
         <div class="device-media"><img src="assets/media/hero-silver.webp" width="1783" height="673" loading="lazy" alt=""></div>
@@ -197,7 +151,7 @@
       </div>
       <div class="device-panel" id="device-explore" role="tabpanel" aria-labelledby="device-tab-explore" hidden>
         <div class="device-copy">
-          <h2 data-i18n="hw.ex.title">Turn it around</h2>
+          <h3 data-i18n="hw.ex.title">Turn it around</h3>
           <p data-i18n="ex.intro">Drag to rotate, or choose a detail.</p>
         </div>
         <div class="device-media">
@@ -214,8 +168,7 @@
           <p aria-live="polite" data-i18n="ex.home">R1 in silver</p>
         </div>
       </div>
-      <details class="device-specs" id="specs">
-        <summary data-i18n="spec.summary">Technical specifications</summary>
+      <div id="specs" role="tabpanel" aria-labelledby="device-tab-spec" hidden>
         <dl>
           <div><dt data-i18n="spec.model">Model</dt><dd>Rutta Bar R1</dd></div>
           <div><dt data-i18n="spec.host">Compatibility</dt><dd data-i18n="spec.host.v">MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio &amp; Mac Pro (Thunderbolt / USB-C Macs)</dd></div>
@@ -227,118 +180,76 @@
           <div><dt data-i18n="spec.where">Works in</dt><dd data-i18n="spec.where.v">At your desk and in huddle rooms</dd></div>
         </dl>
         <p data-i18n="spec.note">Plug-and-play over Mac Thunderbolt / USB-C with direct power and audio — no battery, charging dock, or extra drivers required.</p>
-      </details>
       </div>
-    </section>
+      </div>
+    </details>
 
     <section id="waitlist" class="join" aria-labelledby="waitlist-title">
       <div class="shell join-grid">
-        <div class="join-info">
-          <h2 id="waitlist-title" data-i18n="join.title">One R1 for the table.</h2>
-          <p class="join-price" data-i18n="wl.led.v1">$79 / device + $30 / member / mo</p>
-          <p class="join-offer" data-i18n="join.offer">Selected teams get their first R1 free and pay <b>$18 per member per month</b> for the first three months.</p>
-          <aside class="r1-wl-showcase" data-wl-showcase data-finish="silver" data-finish-prefix="assets/media/hero-">
-            <div class="r1-wl-deck-stage">
-              <div class="r1-wl-deck" role="region" aria-label="Rutta Bar R1 hardware gallery">
-                <article class="r1-wl-dcard r1-wl-dcard--finish" data-deck-card="0" data-pos="0" aria-hidden="false">
-                  <div class="r1-wl-dcard-top"><span data-i18n="wl.deck.t1">Finishes</span><em>1 / 3</em></div>
-                  <div class="r1-wl-dcard-visual">
-                    <img data-wl-photo src="assets/media/hero-silver.webp" width="1783" height="673" loading="lazy" alt="Rutta Bar R1">
-                  </div>
-                  <div class="r1-wl-stage-bar">
-                    <strong data-wl-label data-i18n="finish.silver">R1 · Silver</strong>
-                    <div class="r1-wl-swatches" role="group" aria-label="R1 finishes">
-                      <button type="button" data-wl-tone="silver" aria-label="Silver" aria-pressed="true"></button>
-                      <button type="button" data-wl-tone="sky" aria-label="Sky Blue" aria-pressed="false"></button>
-                      <button type="button" data-wl-tone="starlight" aria-label="Starlight" aria-pressed="false"></button>
-                      <button type="button" data-wl-tone="midnight" aria-label="Midnight" aria-pressed="false"></button>
-                    </div>
-                  </div>
-                </article>
-
-                <article class="r1-wl-dcard r1-wl-dcard--photo r1-wl-dcard--fit" data-deck-card="1" data-pos="1" aria-hidden="true">
-                  <div class="r1-wl-dcard-top"><span data-i18n="wl.deck.t2">On Mac</span><em>2 / 3</em></div>
-                  <img src="assets/media/privacy-05-localmac.webp" width="1120" height="840" loading="lazy" alt="Rutta Bar R1 seated flush into the USB-C port of a silver MacBook on a sunlit oak desk.">
-                  <div class="r1-wl-dcard-cap"><span data-i18n="wl.deck.cap2">32.0 × 5.4 mm · USB-C direct, no battery</span></div>
-                </article>
-
-                <article class="r1-wl-dcard r1-wl-dcard--photo r1-wl-dcard--mute" data-deck-card="2" data-pos="2" aria-hidden="true">
-                  <div class="r1-wl-dcard-top"><span data-i18n="wl.deck.t3">Mute switch</span><em>3 / 3</em></div>
-                  <img src="assets/media/privacy-r1-mute.webp" width="1600" height="900" loading="lazy" alt="Rutta Bar R1 physical mute switch with visible orange indicator.">
-                  <div class="r1-wl-dcard-cap"><span data-i18n="wl.deck.cap3">Physical mute · Visible status light</span></div>
-                </article>
-              </div>
-            </div>
-
-            <div class="r1-wl-deck-nav">
-              <div class="r1-wl-deck-tabs" role="group" aria-label="R1">
-                <button type="button" data-deck-tab="0" aria-pressed="true" data-i18n="wl.deck.t1">Finishes</button>
-                <button type="button" data-deck-tab="1" aria-pressed="false" data-i18n="wl.deck.t2">On Mac</button>
-                <button type="button" data-deck-tab="2" aria-pressed="false" data-i18n="wl.deck.t3">Mute switch</button>
-              </div>
-              <div class="r1-wl-deck-arrows">
-                <button type="button" data-deck-prev aria-label="Previous card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg></button>
-                <button type="button" data-deck-next aria-label="Next card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-              </div>
-            </div>
-          </aside>
+        <div class="join-info" id="pricing">
+          <h2 id="waitlist-title" data-i18n="join.title">One R1 per shared desk.</h2>
+          <p class="join-offer" data-i18n="join.offer">Teams selected for early access get <strong>one R1 free</strong> and pay <strong>$18 per person per month</strong> for the first three months.</p>
+          <p class="join-price"><span data-i18n="join.standard">Standard price</span> <span data-i18n="join.price">$79 per device plus $30 per person per month</span></p>
+          <img class="join-still" loading="lazy" src="assets/media/privacy-05-localmac.webp" alt="" width="1120" height="840">
         </div>
         <div class="join-apply">
-          <h3 data-i18n="wl.card.title">Team early-access request</h3>
-            <form class="r1-research-form" data-research-form novalidate>
-              <fieldset class="r1-wl-step r1-scenario-group">
-                <legend class="r1-step-legend"><em data-i18n="f.scenario">Where would R1 help your team most?</em> <small class="r1-opt" data-i18n="f.multi">(select all that apply)</small></legend>
-                <div class="r1-research-choices" role="group">
-                  <button type="button" data-use-case="Desk-side decisions" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 13h14M5 13V6.5A1.5 1.5 0 0 1 6.5 5h7A1.5 1.5 0 0 1 15 6.5V13"/></svg></i><span data-i18n="f.sc1">Desk-side decisions</span></button>
-                  <button type="button" data-use-case="Standups & follow-ups" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M4 6h8M4 14h6"/><circle cx="15" cy="14" r="2"/></svg></i><span data-i18n="f.sc2">Standups & follow-ups</span></button>
-                  <button type="button" data-use-case="Team knowledge & handoffs" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3.5" y="4" width="13" height="12" rx="2"/><path d="M7 8h6M7 11.5h4"/></svg></i><span data-i18n="f.sc3">Team knowledge & handoffs</span></button>
-                  <button type="button" data-use-case="Keeping AI Agents in sync" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3"/><path d="M10 3v2.5M10 14.5V17M3 10h2.5M14.5 10H17"/></svg></i><span data-i18n="f.sc4">Keeping AI Agents in sync</span></button>
-                  <button type="button" class="r1-choice-full" data-use-case="Others" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="5.5" cy="10" r="1.2"/><circle cx="10" cy="10" r="1.2"/><circle cx="14.5" cy="10" r="1.2"/></svg></i><span data-i18n="f.sc5">Others</span></button>
-                </div>
-                <input type="hidden" name="useCase" required>
-                <label class="r1-research-field r1-other-wrap" data-other-wrap hidden><span data-i18n="f.other">Describe your scenario</span>
-                  <textarea name="otherScenario" rows="2" placeholder="e.g. client calls, design reviews, founder syncs" data-i18n-ph="f.other.ph"></textarea>
-                </label>
-              </fieldset>
-
-              <div class="r1-wl-step">
-                <div class="r1-two-col">
-                  <label class="r1-research-field r1-field-first"><span><span data-i18n="f.email">Email</span> <b aria-hidden="true">*</b></span>
-                    <input type="email" name="email" autocomplete="email" placeholder="Enter your email" data-i18n-ph="f.email.ph" required>
-                  </label>
-                  <label class="r1-research-field r1-field-first"><span><span data-i18n="f.name">Name</span> <small class="r1-opt" data-i18n="f.opt">(optional)</small></span>
-                    <input type="text" name="name" autocomplete="name" placeholder="Alex" data-i18n-ph="f.name.ph">
-                  </label>
-                </div>
-                <div class="r1-research-field">
-                  <span id="join-team" data-i18n="f.team">Team size</span>
-                  <div class="r1-team-pills" role="group" aria-labelledby="join-team">
-                    <button type="button" data-team-pill="1-2" aria-pressed="false" data-i18n="f.team.1">1–2 people</button>
-                    <button type="button" data-team-pill="3-15" aria-pressed="true" data-i18n="f.team.2">3–15 people</button>
-                    <button type="button" data-team-pill="16-50" aria-pressed="false" data-i18n="f.team.3">16–50 people</button>
-                    <button type="button" data-team-pill="50+" aria-pressed="false" data-i18n="f.team.4">50+ people</button>
-                  </div>
-                  <input type="hidden" name="teamSize" value="3-15">
-                </div>
+          <h3 id="join-apply-heading" data-i18n="join.apply">Apply for early access</h3>
+          <p class="join-invite" data-i18n="join.explain">We’ll email you about availability for your team. You can also book a 15-minute demo. No payment required.</p>
+          <form method="dialog" class="r1-research-form" data-research-form aria-labelledby="join-apply-heading" novalidate>
+            <div class="join-row">
+              <label class="join-field r1-wl-step">
+                <span data-i18n="f.email">Email</span>
+                <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+              </label>
+              <label class="join-field">
+                <span data-i18n="f.team">Team size</span>
+                <select name="teamSize">
+                  <option value="1-2" data-i18n="f.team.1">1–2 people</option>
+                  <option value="3-15" data-i18n="f.team.2" selected></option>
+                  <option value="16-50" data-i18n="f.team.3">16–50 people</option>
+                  <option value="50+" data-i18n="f.team.4">50+ people</option>
+                </select>
+              </label>
+            </div>
+            <fieldset class="r1-wl-step">
+              <legend><span data-i18n="join.scenario">How would your team use R1?</span> <small data-i18n="f.multi">(select all that apply)</small></legend>
+              <div class="join-options">
+                <label><input type="checkbox" data-use-case="Desk-side decisions"><span data-i18n="join.sc1">Desk-side decisions</span></label>
+                <label><input type="checkbox" data-use-case="Standups &amp; follow-ups"><span data-i18n="join.sc2">Standups and follow-ups</span></label>
+                <label><input type="checkbox" data-use-case="Team knowledge &amp; handoffs"><span data-i18n="join.sc3">Project handoffs</span></label>
+                <label><input type="checkbox" data-use-case="Keeping AI Agents in sync"><span data-i18n="join.sc4">Context for AI tools</span></label>
+                <label><input type="checkbox" data-use-case="Others"><span data-i18n="join.sc5">Other</span></label>
               </div>
-
-              <div class="r1-wl-step">
-                <label class="r1-research-field r1-field-first"><span><span data-i18n="f.notes">Suggestions, or the last decision your team lost</span> <small class="r1-opt" data-i18n="f.opt">(optional)</small></span>
-                  <textarea name="notes" rows="2" placeholder="e.g. “We agreed at someone’s desk to move the launch, and half the team never heard about it.”" data-i18n-ph="f.notes.ph"></textarea>
-                </label>
-                <div class="r1-research-check">
-                  <input type="checkbox" name="consent" id="join-consent" required>
-                  <span><label for="join-consent" data-i18n="f.consent">Email me regarding R1 early-bird eligibility and an optional 15-minute team walkthrough.</label> <button type="button" class="r1-inline-link" data-open-privacy data-i18n="f.privacy">Privacy Notice</button></span>
-                </div>
+              <input type="hidden" name="useCase">
+              <label class="join-field" data-other-wrap hidden>
+                <span data-i18n="f.other">Describe your scenario</span>
+                <textarea name="otherScenario" rows="2" data-i18n-ph="f.other.ph" disabled></textarea>
+              </label>
+            </fieldset>
+            <details class="join-extra">
+              <summary><span><span data-i18n="join.extra">Add your name and a note</span> <small data-i18n="f.opt">(optional)</small></span></summary>
+              <label class="join-field">
+                <span data-i18n="f.name">Name</span>
+                <input type="text" name="name" autocomplete="name" data-i18n-ph="f.name.ph">
+              </label>
+              <label class="join-field">
+                <span data-i18n="f.notes">Suggestions, or the last decision your team lost</span>
+                <textarea name="notes" rows="3" data-i18n-ph="f.notes.ph"></textarea>
+              </label>
+            </details>
+            <div class="r1-wl-step">
+              <div class="join-agree">
+                <input type="checkbox" name="consent" id="join-consent" required>
+                <span><label for="join-consent" data-i18n="join.consent">I agree to receive email about my application.</label> <button type="button" class="r1-inline-link" data-open-privacy data-i18n="f.privacy">Privacy Notice</button></span>
               </div>
-
-              <p class="join-error" data-research-note role="alert" hidden></p>
-              <button class="r1-research-submit" type="submit" disabled><span data-i18n="f.submit">Apply for early access</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></button>
-              <p class="join-note" data-i18n="join.local">Preview only. Your answers won’t be saved or sent.</p>
-            </form>
-            <div class="r1-research-thanks" data-research-thanks hidden tabindex="-1">
+            </div>
+            <p class="join-error" data-research-note role="alert" hidden></p>
+            <button class="r1-research-submit" type="submit" disabled><span data-i18n="join.submit">Apply for my team</span><svg viewBox="0 0 24 24" fill="none" width="21" height="21" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            <p class="join-note" data-i18n="join.local">Preview only. Your answers won’t be saved or sent.</p>
+          </form>
+          <div class="r1-research-thanks" data-research-thanks hidden tabindex="-1">
               <p role="status" data-i18n="join.preview">Form checked. Nothing was sent.</p>
-              <form class="r1-survey-form" data-survey-form novalidate>
+              <form method="dialog" class="r1-survey-form" data-survey-form novalidate>
                 <h4 data-i18n="join.survey">Optional survey</h4>
                 <fieldset class="r1-price-group">
                   <legend data-i18n="sv.legend">At $79 / device + $30 / member / month (with 40% off for the first 3 months), how does R1 fit your team budget?</legend>

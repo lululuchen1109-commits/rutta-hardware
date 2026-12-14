@@ -29,8 +29,52 @@
     });
   });
 
-  const toggle = root.querySelector('.device-switch');
-  let mode = 'mute', live = 'ready';
+  // The original photograph and grip are registered in 2400 × 1200 image space.
+  const toggle = document.querySelector('#privacy .device-switch');
+  const status = document.querySelector('#privacy .privacy-status');
+  const hint = toggle.querySelector('#device-label');
+  let muted = true, drag, suppressClick = false;
+  function slide(value) {
+    muted = value;
+    toggle.setAttribute('aria-pressed', String(muted));
+    set(document.getElementById('privacy-title'), muted ? 'device.title' : 'state.ready');
+    set(hint, muted ? 'sw.unmute' : 'sw.mute');
+    set(status, muted ? 'device.mute' : 'device.ready');
+  }
+  toggle.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressClick = false;
+    drag = {
+      id: event.pointerId, start: event.clientX, initial: muted ? 0 : 1,
+      travel: toggle.clientWidth * 224 / 2400
+    };
+    toggle.setPointerCapture(event.pointerId);
+  });
+  toggle.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const delta = event.clientX - drag.start;
+    if (!suppressClick && Math.abs(delta) < 4) return;
+    suppressClick = true;
+    const progress = Math.max(0, Math.min(1, drag.initial + delta / drag.travel));
+    toggle.style.setProperty('--throw', progress);
+    toggle.classList.add('moving');
+    if ((progress < .5) !== muted) slide(progress < .5);
+  });
+  toggle.addEventListener('lostpointercapture', () => {
+    toggle.classList.remove('moving');
+    toggle.style.removeProperty('--throw');
+    drag = null;
+  });
+  toggle.addEventListener('click', event => {
+    if (!suppressClick || !event.detail) slide(!muted);
+  });
+  toggle.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      slide(event.key === 'ArrowLeft');
+    }
+  });
+
   function choose(id, value) {
     const panel = byId(id);
     const image = panel.querySelector('img');
@@ -38,15 +82,7 @@
     panel.querySelectorAll('[data-choice][aria-pressed]').forEach(item => {
       item.setAttribute('aria-pressed', item.dataset.choice === value);
     });
-    if (id === 'mute') {
-      mode = value;
-      const muted = mode === 'mute';
-      if (!muted) live = mode;
-      toggle.setAttribute('aria-checked', muted);
-      set(byId('label'), muted ? 'sw.unmute' : 'sw.mute');
-      image.src = media + 'privacy-r1-' + mode + '.webp';
-      set(line, muted ? 'device.mute' : 'sw.read.' + mode);
-    } else if (id === 'fit') {
+    if (id === 'fit') {
       image.src = media + 'cad/' + value + '-2000.webp';
       set(line, 'cad.cap.' + value);
     } else if (id === 'finish') {
@@ -66,32 +102,6 @@
   }
   root.querySelectorAll('[data-choice]').forEach(item => {
     item.addEventListener('click', () => choose(item.closest('.device-panel').id.slice(7), item.dataset.choice));
-  });
-
-  let start, dragged;
-  toggle.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !event.isPrimary) return;
-    start = event.clientX;
-    dragged = false;
-    toggle.setPointerCapture(event.pointerId);
-  });
-  toggle.addEventListener('pointermove', event => {
-    if (start === undefined || !toggle.hasPointerCapture(event.pointerId)) return;
-    const dx = event.clientX - start;
-    if (Math.abs(dx) < 10) return;
-    dragged = true;
-    const next = dx < 0 ? 'mute' : live;
-    if (next !== mode) choose('mute', next);
-  });
-  toggle.addEventListener('lostpointercapture', () => { start = undefined; });
-  toggle.addEventListener('click', event => {
-    if (!dragged || !event.detail) choose('mute', mode === 'mute' ? live : 'mute');
-  });
-  toggle.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      choose('mute', event.key === 'ArrowLeft' ? 'mute' : live);
-    }
   });
 
   const figure = byId('explore');
@@ -136,6 +146,13 @@
       choose('explore','home');
     }
   },true);
-  document.querySelectorAll('[data-open-3d]').forEach(el => el.addEventListener('click', () => activate(byId('tab-explore'))));
-  document.querySelectorAll('a[href="#specs"]').forEach(el => el.addEventListener('click', () => { root.querySelector('details').open = true; }));
+  function openPanel(id) {
+    root.open = true;
+    activate(byId('tab-' + id));
+  }
+  document.querySelectorAll('[data-open-3d]').forEach(link => link.addEventListener('click', () => openPanel('explore')));
+  document.querySelectorAll('a[href="#specs"]').forEach(link => link.addEventListener('click', () => openPanel('spec')));
+  document.querySelectorAll('a[href="#hardware"]').forEach(link => link.addEventListener('click', () => { root.open = true; }));
+  if (location.hash === '#hardware') root.open = true;
+  if (location.hash === '#specs') openPanel('spec');
 })();
