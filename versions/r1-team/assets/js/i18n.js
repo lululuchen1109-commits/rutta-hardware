@@ -16,7 +16,7 @@
   };
   const SUPPORTED = Object.keys(LOCALES);
   const SESSION_KEY = 'rutta_region';
-  const PACK_VER = 'aftercall2';
+  const PACK_VER = 'sales1';
 
   const EN_BASE = {
     'v5.pv.cap.mute': 'Top light off · Orange physical marker visible — mic circuit cut at hardware level.',
@@ -41,16 +41,11 @@
     'ex.ports': 'One pinhole faces the palm rest; a second sits mid-side 15.5 mm away — a 15.7 mm dual-mic baseline.',
     'ex.plug': 'The USB-C plug draws power from your Mac and carries audio back through the same connection.',
     'ex.mute': 'Slide the switch to mute. An orange mark appears in the track so you can see its position.',
-    'note.default': 'Our team will follow up directly to confirm your early-bird benefits and onboarding setup.',
-    'f.multi': '(select all that apply)',
-    'err.email': 'Please enter a valid email address.',
-    'err.usecase': 'Please choose where R1 would help most.',
-    'err.other': 'Please describe your scenario briefly.',
-    'err.consent': 'Please tick the box so we can email you.',
-    'err.generic': 'Something went wrong. Please try again.',
-    'th.remote': 'We’ll share early-batch availability soon, and can arrange a 15-minute walkthrough for your team.',
-    'th.local': 'We’ve received your request and will reach out by email with early-batch updates soon.',
-    'sv.done': 'Thank you — we’ll be in touch soon.',
+    'buy.copied': 'Copied',
+    'buy.subject': 'Rutta Bar R1 sales inquiry',
+    'buy.greeting': 'Hello, we’d like to buy Rutta Bar R1 with the configuration below. Please send us a quote and ordering details. Thank you.',
+    'buy.minus': 'Decrease',
+    'buy.plus': 'Increase',
     'sh.copied': 'Link copied ✓',
     'vis.ui.w.assign': 'Assign',
     'vis.ui.w.assigned': 'Assigned'
@@ -246,7 +241,9 @@
       saveLocale(lang);
       syncUrl(lang);
     }
-    activeDict = await loadPack(lang);
+    const dict = await loadPack(normalized);
+    if (lang !== normalized) return lang;
+    activeDict = dict;
     applyDom();
     if (trackSwitch && previous !== lang) {
       window.ruttaTrack?.('language_switch', { locale: lang });
@@ -333,7 +330,8 @@
     setLang(lang, { manual: false });
   }
 
-  if (document.readyState === 'loading') {
+  // Defer the initial language event until all deferred page scripts can listen.
+  if (document.readyState !== 'complete') {
     document.addEventListener('DOMContentLoaded', boot, { once: true });
   } else {
     boot();

@@ -24,7 +24,8 @@
    selected=id;
    const zh=isZh(), item=getCase(id);
    recording=AUDIO_MANIFEST[id][zh?'zh':'en'];
-   audio.src='assets/'+recording.src;
+   $('.actions .length').textContent=formatTime(AUDIO_MANIFEST.hubspot[zh?'zh':'en'].duration);
+   audio.src='assets/'+recording.src+'?v=sales1';
    $('#waveform').innerHTML=recording.waveform.map(h=>'<i style="height:'+h+'px"></i>').join('');
    $('#audio-error').textContent='';
    const pair=headings[id];
@@ -174,6 +175,7 @@
    render(selected);
    $('.seek input').setAttribute('aria-label',t('d.seek'));
    if(first){
+     if(location.hash==='#waitlist') history.replaceState(history.state,'',location.pathname+location.search+'#buy');
      const target=location.hash?document.getElementById(location.hash.slice(1)):initial&&buttons;
      if(target)target.scrollIntoView({behavior:'instant'});
    }

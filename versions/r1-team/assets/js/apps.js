@@ -94,7 +94,7 @@
               <div class="cl-recents-head">${zh ? '最近' : 'Recents'}</div>
               <ul class="cl-recents">
                 <li class="is-on">${zh ? 'R1 官网结构重构' : 'R1 Landing Rewrite'}</li>
-                <li>${zh ? '早鸟定价口径核对' : 'Early-bird Pricing'}</li>
+                <li>${zh ? '团队报价核对' : 'Team pricing'}</li>
                 <li>${zh ? '声学双麦规格梳理' : 'Dual-Mic Spec'}</li>
               </ul>
               <div class="cl-user">
@@ -197,8 +197,8 @@
           name: 'Sam',
           role: { zh: '11:15 工位旁', en: '11:15 Desk' },
           html: {
-            zh: '“我今晚把 <span class="r1-ac-hl">10 台试点报价发给 Sarah</span>，按标准价加早鸟 6 折算；另外<span class="r1-ac-hl">下周二下午三点拉 Alex 过一版原型</span>。”',
-            en: '“I’ll email <span class="r1-ac-hl">Sarah the 10-unit pilot quote tonight</span> with the 40% early-bird offer, and <span class="r1-ac-hl">book Tuesday 3 PM with Alex</span> to review the prototype.”'
+            zh: '“我今晚把 <span class="r1-ac-hl">10 台报价发给 Sarah</span>。另外，<span class="r1-ac-hl">下周二下午三点拉 Alex 过一版原型</span>。”',
+            en: '“I will send <span class="r1-ac-hl">Sarah the 10-seat quote tonight</span> at standard pricing and <span class="r1-ac-hl">book Alex Tuesday at 3 PM</span> for a prototype walkthrough.”'
           }
         }
       ],
@@ -249,16 +249,16 @@
                   </div>
                   <div class="gm-field">
                     <span class="gm-flabel">${zh ? '主题' : 'Subject'}</span>
-                    <strong class="gm-subj">${zh ? 'Rutta Bar R1 · 10 台团队试点报价方案' : 'Rutta Bar R1 · 10-Unit Team Pilot Quote'}</strong>
+                    <strong class="gm-subj">${zh ? 'Rutta Bar R1 · 10 台设备与 10 人订阅报价' : 'Rutta Bar R1 · Quote for 10 devices and 10 seats'}</strong>
                   </div>
                   <div class="gm-editor">
                     <p>${zh ? 'Hi Sarah，' : 'Hi Sarah,'}</p>
-                    <p>${zh ? '按刚确认的 10 人团队规模整理好试点报价，供你内部评估：' : 'Sharing the 10-seat pilot quote we just discussed:'}</p>
+                    <p>${zh ? '按我们讨论的配置，费用如下。' : 'Here’s the quote we discussed.'}</p>
                     <ul>
-                      <li>${zh ? '标准定价：$79 / 台 + $30 / 人 / 月' : 'Standard: $79 / device + $30 / member / mo'}</li>
-                      <li>${zh ? '首批早鸟：入选赠 1 台 R1 正品，前 3 个月享 6 折（$18 / 人 / 月）' : 'Early-bird: 1 complimentary R1 + 40% off ($18/member/mo) for first 3 months'}</li>
+                      <li>${zh ? '硬件　10 台 × $79 = $790（一次性）' : 'Hardware · 10 × $79 = $790 once'}</li>
+                      <li>${zh ? '软件　10 人 × $30 = $300 / 月' : 'Software · 10 × $30 = $300/month'}</li>
                     </ul>
-                    <p>${zh ? '随时告诉我方便的时间，我们约 15 分钟演示。' : 'Let me know a good time for a quick 15-min walkthrough.'}</p>
+                    <p>${zh ? '如果设备数量或人数有变化，我可以调整报价。' : 'I can update the quote if the device or seat count changes.'}</p>
                   </div>
                   <div class="gm-sheet-foot">
                     <div class="gm-foot-l">
@@ -366,7 +366,7 @@
                     <span>${zh ? '昨天  0.86 零误触' : 'Yesterday · 0.86 zero FP'}</span>
                   </div>
                   <div class="an-item">
-                    <strong>${zh ? '首批包装内衬打样' : 'Batch 01 Packaging'}</strong>
+                    <strong>${zh ? '包装内衬打样' : 'Packaging insert sample'}</strong>
                     <span>${zh ? '周四  阳极氧化铝灰...' : 'Thu · Bead-blasted tray'}</span>
                   </div>
                 </aside>
@@ -447,8 +447,8 @@
           name: 'Sam',
           role: { zh: '声纹认领', en: 'Claimed aloud' },
           html: {
-            zh: '“收到，我<span class="r1-ac-hl">周一上午同步新排期给试点客户</span>。”',
-            en: '“Got it — I’ll <span class="r1-ac-hl">update pilot customers Monday morning</span>.”'
+            zh: '“收到，我<span class="r1-ac-hl">周一上午同步新排期</span>。”',
+            en: '“Copy that. I’ll <span class="r1-ac-hl">send the updated schedule Monday morning</span>.”'
           }
         }
       ],
@@ -474,7 +474,7 @@
                 <li class="nt-tree-parent">▾ Product</li>
                 <li class="is-on">${UI.table}<span>Q4 Launch Roadmap</span></li>
                 <li>${UI.note}<span>${zh ? '官网改版思路' : 'Site Structure'}</span></li>
-                <li>${UI.board}<span>${zh ? '首批试点客户' : 'Pilot Customers'}</span></li>
+                <li>${UI.board}<span>${zh ? '客户名单' : 'Customers'}</span></li>
                 <li>${UI.folder}<span>Firmware v1.4</span></li>
               </ul>
             </aside>
@@ -526,7 +526,7 @@
                       <td><span class="nt-tag nt-tag--amber"><i></i>${zh ? '已顺延' : 'Shifted'}</span></td>
                     </tr>
                     <tr>
-                      <td>${zh ? '同步最新排期给试点客户' : 'Share new date with pilots'}</td>
+                      <td>${zh ? '周一上午同步最新排期' : 'Share new date Monday morning'}</td>
                       <td>${zh ? '周一 10:00' : 'Mon 10:00'}</td>
                       <td><span class="nt-person"><img src="${ASSET_BASE}media/av-sam.webp?v=v15" width="36" height="36" alt="Sam">Sam</span></td>
                       <td><span class="nt-tag nt-tag--blue"><i></i>${zh ? '待同步' : 'To do'}</span></td>
@@ -538,7 +538,7 @@
                       <td><span class="nt-tag nt-tag--blue"><i></i>${zh ? '进行中' : 'In progress'}</span></td>
                     </tr>
                     <tr>
-                      <td>${zh ? '首批包装盒丝印终稿确认' : 'Batch 01 box silkscreen sign-off'}</td>
+                      <td>${zh ? '包装盒丝印终稿确认' : 'Box silkscreen sign-off'}</td>
                       <td>${zh ? '12 月 4 日' : 'Dec 4'}</td>
                       <td><span class="nt-person"><img src="${ASSET_BASE}media/av-maya.webp?v=v15" width="36" height="36" alt="Maya">Maya</span></td>
                       <td><span class="nt-tag nt-tag--green"><i></i>${zh ? '已完成' : 'Done'}</span></td>
@@ -576,8 +576,8 @@
           name: 'Maya',
           role: { zh: '桌边拍板', en: 'Desk pivot' },
           html: {
-            zh: '“下周二别推年付，直接<span class="r1-ac-hl">演示 Mac 本机原声处理 + 物理静音橙标</span>，先拿 3 个月早鸟试点。”',
-            en: '“Drop the annual pitch — <span class="r1-ac-hl">demo local Mac audio + physical mute</span> next Tuesday and start with a 3-month pilot.”'
+            zh: '“下周二直接<span class="r1-ac-hl">演示 Mac 本机原声处理 + 物理静音橙标</span>。”',
+            en: '“Tuesday, <span class="r1-ac-hl">demo local Mac audio plus the physical orange mute switch</span>.”'
           }
         }
       ],
@@ -587,7 +587,7 @@
             <div class="hs-chrome" aria-hidden="true">
               ${UI.lights}
               <div class="hs-tab">${BRAND_SVGS.hubspot}<span>Acme Corp · Deals | HubSpot</span></div>
-              <div class="hs-url">${UI.lock}<span>app.hubspot.com/contacts/deals/acme-pilot</span></div>
+              <div class="hs-url">${UI.lock}<span>app.hubspot.com/contacts/deals/acme-r1</span></div>
             </div>
 
             <div class="hs-navbar" aria-hidden="true">
@@ -606,9 +606,9 @@
             <div class="hs-workspace">
               <aside class="hs-left">
                 <div class="hs-back">‹ Deals</div>
-                <div class="hs-deal-title">Acme Corp · 10-Seat Pilot</div>
+                <div class="hs-deal-title">Acme Corp · ${zh ? "10 台硬件" : "10 devices"}</div>
                 <div class="hs-amount-row">
-                  <strong>$1,330</strong>
+                  <strong>$790</strong>
                   <span class="hs-lock-pill">${UI.lock}${zh ? '金额锁定' : 'Locked'}</span>
                 </div>
                 <div class="hs-stage-txt">${zh ? '阶段：技术合规评估' : 'Stage: Security Evaluation'}</div>
@@ -650,7 +650,7 @@
                     </div>
                     <ul class="hs-bullets">
                       <li><strong>${zh ? '客户顾虑：' : 'Concern:'}</strong> ${zh ? 'CTO 担心原始录音会上传到云端。' : 'The CTO is worried about raw audio leaving the Mac.'}</li>
-                      <li><strong>${zh ? '策略调整：' : 'Strategy:'}</strong> ${zh ? '周二演示 Mac 本机处理和实体静音开关，先谈三个月试点。' : 'Show local processing and the mute switch on Tuesday. Offer a three-month pilot.'}</li>
+                      <li><strong>${zh ? '策略调整：' : 'Strategy:'}</strong> ${zh ? '周二演示 Mac 本机处理和实体静音开关。' : 'Show local processing and the mute switch on Tuesday.'}</li>
                     </ul>
                     <div class="hs-card-foot">
                       <span>${zh ? '已关联：' : 'Associated:'} <a aria-disabled="true">Acme Corp</a> · <a aria-disabled="true">Sarah Chen</a></span>
@@ -766,7 +766,7 @@
                     <img class="sl-av" src="${ASSET_BASE}media/av-sam.webp?v=v15" width="64" height="64" alt="Sam">
                     <div class="sl-msg-body">
                       <div class="sl-mhead"><strong>Sam</strong><time>15:50</time></div>
-                      <p>${zh ? '试点客户排期表刚在 Notion 更新好了，白板聊完同步一下。' : 'Updated the pilot customer list in Notion — let me know after the whiteboard chat.'}</p>
+                      <p>${zh ? 'Notion 上的项目排期刚更新，白板聊完同步一下。' : 'Updated the schedule in Notion — let me know after the whiteboard chat.'}</p>
                     </div>
                   </div>
 
@@ -783,7 +783,7 @@
                       <p>${zh ? '白板 2 分钟排期变更（Maya · Leo · Sam 已确认）：' : '2-min whiteboard schedule update (confirmed by Maya, Leo & Sam):'}</p>
                       <div class="sl-block">
                         <div><strong>${zh ? '结论：' : 'Decision:'}</strong> ${zh ? 'Q4 上线顺延至 12 月 10 日（原 12/03），留出 1 周回归测试。' : 'Q4 launch moved to Dec 10 (was Dec 3) for 1 extra QA week.'}</div>
-                        <div><strong>${zh ? '跟进：' : 'Next:'}</strong> ${zh ? 'Sam 周一通知试点客户；Notion 排期与 3 条任务已顺延。' : 'Sam notifies pilots Mon AM; Notion & 3 tasks shifted.'}</div>
+                        <div><strong>${zh ? '跟进：' : 'Next:'}</strong> ${zh ? 'Sam 周一上午同步新排期。Notion 排期与 3 条任务已顺延。' : 'Sam shares the new schedule Monday morning. Notion and 3 tasks updated.'}</div>
                         <div><strong>${zh ? '出处：' : 'Source:'}</strong> <span class="sl-link">Notion · Q4 Launch Roadmap ↗</span> · ${zh ? '原声留当事人本机' : 'Raw audio kept local'}</div>
                       </div>
                       <div class="sl-reacts">
@@ -926,7 +926,7 @@
     }
   ];
 
-  const AUDIO_MANIFEST = {"gmail":{"zh":{"src":"audio/gmail-zh.mp3","duration":9.14,"turns":[{"speaker":"Sam","start":0.0,"end":9.14}],"waveform":[4,34,27,31,17,18,22,19,13,23,18,5,4,19,8,20,17,4,4,4,23,30,15,15,10,16,15,8,26,7,7,4,4,4,23,27,6,4,15,32,35,20,26,10,16,12,19,4,22,27,8,8,18,7,9,9,6,4,4,4,4,4]},"en":{"src":"audio/gmail-en.mp3","duration":9.1,"turns":[{"speaker":"Sam","start":0.0,"end":9.1}],"waveform":[4,28,32,28,19,30,32,14,20,18,18,20,24,7,35,8,28,28,11,16,26,20,20,19,23,14,16,22,16,24,10,28,22,20,22,9,4,4,26,28,25,27,9,23,21,26,11,23,24,31,28,17,19,26,21,17,14,15,8,7,4,4]}},"hubspot":{"zh":{"src":"audio/hubspot-zh.mp3","duration":15.41,"turns":[{"speaker":"Sam","start":0.0,"end":7.34},{"speaker":"Maya","start":7.34,"end":15.41}],"waveform":[22,25,21,7,13,12,10,12,6,15,12,16,23,7,7,4,18,17,13,10,11,17,15,14,8,12,6,4,4,4,25,35,29,21,25,21,5,29,30,27,18,19,23,32,18,27,13,25,24,30,19,28,8,20,27,22,27,28,20,17,4,4]},"en":{"src":"audio/hubspot-en.mp3","duration":14.52,"turns":[{"speaker":"Sam","start":0.0,"end":5.78},{"speaker":"Maya","start":5.78,"end":14.52}],"waveform":[5,32,31,33,22,12,11,4,26,15,24,19,31,24,35,24,14,31,27,14,16,12,19,5,4,6,21,28,24,17,20,15,8,4,25,30,29,30,26,18,17,11,15,18,23,14,15,19,5,16,20,14,19,25,18,23,22,24,14,14,6,4]}},"claude":{"zh":{"src":"audio/claude-zh.mp3","duration":14.62,"turns":[{"speaker":"Maya","start":0.0,"end":7.94},{"speaker":"Leo","start":7.94,"end":14.62}],"waveform":[18,34,27,27,33,20,29,24,24,6,19,26,22,35,27,25,19,20,35,22,24,28,16,6,35,32,28,27,27,28,19,4,4,4,11,21,4,25,16,12,15,15,12,11,11,21,10,12,10,15,9,16,5,18,20,9,12,15,8,8,4,4]},"en":{"src":"audio/claude-en.mp3","duration":12.62,"turns":[{"speaker":"Maya","start":0.0,"end":6.02},{"speaker":"Leo","start":6.02,"end":12.62}],"waveform":[4,24,15,23,25,13,25,8,15,17,15,14,15,15,21,27,16,25,19,16,15,13,22,13,15,16,13,6,4,4,20,27,8,35,26,23,23,23,13,17,25,16,24,27,24,22,31,20,17,32,20,24,21,25,23,31,18,26,20,19,7,4]}},"apple":{"zh":{"src":"audio/apple-zh.mp3","duration":9.96,"turns":[{"speaker":"Leo","start":0.0,"end":9.96}],"waveform":[4,15,18,13,4,35,16,16,13,20,21,15,13,11,12,18,5,4,4,23,28,4,33,32,24,8,25,4,10,18,15,15,12,12,13,15,19,11,13,11,7,4,8,23,10,24,15,7,4,13,16,6,4,30,12,11,14,15,4,4,4,4]},"en":{"src":"audio/apple-en.mp3","duration":9.79,"turns":[{"speaker":"Leo","start":0.0,"end":9.79}],"waveform":[4,24,33,28,25,35,21,23,28,28,34,27,22,24,23,9,4,4,31,24,29,30,32,28,23,26,23,17,25,19,17,28,23,13,19,8,21,21,20,29,30,8,29,26,16,15,19,23,21,8,19,26,21,20,14,25,9,22,22,18,4,4]}},"notion":{"zh":{"src":"audio/notion-zh.mp3","duration":11.4,"turns":[{"speaker":"Maya","start":0.0,"end":6.91},{"speaker":"Sam","start":6.91,"end":11.4}],"waveform":[4,27,18,23,26,27,6,28,28,29,18,15,22,13,35,24,19,27,23,17,20,10,5,24,29,26,20,30,7,30,24,23,16,20,14,4,4,4,6,28,13,4,4,17,32,21,23,9,12,16,11,12,9,9,13,7,14,11,4,4,4,4]},"en":{"src":"audio/notion-en.mp3","duration":9.89,"turns":[{"speaker":"Maya","start":0.0,"end":5.71},{"speaker":"Sam","start":5.71,"end":9.89}],"waveform":[4,21,13,21,27,12,19,12,21,23,32,24,12,18,23,18,15,6,25,23,29,28,15,12,28,35,14,15,19,20,17,17,13,7,4,4,4,23,28,15,7,4,4,26,31,29,23,25,16,27,17,24,15,23,8,24,22,23,15,7,4,4]}},"slack":{"zh":{"src":"audio/slack-zh.mp3","duration":7.99,"turns":[{"speaker":"Maya","start":0.0,"end":7.99}],"waveform":[4,12,32,25,25,35,34,28,34,18,34,31,23,23,24,27,22,20,15,5,5,29,29,32,15,25,23,21,22,20,24,24,16,26,27,32,23,19,19,25,19,22,4,4,26,26,28,27,30,21,15,21,25,16,15,24,26,16,4,4,4,4]},"en":{"src":"audio/slack-en.mp3","duration":7.56,"turns":[{"speaker":"Maya","start":0.0,"end":7.56}],"waveform":[4,4,33,29,13,26,26,12,18,9,20,12,15,13,6,5,5,5,23,32,25,23,20,15,12,8,35,30,18,23,20,8,28,25,18,20,13,17,13,6,5,5,16,21,20,8,26,24,25,23,16,27,17,18,11,13,8,17,9,5,4,4]}},"cursor":{"zh":{"src":"audio/cursor-zh.mp3","duration":9.43,"turns":[{"speaker":"Leo","start":0.0,"end":9.43}],"waveform":[4,29,26,11,17,13,11,9,9,8,9,11,10,11,18,8,13,9,10,15,14,5,4,14,10,15,8,7,8,9,4,4,4,8,35,16,12,4,21,19,20,15,13,12,13,11,15,5,4,13,14,8,13,9,10,10,9,14,5,4,4,4]},"en":{"src":"audio/cursor-en.mp3","duration":12.72,"turns":[{"speaker":"Leo","start":0.0,"end":12.72}],"waveform":[4,28,31,31,30,29,20,18,22,29,22,25,33,20,18,23,24,24,16,30,26,27,12,23,21,8,27,16,21,35,19,13,24,21,21,13,4,4,34,28,33,27,14,32,25,27,20,28,35,21,23,26,23,27,21,21,24,22,22,20,7,4]}}};
+  const AUDIO_MANIFEST = {"gmail":{"zh":{"src":"audio/gmail-zh.mp3","duration":6.936,"turns":[{"speaker":"Sam","start":0.0,"end":6.936}],"waveform":[4,4,35,24,34,18,19,14,20,23,25,17,18,4,4,17,17,7,18,23,11,4,4,4,5,23,29,17,4,4,5,31,25,33,26,16,27,9,16,15,15,20,4,4,29,24,9,4,17,16,7,8,10,9,4,4,4,4,4,4,4,4]},"en":{"src":"audio/gmail-en.mp3","duration":7.176,"turns":[{"speaker":"Sam","start":0.0,"end":7.176}],"waveform":[4,4,32,30,25,26,21,30,33,16,15,21,20,21,7,35,14,20,29,28,13,18,18,26,23,13,24,17,23,4,4,7,28,30,21,31,16,11,24,23,27,20,4,19,30,19,32,28,20,20,12,30,19,18,10,20,10,7,8,4,4,4]}},"hubspot":{"zh":{"src":"audio/hubspot-zh.mp3","duration":12.408,"turns":[{"speaker":"Sam","start":0.0,"end":7.47},{"speaker":"Maya","start":7.47,"end":12.408}],"waveform":[4,29,21,21,6,12,14,12,9,11,9,4,17,13,15,26,8,8,4,4,15,22,15,10,11,4,20,11,18,15,7,9,12,4,4,4,4,4,27,35,23,22,32,25,28,12,24,23,22,30,19,24,23,9,27,25,28,23,21,27,4,4]},"en":{"src":"audio/hubspot-en.mp3","duration":10.56,"turns":[{"speaker":"Sam","start":0.0,"end":5.86},{"speaker":"Maya","start":5.86,"end":10.56}],"waveform":[4,25,31,34,26,35,25,13,17,9,4,25,23,19,27,24,16,33,28,34,32,27,17,20,34,30,19,16,19,11,22,16,4,4,5,25,19,11,4,4,27,28,34,30,35,19,29,21,6,22,13,19,14,24,25,15,15,25,15,6,4,4]}},"claude":{"zh":{"src":"audio/claude-zh.mp3","duration":14.62,"turns":[{"speaker":"Maya","start":0.0,"end":7.94},{"speaker":"Leo","start":7.94,"end":14.62}],"waveform":[18,34,27,27,33,20,29,24,24,6,19,26,22,35,27,25,19,20,35,22,24,28,16,6,35,32,28,27,27,28,19,4,4,4,11,21,4,25,16,12,15,15,12,11,11,21,10,12,10,15,9,16,5,18,20,9,12,15,8,8,4,4]},"en":{"src":"audio/claude-en.mp3","duration":12.62,"turns":[{"speaker":"Maya","start":0.0,"end":6.02},{"speaker":"Leo","start":6.02,"end":12.62}],"waveform":[4,24,15,23,25,13,25,8,15,17,15,14,15,15,21,27,16,25,19,16,15,13,22,13,15,16,13,6,4,4,20,27,8,35,26,23,23,23,13,17,25,16,24,27,24,22,31,20,17,32,20,24,21,25,23,31,18,26,20,19,7,4]}},"apple":{"zh":{"src":"audio/apple-zh.mp3","duration":9.96,"turns":[{"speaker":"Leo","start":0.0,"end":9.96}],"waveform":[4,15,18,13,4,35,16,16,13,20,21,15,13,11,12,18,5,4,4,23,28,4,33,32,24,8,25,4,10,18,15,15,12,12,13,15,19,11,13,11,7,4,8,23,10,24,15,7,4,13,16,6,4,30,12,11,14,15,4,4,4,4]},"en":{"src":"audio/apple-en.mp3","duration":9.79,"turns":[{"speaker":"Leo","start":0.0,"end":9.79}],"waveform":[4,24,33,28,25,35,21,23,28,28,34,27,22,24,23,9,4,4,31,24,29,30,32,28,23,26,23,17,25,19,17,28,23,13,19,8,21,21,20,29,30,8,29,26,16,15,19,23,21,8,19,26,21,20,14,25,9,22,22,18,4,4]}},"notion":{"zh":{"src":"audio/notion-zh.mp3","duration":10.056,"turns":[{"speaker":"Maya","start":0.0,"end":7.02},{"speaker":"Sam","start":7.02,"end":10.056}],"waveform":[4,29,21,20,24,27,29,6,24,27,32,27,21,17,24,12,35,23,26,25,27,22,18,21,14,4,26,22,34,23,19,31,4,29,28,19,25,22,18,15,4,4,4,4,22,26,4,4,4,10,30,31,25,16,6,17,15,13,11,14,4,4]},"en":{"src":"audio/notion-en.mp3","duration":9.072,"turns":[{"speaker":"Maya","start":0.0,"end":5.9},{"speaker":"Sam","start":5.9,"end":9.072}],"waveform":[4,7,21,22,17,27,7,20,12,21,24,24,31,11,11,20,22,21,10,4,25,24,25,30,17,16,4,35,26,11,13,21,20,19,18,13,8,4,4,4,4,29,21,16,6,4,4,25,29,25,28,23,22,23,23,16,25,21,13,5,4,4]}},"slack":{"zh":{"src":"audio/slack-zh.mp3","duration":7.99,"turns":[{"speaker":"Maya","start":0.0,"end":7.99}],"waveform":[4,12,32,25,25,35,34,28,34,18,34,31,23,23,24,27,22,20,15,5,5,29,29,32,15,25,23,21,22,20,24,24,16,26,27,32,23,19,19,25,19,22,4,4,26,26,28,27,30,21,15,21,25,16,15,24,26,16,4,4,4,4]},"en":{"src":"audio/slack-en.mp3","duration":7.56,"turns":[{"speaker":"Maya","start":0.0,"end":7.56}],"waveform":[4,4,33,29,13,26,26,12,18,9,20,12,15,13,6,5,5,5,23,32,25,23,20,15,12,8,35,30,18,23,20,8,28,25,18,20,13,17,13,6,5,5,16,21,20,8,26,24,25,23,16,27,17,18,11,13,8,17,9,5,4,4]}},"cursor":{"zh":{"src":"audio/cursor-zh.mp3","duration":9.43,"turns":[{"speaker":"Leo","start":0.0,"end":9.43}],"waveform":[4,29,26,11,17,13,11,9,9,8,9,11,10,11,18,8,13,9,10,15,14,5,4,14,10,15,8,7,8,9,4,4,4,8,35,16,12,4,21,19,20,15,13,12,13,11,15,5,4,13,14,8,13,9,10,10,9,14,5,4,4,4]},"en":{"src":"audio/cursor-en.mp3","duration":12.72,"turns":[{"speaker":"Leo","start":0.0,"end":12.72}],"waveform":[4,28,31,31,30,29,20,18,22,29,22,25,33,20,18,23,24,24,16,30,26,27,12,23,21,8,27,16,21,35,19,13,24,21,21,13,4,4,34,28,33,27,14,32,25,27,20,28,35,21,23,26,23,27,21,21,24,22,22,20,7,4]}}};
 
   const DAY_ORDER = ['hubspot', 'gmail', 'claude', 'notion', 'slack', 'cursor', 'apple'];
 

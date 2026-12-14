@@ -86,6 +86,7 @@
       image.src = media + 'cad/' + value + '-2000.webp';
       set(line, 'cad.cap.' + value);
     } else if (id === 'finish') {
+      document.dispatchEvent(new CustomEvent('ruttafinish', {detail:value}));
       image.src = media + 'hero-' + value + '.webp';
       set(line, 'finish.' + value);
     } else if (id === 'explore') {
@@ -104,6 +105,10 @@
     item.addEventListener('click', () => choose(item.closest('.device-panel').id.slice(7), item.dataset.choice));
   });
 
+  document.addEventListener('ruttafinish', event => {
+    const current = byId('finish').querySelector('[aria-pressed="true"]');
+    if (current.dataset.choice !== event.detail) choose('finish', event.detail);
+  });
   const figure = byId('explore');
   const canvas = figure.querySelector('canvas');
   const still = figure.querySelector('img');

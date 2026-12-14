@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const root = document.getElementById('waitlist');
+  const root = document.getElementById('buy');
   if (!root) return;
   const find = selector => root.querySelector(selector);
   const all = selector => [...root.querySelectorAll(selector)];
@@ -58,14 +58,19 @@
   function selectFinish(button) {
     const finish = button.dataset.wlTone;
     showcase.dataset.finish = finish;
+    document.dispatchEvent(new CustomEvent('ruttafinish', {detail:finish}));
     find('[data-wl-photo]').src = showcase.dataset.finishPrefix + finish + '.webp';
     tones.forEach(tone => tone.setAttribute('aria-pressed', String(tone === button)));
     copy(find('[data-wl-label]'), 'finish.' + finish, button.getAttribute('aria-label'));
+    refreshQuote();
   }
   tones.forEach(tone => tone.addEventListener('click', () => selectFinish(tone)));
+  document.addEventListener('ruttafinish', event => {
+    if (showcase.dataset.finish !== event.detail) selectFinish(tones.find(t => t.dataset.wlTone === event.detail));
+  });
   const finish = new URLSearchParams(location.search).get('finish');
   const selected = tones.find(t => t.dataset.wlTone === finish);
-  if (selected) selectFinish(selected);
+
   document.addEventListener('ruttalang', () => {
     const translate = window.ruttaT;
     if (!translate) return;
@@ -74,86 +79,86 @@
     tones.forEach(tone => tone.setAttribute('aria-label', translate('finish.' + tone.dataset.wlTone)));
   });
 
-  const dialog = find('.join-privacy');
-  find('[data-open-privacy]').addEventListener('click', () => dialog.showModal());
-  find('.join-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
+  // Compute the hardware and software charges separately. Only the visitor
+  // can send a message, using the mail client of their choice.
+  const unitPrice = 79;
+  const seatPrice = 30;
+  const devices = find('#devices');
+  const people = find('#people');
+  const mail = find('.sales-contact');
+  const recipient = mail.href;
+  const copyOrder = find('#copy-order');
+  const copyLabel = copyOrder.querySelector('span');
+  const order = find('#order-text');
+  const error = find('#sale-error');
+  const amount = n => '$' + n.toLocaleString('en-US');
+  const text = key => window.ruttaT('buy.' + key);
+  let resetTimer;
 
-  // Preview only. Neither form persists input, creates a lead or makes a request.
-  const form = find('[data-research-form]');
-  const fields = form.elements;
-  const survey = find('[data-survey-form]');
-  const thanks = find('[data-research-thanks]');
-  const status = thanks.querySelector('[role=status]');
-  const error = find('[data-research-note]');
-  const cases = all('[data-use-case]');
-  const custom = find('[data-other-wrap]');
-  const checked = el => el.checked;
+  function refreshQuote() {
+    clearTimeout(resetTimer);
+    copyLabel.textContent = text('copy');
+    order.hidden = true;
+    let valid = true;
+    for (const input of [devices, people]) {
+      const n = input.valueAsNumber;
+      const ok = input.validity.valid && Number.isSafeInteger(n * unitPrice) && /^\d+$/.test(input.value);
+      valid = valid && ok;
+      input.setAttribute('aria-invalid', String(!ok));
+      const minus = input.previousElementSibling;
+      const plus = input.nextElementSibling;
+      minus.disabled = !ok || n <= 1;
+      minus.setAttribute('aria-label', text('minus') + ' ' + text(input.id));
+      plus.setAttribute('aria-label', text('plus') + ' ' + text(input.id));
+    }
+    const hardware = valid ? amount(devices.valueAsNumber * unitPrice) : '—';
+    const software = valid ? amount(people.valueAsNumber * seatPrice) : '—';
+    find('#once').textContent = hardware;
+    find('#monthly').textContent = software;
+    copyOrder.disabled = !valid;
+    error.hidden = valid;
+    mail.setAttribute('aria-disabled', String(!valid));
+    if (!valid) {
+      order.value = '';
+      mail.removeAttribute('href');
+      return;
+    }
+    const body = [
+      text('greeting'), '',
+      window.ruttaT('finish.' + showcase.dataset.finish),
+      text('devices') + ' × ' + devices.value,
+      text('people') + ' × ' + people.value,
+      text('once') + '  ' + hardware,
+      text('monthly') + '  ' + software
+    ].join('\r\n');
+    order.value = body;
+    mail.href = recipient + '?subject=' + encodeURIComponent(text('subject')) + '&body=' + encodeURIComponent(body);
+  }
 
-  document.addEventListener('ruttalang', () => {
-    find('.join-close').setAttribute('aria-label', window.ruttaT('join.close', 'Close'));
-  });
-
-  function clearError() {
-    error.hidden = true;
-    const invalidField = find('[aria-invalid]');
-    invalidField?.removeAttribute('aria-invalid');
-    invalidField?.removeAttribute('aria-describedby');
+  for (const input of [devices, people]) {
+    input.addEventListener('input', refreshQuote);
+    input.parentElement.querySelectorAll('[data-step]').forEach(button => {
+      button.addEventListener('click', () => {
+        input.value = Math.max(1, (Math.floor(input.valueAsNumber) || 0) + Number(button.dataset.step));
+        refreshQuote();
+      });
+    });
   }
-  function invalid(input, key, fallback) {
-    error.id = 'join-error';
-    input.setAttribute('aria-invalid', 'true');
-    input.setAttribute('aria-describedby', error.id);
-    copy(error, key, fallback);
-    input.closest('.r1-wl-step').append(error);
-    error.hidden = false;
-    input.focus();
-  }
-  form.addEventListener('input', clearError);
-  function updateScenarios() {
-    const chosen = cases.filter(checked).map(item => item.dataset.useCase);
-    fields.useCase.value = chosen.join(', ');
-    custom.hidden = !chosen.includes('Others');
-    fields.otherScenario.disabled = custom.hidden;
-    fields.otherScenario.required = !custom.hidden;
-  }
-  cases.forEach(choice => choice.addEventListener('change', updateScenarios));
-  updateScenarios();
-  window.addEventListener('pageshow', updateScenarios);
-
-  function focusPanel(panel) {
-    panel.focus({ preventScroll:true });
-    panel.scrollIntoView({ block:'center' });
-  }
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    clearError();
-    updateScenarios();
-    if (!fields.email.validity.valid) return invalid(fields.email, 'err.email', 'Please enter a valid email address.');
-    if (!cases.some(checked)) return invalid(cases[0], 'err.usecase', 'Please choose a scenario.');
-    if (!custom.hidden && !fields.otherScenario.value.trim()) return invalid(fields.otherScenario, 'err.other', 'Please describe your scenario.');
-    if (!fields.consent.checked) return invalid(fields.consent, 'err.consent', 'Please check the consent box.');
-    form.hidden = true;
-    thanks.hidden = false;
-    survey.hidden = false;
-    copy(status, 'join.preview', 'Form checked. Nothing was sent.');
-    focusPanel(thanks);
+  copyOrder.addEventListener('click', async () => {
+    const message = order.value;
+    try {
+      await navigator.clipboard.writeText(message);
+      if (message !== order.value) return;
+      copyLabel.textContent = text('copied');
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { copyLabel.textContent = text('copy'); }, 2200);
+    } catch {
+      order.hidden = false;
+      order.focus();
+      order.select();
+    }
   });
-  survey.addEventListener('submit', event => {
-    event.preventDefault();
-    survey.hidden = true;
-    copy(status, 'join.done', 'Preview complete. No application or survey was sent.');
-    focusPanel(thanks);
-  });
-  find('[data-join-edit]').addEventListener('click', () => {
-    thanks.hidden = true;
-    form.hidden = false;
-    focusPanel(fields.email);
-  });
-  all('button[type=submit]').forEach(button => button.disabled = false);
+  document.addEventListener('ruttalang', refreshQuote);
+  if (selected) selectFinish(selected);
+  else refreshQuote();
 })();
