@@ -81,11 +81,11 @@
     selectFinish(selected || tones[0]);
   }
   const en = {
-    "title": "Curious about R1?",
-    "intro": "Leave your email to find out how R1 could work for your team.",
+    "title": "Considering R1 for your team?",
+    "intro": "Get a one-page example to share with your team. See how a change of plans becomes a Gmail draft and a Notion update, and who approves each one.",
     "email": "Email",
-    "submit": "Get in touch",
-    "privacy": "Only for this conversation about R1. No marketing or other uses.",
+    "submit": "Request PDF",
+    "privacy": "We’ll only use your email to reply to this request. No marketing emails.",
     "invalid": "Enter a valid email address.",
     "error": "We couldn’t submit your details. Please try again.",
     "draft": "Your message is ready. Send it from your email app to reach us.",
@@ -93,17 +93,15 @@
     "copy": "Copy message",
     "copied": "Copied",
     "edit": "Edit email",
-    "subject": "Rutta Bar R1 team inquiry",
-    "greeting": "Hi, I’d like to learn how our team could use Rutta Bar R1.",
+    "subject": "Rutta Bar R1 workflow example",
+    "greeting": "Hi, could you send me the one-page Rutta Bar R1 example for Gmail and Notion?",
     "sending": "Sending…",
-    "emailHint": "Send the draft from your email app to reach us.",
+    "emailHint": "Send the request in your email app.",
     "saved": "Email saved on this Mac. No message was sent.",
-    "local": "Saved only on this Mac.",
     "emailPh": "you@company.com",
-    "price": "See pricing",
-    "rate": "$79 per device + $30 per person monthly",
-    "dismiss": "Hide email form",
-    "reopen": "Show email form"
+    "dismiss": "Dismiss invitation",
+    "invite": "Get the R1 team guide · PDF",
+    "collapse": "Collapse email form"
   };
   const t = key => window.ruttaT('lead.' + key, en[key]);
   const local = /^127\.0\.0\.1:489[12]$/.test(location.host);
@@ -111,13 +109,23 @@
   quick.id = 'quick-contact';
   quick.hidden = true;
   quick.innerHTML = `
-    <div class="quick-wrap">
+    <div class="quick-header">
+      <button type="button" class="quick-toggle" aria-expanded="false" aria-controls="quick-content">
+        <img width="58" height="24" alt="" draggable="false">
+        <span></span>
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 13 5.5-5.5 5.5 5.5"/></svg>
+      </button>
+      <button type="button" class="quick-close">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+    </div>
+    <div id="quick-content" inert aria-hidden="true"><div class="quick-wrap">
       <form id="quick-form" class="lead-capture" method="dialog" novalidate>
         <div class="lead-control">
           <label class="lead-label" for="quick-email">Email</label>
           <input name="email" id="quick-email" type="email" required maxlength="254" autocomplete="email" inputmode="email"
                  enterkeyhint="go" autocapitalize="none" spellcheck="false" aria-describedby="quick-error quick-notice">
-          <button type="submit" class="contact-primary"><span></span><svg viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+          <button type="submit" class="contact-primary"><span></span></button>
         </div>
         <p class="lead-error" id="quick-error" role="alert" hidden></p>
         <p class="lead-policy" id="quick-notice"></p>
@@ -130,39 +138,69 @@
         </div>
         <button type="button"></button>
       </div>
-    </div>
-    <button type="button" class="quick-toggle" aria-expanded="true" aria-controls="quick-form">
-      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
-      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
-    </button>`;
+    </div></div>`;
+  quick.querySelector('img').src = new URL('../media/hero-silver.webp',document.currentScript.src).href;
   document.body.append(quick);
 
   const panel = root?.querySelector('.contact-panel');
+  const first = document.getElementById('overview');
   const switcher = quick.querySelector('.quick-toggle');
+  const close = quick.querySelector('.quick-close');
+  const content = quick.querySelector('#quick-content');
   const mobile = matchMedia('(max-width: 760px)');
   const viewport = window.visualViewport;
-  let collapsed = false;
+  let expanded = false, dismissed = false;
+  function updateToggle() {
+    const invitation = state === 'draft' ? t('open') : t('invite');
+    switcher.querySelector('span').textContent = invitation;
+    switcher.setAttribute('aria-label', expanded ? t('collapse') : invitation);
+    switcher.setAttribute('aria-expanded', String(expanded));
+    close.setAttribute('aria-label',t('dismiss'));
+    quick.classList.toggle('is-open',expanded);
+    content.inert = !expanded;
+    content.setAttribute('aria-hidden', String(!expanded));
+  }
   function place() {
-    const box = panel?.getBoundingClientRect();
-    const visible = box && box.bottom > 0 && box.top < innerHeight;
-    const modal = document.querySelector('dialog[open], [aria-modal="true"]:not([hidden]), #burger[aria-expanded=true], .r1-locale-btn[aria-expanded=true]');
+    if (!mobile.matches || dismissed) {
+      quick.hidden = true;
+      return;
+    }
     const focused = quick.contains(document.activeElement);
-    const firstScreen = root
-      ? document.querySelector('#overview').getBoundingClientRect().bottom > 85
-      : scrollY < innerHeight * .82;
-    quick.hidden = !mobile.matches || visible || !!modal || (firstScreen && !focused);
+    const top = first ? first.getBoundingClientRect().bottom > innerHeight * .23 : scrollY < innerHeight * .82;
+    const reachedContact = panel && panel.getBoundingClientRect().top < innerHeight;
+    const modal = document.querySelector('dialog[open], [aria-modal="true"]:not([hidden]), #burger[aria-expanded=true], .r1-locale-btn[aria-expanded=true]');
+    const shouldHide = reachedContact || !!modal || (top && !(expanded && focused));
+    if (shouldHide && expanded) {
+      expanded = false;
+      updateToggle();
+    }
+    quick.hidden = !!shouldHide;
+    if (quick.hidden) return;
     const keyboard = focused && viewport ? Math.max(0, innerHeight - viewport.height - viewport.offsetTop) : 0;
     quick.style.bottom = keyboard + 'px';
+    quick.style.setProperty('--visible-height', Math.floor(viewport?.height || innerHeight) + 'px');
   }
-  switcher.onclick = () => {
-    collapsed = !collapsed;
-    quick.classList.toggle('is-collapsed',collapsed);
-    switcher.setAttribute('aria-expanded', String(!collapsed));
-    switcher.setAttribute('aria-label',t(collapsed ? 'reopen' : 'dismiss'));
-    if (collapsed) switcher.focus({preventScroll:true});
-    else quick.querySelector('input:not([hidden])')?.focus({preventScroll:true});
+  function toggle(open) {
+    expanded = open;
+    updateToggle();
+    if (!expanded) switcher.focus({preventScroll:true});
+    else {
+      const target = content.querySelector('form').hidden ? content.querySelector('[role=status]') : content.querySelector('input');
+      target.focus({preventScroll:true});
+      if (document.activeElement !== target) requestAnimationFrame(() => {
+        if (expanded && !quick.hidden && document.activeElement === switcher) target.focus({preventScroll:true});
+      });
+    }
     place();
-  };
+  }
+  switcher.addEventListener('click',()=>toggle(!expanded));
+  close.addEventListener('click',()=>{
+    dismissed = true;
+    quick.hidden = true;
+  });
+  quick.addEventListener('keydown', e=>{
+    if (e.key === 'Escape' && expanded) toggle(false);
+  });
   for (const target of [window,viewport]) {
     target?.addEventListener('scroll',place,{passive:true});
     target?.addEventListener('resize',place,{passive:true});
@@ -200,12 +238,13 @@
     return t('greeting')+'\r\n\r\n'+t('email')+'  '+address;
   }
   function render() {
-    switcher.setAttribute('aria-label',t(collapsed ? 'reopen' : 'dismiss'));
+    updateToggle();
     quick.setAttribute('aria-label',t('submit'));
-    quick.querySelector('#quick-notice').textContent = t('privacy') + ' ' + t(local ? 'local' : 'emailHint');
+    quick.querySelector('#quick-notice').textContent = t('privacy') + (local ? '' : ' ' + t('emailHint'));
     if (panel) {
       const notice = panel.querySelector('#contact-route');
-      notice.textContent = t(local ? 'local' : 'emailHint');
+      notice.hidden = local;
+      notice.textContent = local ? '' : t('emailHint');
     }
     for (const entry of forms) {
       const {form,input,button,error,status,actions,open,copy,edit,result} = entry;

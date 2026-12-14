@@ -164,6 +164,7 @@
  const proposal=$('#sync .proposal');
  function decide(state){
    proposal.dataset.state=state;
+   if(state==='review')requestAnimationFrame(()=>projectTurn(Math.max(0,lastTurn),false));
    const reviewing=state==='review', shared=state==='approve';
    $('.confirm',proposal).hidden=!reviewing;
    $('.undo',proposal).hidden=reviewing;
@@ -204,12 +205,29 @@
  const excerpt=$('#sync-audio'), listen=$('#sync-play'), range=$('.sync-track input');
  const meeting=$('#sync .sync-stage');
  const lines=$$('.sync-line',meeting);
+ const papers=$$('.meeting-paper',meeting);
+ const routes=R1.signal(meeting,$('.sync-scene',meeting),papers);
+ let lastTurn=-1;
+ function projectTurn(turn,animate=true){
+   const n=turn===0?'1':'2';
+   const source=$('[data-point]',lines[turn]) || lines[turn].lastElementChild;
+   const targets=papers.map(p=>p.querySelector('[data-point="'+n+'"]'));
+   if (targets.every(Boolean)) routes.show(source,targets,n,animate);
+ }
+ lines.forEach((line,i)=>{
+   const preview=()=>{if(excerpt.paused)projectTurn(i)};
+   line.onpointerenter=e=>{if (e.pointerType==='mouse') preview()};
+   line.onfocus=preview;
+ });
  let clip;
  function updateClip(){
+   routes.sample(clip,excerpt);
    const duration=excerpt.duration||clip.duration;
    const elapsed=excerpt.currentTime;
    const fraction=elapsed/duration;
    const now=excerpt.paused ? -1 : clip.turns.findIndex(turn=>elapsed>=turn.start && elapsed<turn.end);
+   if(now!==lastTurn && now>=0)projectTurn(now);
+   lastTurn=now;
    meeting.dataset.cue=now<0 ? '' : now===0 ? '1' : '2';
    lines.forEach((line,i)=>line.setAttribute('aria-current',String(i===now)));
    range.value=100*fraction;
@@ -225,6 +243,7 @@
  }
  function setClip(){
    excerpt.pause();
+   projectTurn(0,false);
    clip=meetingClips[isZh()?'zh':'en'];
    excerpt.src='assets/'+clip.src+'?v=friday1';
    const peak=Math.max(...clip.waveform);

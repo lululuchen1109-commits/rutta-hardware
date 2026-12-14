@@ -133,7 +133,7 @@
   .join *,.join *::before { transition:none !important }
 }
 
-/* Keep the product stack and the pricing column balanced on wide displays. */
+/* Keep the product stack and the email form balanced on wide displays. */
 @media (min-width:1920px) {
   .join { --join-small:max(17px,.72vw); font-size:max(20px,.88vw) }
   .join-grid { padding-block:min(7vw,6.4svh); column-gap:7vw; row-gap:1.45vw }
@@ -151,12 +151,10 @@
 #contact .join-grid { grid-template-rows:auto; align-items:center }
 .intent-product { grid-column:1; grid-row:1; min-width:0 }
 .contact-panel { min-width:0; grid-column:2; grid-row:1; scroll-margin-top:1.8em }
-.contact-panel h2 { font-size:clamp(35px,3.55vw,max(60px,2.8vw)) }
-.contact-panel .contact-intro { margin-top:1em; max-width:39em; text-wrap:pretty; color:var(--join-body) }
+.contact-panel h2 { font-size:clamp(33px,3.25vw,max(56px,2.58vw)); line-height:1.09; text-wrap:balance }
+.contact-panel:lang(zh) h2 { font-size:clamp(25px,3.25vw,max(54px,2.45vw)) }
+.contact-panel .contact-intro { margin-top:1em; max-width:42ch; text-wrap:pretty; color:var(--join-body) }
 .contact-panel #lead-form,.contact-panel .contact-response { margin-block:1.6em .35em }
-#contact #pricing { border-top:1px solid var(--join-rule); margin-top:1.5em; font-weight:510 }
-#contact #pricing p { color:var(--join-body); font-weight:400; text-wrap:balance }
-#contact #pricing summary { min-height:44px; padding:1em 0; font-size:.96em }
 #quick-contact, #quick-contact [hidden], #contact [hidden] { display:none !important }
 .lead-control { display:flex; align-items:center; gap:.25em; padding:.32em; background:white; border:1px solid #c9c9c4; border-radius:4em }
 .lead-control:focus-within { border-color:#434340; box-shadow:0 0 0 1px #434340 }
@@ -178,7 +176,7 @@
 :is(.contact-panel,#quick-contact) .contact-primary:enabled:hover { background:#373736 }
 .lead-capture .lead-error { margin:.65em 0 0; color:#a53521; font-size:var(--join-small); line-height:1.35 }
 .lead-capture .lead-policy,.lead-capture .lead-mode { font-size:var(--join-small); margin-top:1.05em; line-height:1.55; color:#54534e; text-wrap:pretty }
-.lead-capture .lead-mode { margin-top:.15em; color:#6a6862 }
+.lead-capture .lead-mode { margin-top:.18em; color:#62615b }
 .contact-response { overflow-wrap:anywhere }
 .contact-response [role=status]:focus { outline:none }
 .contact-response .draft-actions { margin-top:.95em; display:flex; align-items:center; flex-wrap:wrap; gap:.28em 1em }
@@ -191,33 +189,59 @@
 }
 @media(max-width:760px) {
   #quick-contact:not([hidden]) {
-    --join-small:13px; display:flex !important; align-items:flex-start; position:fixed; z-index:86; inset:auto 0 0;
-    padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
-    background:#fbfaf8; border-top:1px solid #deddd9; box-shadow:0 -5px 26px #1817130a; gap:6px; font:400 15px/1.43 var(--font-body);
+    --join-small:13px; display:block !important; position:fixed; z-index:86; width:auto; max-width:470px;
+    margin:0 auto max(12px,env(safe-area-inset-bottom)); inset:auto max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));
+    border-radius:28px; background:rgba(255,255,253,.975); color:var(--ink); border:1px solid #21211b20;
+    box-shadow:0 2px 5px #1d19060a,0 10px 40px #25190420; font:400 15px/1.4 var(--font-body);
+    animation:invitation-enter .42s cubic-bezier(.16,.83,.26,1) both;
   }
-  #quick-contact .quick-wrap { min-width:0; flex:1; max-height:64dvh; overflow:auto; padding:1px }
-  #quick-contact .lead-control { padding:3px; gap:0; border-radius:40px }
+  @keyframes invitation-enter {
+    from { opacity:0; transform:translateY(15px) }
+    to { opacity:1; transform:translateY(0) }
+  }
+  .quick-header { display:flex; align-items:center; padding:3px 5px 3px 10px }
+  .quick-header button { display:flex; border:0; background:transparent; align-items:center; justify-content:center; min-height:44px; color:inherit }
+  .quick-header .quick-toggle { min-width:0; flex:1; gap:11px; padding:0 3px; font-weight:560; font-size:14px; letter-spacing:-.015em; line-height:1.33; text-align:start }
+  .quick-toggle span { flex:1; text-wrap:pretty }
+  .quick-toggle img { width:56px; height:auto; filter:drop-shadow(0 3px 2px #2d251b22); transform:rotate(-7deg) }
+  .quick-toggle svg { flex:none }
+  .quick-header .quick-close { width:42px; margin-inline-start:2px; padding:0; color:#696963 }
+  .quick-close::before { content:""; height:14px; border-inline-start:1px solid #24231824; margin-inline-end:11px }
+  #quick-contact.is-open .quick-toggle svg { transform:rotate(180deg) }
+  #quick-content { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden }
+  .quick-wrap { min-height:0; max-height:calc(var(--visible-height,85dvh) - 115px); overflow:hidden; overscroll-behavior:contain }
+  #quick-contact.is-open #quick-content { grid-template-rows:1fr; visibility:visible; opacity:1 }
+  #quick-contact.is-open .quick-wrap { overflow:auto }
+  #quick-contact #quick-form { padding:4px 11px 13px }
+  #quick-contact .lead-control { padding:3px; gap:0 }
   #quick-contact .lead-control input { padding-inline:.65em .12em }
-  #quick-contact .contact-primary { padding:.72em .95em; gap:.45em; font-size:14px }
-  #quick-contact .lead-policy { font-size:12px; margin:6px .6em 0; line-height:1.4 }
-  #quick-contact .lead-error { margin-inline:.6em }
-  #quick-contact .quick-toggle { flex:none; display:grid; place-items:center; width:40px; height:46px; border-radius:100%; color:#54534e; margin-block-start:3px }
-  #quick-contact.is-collapsed:not([hidden]) { background:none; box-shadow:none; border:0; inset-inline-start:auto }
-  #quick-contact.is-collapsed .quick-wrap,#quick-contact.is-collapsed .quick-toggle svg:first-child,#quick-contact:not(.is-collapsed) .quick-toggle svg:last-child { display:none }
-  #quick-contact.is-collapsed .quick-toggle { width:46px; background:var(--ink); color:white; box-shadow:0 3px 12px #0002 }
-  #quick-contact .contact-response { padding-inline:.5em }
+  #quick-contact .contact-primary { padding:.72em 1em; line-height:1.25; font-size:14px }
+  #quick-contact .lead-policy { font-size:12px; margin:8px .7em 0; line-height:1.45 }
+  #quick-contact .lead-error { margin-inline:.65em }
+  #quick-contact .contact-response { padding:0 20px 6px }
   #quick-contact .draft-actions { margin-top:.5em; font-size:14px }
-  body:has(#quick-contact:not([hidden],.is-collapsed)) > footer { padding-bottom:calc(155px + env(safe-area-inset-bottom)) }
+  #quick-contact:lang(ar) button { letter-spacing:normal }
+  body:has(#quick-contact:not([hidden])) > footer { padding-bottom:calc(85px + env(safe-area-inset-bottom)) }
+  body:has(#quick-contact.is-open:not([hidden])) > footer { padding-bottom:calc(208px + env(safe-area-inset-bottom)) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #quick-content { transition:grid-template-rows .31s cubic-bezier(.18,.74,.19,1),opacity .2s,visibility 0s .31s }
+  #quick-contact.is-open #quick-content { transition-delay:0s }
+  .quick-toggle svg { transition:transform .3s }
+}
+@media(prefers-reduced-motion:reduce) {
+  #quick-contact:not([hidden]) { animation:none !important }
+  #quick-content,#quick-content *,.quick-toggle svg { transition:none !important }
 }
 @media(max-width:540px) {
   .contact-panel .contact-intro { margin-top:.75em }
-  .contact-panel #lead-form,.contact-panel .contact-response { margin-top:1.25em }
-  #contact #pricing { margin-top:1em }
+  .contact-panel #lead-form,.contact-panel .contact-response { margin:1.25em 0 }
   #contact .contact-primary { padding:.78em 1em; font-size:14px; gap:.45em }
-  #contact .lead-control input { padding-inline:.65em .12em }
-  #quick-contact .lead-control button span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-  #quick-contact .lead-control button { width:44px; height:44px; padding:0 }
+  #contact .lead-control input { padding-inline:.55em .1em }
+  #contact .contact-primary svg { display:none }
 }
-@media(max-width:390px) {
-  #contact .lead-control button svg { display:none }
+@media(max-width:370px) {
+  .quick-header .quick-toggle { gap:8px; font-size:13px }
+  .quick-toggle img { width:46px }
+  :is(#quick-contact,#contact) .lead-control .contact-primary { padding-inline:.8em; font-size:13px }
 }

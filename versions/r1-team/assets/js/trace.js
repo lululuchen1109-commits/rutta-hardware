@@ -19,12 +19,7 @@
     const screen = root.querySelector('.screen, #desktop');
     const fields = [...screen.querySelectorAll('[data-result]')];
     const phrases = [...story.querySelectorAll('.r1-ac-hl')];
-    const path = document.createElement('div');
-    path.className = 'trace-wire';
-    path.setAttribute('aria-hidden','true');
-    path.innerHTML = '<svg><path/><circle r="3"/><path/></svg><b>R1</b>';
-    root.appendChild(path);
-    const [curve,dot,arrow] = path.querySelector('svg').children;
+    const signal = R1.signal(root, story, [screen]);
     const ordered = n => fields.find(f => f.dataset.result === n);
     const buttons = phrases.map((phrase, i) => {
       const n = String(i === phrases.length - 1 ? 2 : 1);
@@ -43,51 +38,21 @@
       return label;
     });
 
-    // Route only through the space between columns so the mock UI stays legible.
     let current;
-    function draw() {
-      const base = root.getBoundingClientRect();
-      const a = story.getBoundingClientRect(), b = screen.getBoundingClientRect();
-      const left = b.left > a.right;
-      const stacked = !left && b.right >= a.left;
-      path.classList.toggle('stacked',stacked);
-      if (stacked) {
-        path.style.left = (b.left + b.width / 2 - base.left) + 'px';
-        path.style.top = (a.bottom + b.top) / 2 - base.top + 'px';
-        return;
-      }
-      path.style.removeProperty('left');
-      path.style.removeProperty('top');
-      const source = current.getBoundingClientRect();
-      const target = ordered(current.dataset.point).getBoundingClientRect();
-      const s = left ? 1 : -1;
-      const x = (left ? a.right : a.left) - base.left + s*8;
-      const x2 = (left ? b.left : b.right) - base.left - s*5;
-      const cx = (x+x2)/2;
-      const y = source.top + source.height/2 - base.top;
-      const y2 = target.top + target.height/2 - base.top;
-      const cy = (y+y2)/2;
-      curve.setAttribute('d', 'M'+x+' '+y+' C'+cx+' '+y+' '+cx+' '+y+' '+cx+' '+cy+' S'+cx+' '+y2+' '+x2+' '+y2);
-      dot.setAttribute('cx',x);
-      dot.setAttribute('cy',y);
-      arrow.setAttribute('d','M'+(x2-s*6)+' '+(y2-5)+' L'+x2+' '+y2+' l'+(-s*6)+' 5');
-      path.style.setProperty('--x',cx+'px');
-      path.style.setProperty('--y',cy+'px');
-    }
-    function select(button) {
-      if (button === current) return;
+    function select(button, replay=false) {
+      if (button === current && !replay) return;
+      const animate = !!current;
       current = button;
       const n = button.dataset.point;
-      path.dataset.point = n;
       buttons.forEach(b => b.setAttribute('aria-pressed',b.dataset.point === n));
       fields.forEach(field => field.classList.toggle('is-linked',field.dataset.result === n));
-      draw();
+      signal.show(button,[ordered(n)],n,animate);
     }
     for (const button of buttons) {
       button.addEventListener('pointerenter',e=>{ if (e.pointerType === 'mouse') select(button) });
       button.onfocus = () => select(button);
       button.onclick = () => {
-        select(button);
+        select(button,true);
         const field = ordered(button.dataset.point);
         const box = field.getBoundingClientRect();
         if (box.top < 70 || box.bottom > innerHeight - 110) {
@@ -96,12 +61,13 @@
       };
     }
     let cue;
-    function follow() {
+    function follow(event) {
+      signal.sample(clip,audio);
       const turn = clip.turns[clip.turns.length-1];
       const offset = secondCue[id]?.[isZh()?1:0] || 0;
       const i = audio.currentTime >= turn.start + offset ? buttons.length-1 :
         (id === 'gmail' && audio.currentTime >= turn.start ? 1 : 0);
-      if (cue !== i) select(buttons[i]);
+      if (cue !== i || event?.type === 'seeked') select(buttons[i], true);
       cue = i;
     }
     select(buttons[0]);
@@ -109,11 +75,8 @@
     audio.addEventListener('play',resume);
     audio.addEventListener('seeked',resume);
     audio.addEventListener('timeupdate',follow);
-    const observer = new ResizeObserver(draw);
-    [root, screen, story].forEach(node=>observer.observe(node));
     return () => {
-      observer.disconnect();
-      path.remove();
+      signal.dispose();
       audio.removeEventListener('play',resume);
       audio.removeEventListener('seeked',resume);
       audio.removeEventListener('timeupdate',follow);

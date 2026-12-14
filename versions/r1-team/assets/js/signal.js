@@ -1,0 +1,147 @@
+// The routes live in the gutter. Only a short pulse travels over the actual words.
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const rect = node => node.getBoundingClientRect();
+  const center = (a,b) => (a+b)/2;
+  const clamp = (x,min,max) => Math.max(min,Math.min(max,x));
+  const point = (x,y) => Math.round(x*10)/10 + ',' + Math.round(y*10)/10;
+
+  function signal(root, sourceBox, destinations) {
+    const link = document.createElement('div');
+    link.className = 'signal';
+    link.setAttribute('aria-hidden','true');
+    link.innerHTML = '<svg fill="none" stroke-linecap="round" focusable="false"></svg>' +
+      '<div class="signal-core"><span>' + [16,40,66,34,53,25,14].map((v,i)=>
+        '<i style="height:'+v+'%;animation-delay:-'+(i*.21)+'s"></i>').join('')+'</span></div>';
+    root.append(link);
+    const svg = link.querySelector('svg');
+    const core = link.querySelector('.signal-core');
+    const bars=[...core.querySelectorAll('i')];
+    const seen = new IntersectionObserver(entries => link.classList.toggle('in-view',entries[0].isIntersecting));
+    seen.observe(root);
+    let source, fields=[], paths=[], flights=[];
+    let layoutKey='';
+    const cancel = () => { flights.forEach(e=>e.remove()); flights=[] };
+
+    function draw() {
+      if (!source || !source.isConnected || !fields.length || !fields[0].isConnected) return;
+      const base=rect(root), from=rect(sourceBox), to=destinations.map(rect), word=rect(source);
+      const stack=to[0].top>=from.bottom-1;
+      const rtl=!stack && to[0].right<=from.left+1;
+      const localX=x=>x-base.left, localY=y=>y-base.top;
+      const ends=fields.map(rect);
+      const startY=localY(center(word.top,word.bottom));
+      const startX=localX(center(word.left,word.right));
+      const ys=ends.map(box=>localY(center(box.top,box.bottom)));
+      const side=rtl?-1:1;
+      const x0=stack?clamp(startX,base.width*.18,base.width*.82):localX(rtl?from.left:from.right);
+      const x1=stack?base.width*.5:localX(rtl?to[0].right:to[0].left);
+      const y0=stack?localY(from.bottom)+5:startY;
+      const y1=stack?localY(to[0].top)-3:ys.reduce((sum,n)=>sum+n)/ys.length;
+      const cx=stack?base.width/2:center(x0,x1);
+      const cy=center(y0,y1);
+      const size=stack?36:clamp(Math.abs(x1-x0)*.44,34,68);
+      const key=[x0,y0,x1,y1,cx,cy,size,...ys,...ends.map(a=>a.left),startX,startY].map(Math.round).join('/');
+      if (layoutKey===key) return;
+      layoutKey=key;
+      cancel();
+      core.style.left=cx+'px';
+      core.style.top=cy+'px';
+      core.style.width=size+'px';
+      const p=point;
+      // Nested Bézier strands narrow into the audio processor and fan out to each app.
+      function ribbon(x,y,u,v,output) {
+        const amp=Math.min(size*.54,Math.max(Math.abs(u-x),Math.abs(y-v))*.34);
+        const route=k=>{
+          const d=amp*k;
+          if(stack) return 'C'+p(x+d,y+(v-y)*.58)+' '+p(u+d,v-(v-y)*.5)+' '+p(u,v);
+          const tilt=Math.min(1,Math.abs(v-y)/(size*1.4));
+          const spread=d*(1-tilt*.7);
+          return 'C'+p(x+(u-x)*.78+d*tilt,y+spread)+' '+p(u-(u-x)*.27+d*tilt,v+spread)+' '+p(u,v);
+        };
+        const start='M'+p(x,y)+' ';
+        let lines='';
+        for(let i=-3;i<=3;i++) {
+          const k=i/3;
+          lines+='<path d="'+start+route(k)+'" stroke="var(--wire-'+(i<0?'a':'b')+')" stroke-width="'+(i===0?1.6:.85)+'" opacity="'+(i === 0 ? .9 : .55-.085*Math.abs(i))+'"/>';
+        }
+        const route0=start+route(0);
+        lines+='<path class="signal-packet" pathLength="100" d="'+route0+'" style="animation-delay:'+(output?'-.98s':'0s')+'"/>';
+        const end=p(output?u:x,output?v:y).split(',');
+        lines+='<g transform="translate('+end.join(' ')+')"><circle r="6" fill="var(--wire-a)" opacity=".17"/><circle r="3.25" fill="var(--wire-b)" stroke="white" stroke-width="1.25"/></g>';
+        return {lines, route:route(0)};
+      }
+      const sx=stack?x0:x0+side*5;
+      const incoming=ribbon(sx,y0,cx,cy,false);
+      let markup=incoming.lines;
+      paths=ends.map((end,i)=>{
+        const ex=stack ? x1+(i-(ends.length-1)/2)*Math.min(140,base.width*.35) : x1-side*2;
+        const ey=stack?y1:ys[i];
+        const outgoing=ribbon(cx,cy,ex,ey,true);
+        markup+=outgoing.lines;
+        // In the stacked meeting, name each branch before the two cards.
+        if(stack && ends.length>1) {
+          const logo=R1.BRAND_SVGS[i?'slack':'notion'];
+          markup+='<g transform="translate('+ex+' '+(ey-10)+')"><circle r="12" fill="white" stroke="#ddd"/>'+
+            logo.replace('<svg ', '<svg x="-8" y="-8" width="16" height="16" ')+'</g>';
+        }
+        const finalX=localX(rtl?end.right-6:end.left+6);
+        return 'M'+p(startX,startY)+' L'+p(sx,y0)+' '+incoming.route+' '+outgoing.route+' Q'+p(ex,ys[i])+' '+p(finalX,ys[i]);
+      });
+      svg.innerHTML=markup;
+    }
+
+    function send() {
+      if(reduce.matches || !paths.length || !CSS.supports('offset-path','path("M0 0L1 1")'))return;
+      cancel();
+      paths.forEach((d,i)=>{
+        const packet=document.createElement('span');
+        packet.className='signal-flight';
+        packet.style.offsetPath='path("'+d+'")';
+        link.append(packet);
+        flights.push(packet);
+        const move=packet.animate([
+          {offsetDistance:'0%',opacity:0},{offsetDistance:'12%',opacity:1,offset:.15},
+          {offsetDistance:'95%',opacity:1,offset:.93},{offsetDistance:'100%',opacity:0}
+        ],{duration:780+i*115,easing:'cubic-bezier(.32,.05,.28,1)'});
+        const target=fields[i];
+        move.onfinish=()=>{
+          if (!packet.isConnected) return;
+          packet.remove();
+          target.animate([{boxShadow:'0 0 0 1px var(--wire-a)'},{boxShadow:'0 0 0 9px transparent'}],{duration:470,easing:'ease-out'});
+        };
+      });
+    }
+    const resize = new ResizeObserver(draw);
+    [root,sourceBox,...destinations].forEach(node=>resize.observe(node));
+    return {
+      show(word,targets,n,animate=true) {
+        source=word;
+        fields=targets;
+        root.dataset.signal=n;
+        draw();
+        if(animate)send();
+      },
+      sample(clip,audio) {
+        if (reduce.matches || audio.paused) {
+          core.classList.remove('sampling');
+          return;
+        }
+        const wave=clip.waveform;
+        const i=Math.floor(audio.currentTime/clip.duration*wave.length);
+        core.classList.add('sampling');
+        bars.forEach((bar,j)=>{
+          const v=wave[clamp(i+j-3,0,wave.length-1)];
+          bar.style.setProperty('--peak',clamp(v/16,.22,1.35));
+        });
+      },
+      dispose() {
+        cancel();
+        resize.disconnect();
+        seen.disconnect();
+        link.remove();
+      }
+    };
+  }
+  window.R1.signal=signal;
+})();

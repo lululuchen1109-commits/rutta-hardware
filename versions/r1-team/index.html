@@ -9,18 +9,19 @@
   <meta name="description" data-i18n-meta="meta.desc" content="Rutta Bar R1 · The AI mic for Mac. R1 recognizes teammates who opt in and captures decisions and next steps as you talk. Review the drafts in your apps and choose what to share.">
   <link rel="icon" href="assets/media/monogram.svg">
   <link rel="preload" href="assets/fonts/instrument.woff2" as="font" crossorigin>
-  <link rel="stylesheet" href="assets/css/app-cases.css?v=flow1">
-  <link rel="stylesheet" href="assets/css/site.css?v=flow1">
-  <link rel="stylesheet" href="assets/css/device.css?v=flow1">
-  <link rel="stylesheet" href="assets/css/join.css?v=flow1">
-  <link rel="stylesheet" href="assets/css/trace.css?v=flow1">
-  <script defer src="assets/js/i18n.js?v=flow1"></script>
-  <script defer src="assets/js/apps.js?v=flow1"></script>
-  <script defer src="assets/js/trace.js?v=flow1"></script>
-  <script defer src="assets/js/site.js?v=flow1"></script>
-  <script defer src="assets/js/device.js?v=flow1"></script>
-  <script defer src="assets/js/join.js?v=flow1"></script>
-  <script defer src="assets/js/metrics.js?v=flow1"></script>
+  <link rel="stylesheet" href="assets/css/app-cases.css?v=pulse2">
+  <link rel="stylesheet" href="assets/css/site.css?v=pulse2">
+  <link rel="stylesheet" href="assets/css/device.css?v=pulse2">
+  <link rel="stylesheet" href="assets/css/join.css?v=pulse2">
+  <link rel="stylesheet" href="assets/css/trace.css?v=pulse2">
+  <script defer src="assets/js/i18n.js?v=pulse2"></script>
+  <script defer src="assets/js/apps.js?v=pulse2"></script>
+  <script defer src="assets/js/signal.js?v=pulse2"></script>
+  <script defer src="assets/js/trace.js?v=pulse2"></script>
+  <script defer src="assets/js/site.js?v=pulse2"></script>
+  <script defer src="assets/js/device.js?v=pulse2"></script>
+  <script defer src="assets/js/join.js?v=pulse2"></script>
+  <script defer src="assets/js/metrics.js?v=pulse2"></script>
 </head>
 <body id="top">
   <header class="mast">
@@ -49,9 +50,9 @@
 
     <section class="hero" id="overview">
       <div class="hero-copy shell">
-        <div class="model"><span dir="ltr">Rutta Bar R1</span></div>
-        <h1 lang="en" dir="ltr" data-i18n="h.title">The AI mic for Mac</h1>
-        <p  data-i18n="h.body">R1 recognizes teammates who opt in and captures decisions and next steps as you talk.<br> Review the drafts in your apps and choose what to share.</p>
+        <div class="model"><span lang="en" dir="ltr" data-i18n="h.category">The AI mic for Mac</span></div>
+        <h1  data-i18n="h.title">Your team talks.<wbr> Your apps catch up.</h1>
+        <p  data-i18n="h.body">Plug Rutta Bar R1 into a Mac. No need to press record.<br> It turns desk conversations into drafts, calendar holds and project updates you approve.</p>
       </div>
       <div class="spread" dir="ltr">
         <svg class="paths" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -375,20 +376,20 @@
     <section id="contact" class="join" aria-labelledby="lead-title">
       <div class="shell join-grid">
         <div class="contact-panel">
-          <h2 id="lead-title" data-i18n="lead.title">Curious about R1?</h2>
-          <p class="contact-intro" data-i18n="lead.intro">Leave your email to find out how R1 could work for your team.</p>
+          <h2 id="lead-title" data-i18n="lead.title">Considering R1 for your team?</h2>
+          <p class="contact-intro" data-i18n="lead.intro">Get a one-page example to share with your team. See how a change of plans becomes a Gmail draft and a Notion update, and who approves each one.</p>
           <form id="lead-form" class="lead-capture" method="dialog" aria-labelledby="lead-title" novalidate>
             <div class="lead-control">
               <label for="lead-email" class="lead-label" data-i18n="lead.email">Email</label>
               <input id="lead-email" name="email" type="email" required maxlength="254" inputmode="email" enterkeyhint="go" autocomplete="email" autocapitalize="none" spellcheck="false" data-i18n-ph="lead.emailPh" placeholder="you@company.com" aria-describedby="contact-error lead-privacy contact-route">
               <button type="submit" class="contact-primary" disabled>
-                <span data-i18n="lead.submit">Get in touch</span>
+                <span data-i18n="lead.submit">Request PDF</span>
                 <svg viewBox="0 0 20 20" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg>
               </button>
             </div>
             <p class="lead-error" id="contact-error" role="alert" hidden></p>
-            <p class="lead-policy" id="lead-privacy" data-i18n="lead.privacy">Only for this conversation about R1. No marketing or other uses.</p>
-            <p class="lead-mode" id="contact-route" data-i18n="lead.emailHint">Send the draft from your email app to reach us.</p>
+            <p class="lead-policy" id="lead-privacy" data-i18n="lead.privacy">We’ll only use your email to reply to this request. No marketing emails.</p>
+            <p class="lead-mode" id="contact-route" data-i18n="lead.emailHint">Send the request in your email app.</p>
           </form>
           <div class="contact-response" hidden>
             <p id="contact-status" role="status" tabindex="-1"></p>
@@ -399,10 +400,6 @@
             </div>
             <button type="button" id="edit-contact" data-i18n="lead.edit">Edit email</button>
           </div>
-          <details id="pricing">
-            <summary data-i18n="lead.price">See pricing</summary>
-            <p data-i18n="lead.rate">$79 per device + $30 per person monthly</p>
-          </details>
         </div>
         <div class="intent-product">
           <div class="r1-wl-showcase" data-wl-showcase data-finish="silver" data-finish-prefix="assets/media/hero-">

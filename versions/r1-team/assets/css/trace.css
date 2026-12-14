@@ -1,9 +1,9 @@
 /* Keep each fragment readable when it wraps inside a transcript or an app field. */
 #example, #examples article { position:relative }
-.trace-source, [data-result], .trace-wire {
+.trace-source, [data-result] {
   --tint:#ffdfad; --ink-trace:#66380e; --dot:#934900; --stroke:#c68239;
 }
-.trace-source[data-point="2"], [data-result="2"], .trace-wire[data-point="2"] {
+.trace-source[data-point="2"], [data-result="2"] {
   --tint:#d5e9ff; --ink-trace:#174775; --dot:#285990; --stroke:#6592bf;
 }
 .trace-source, .r1-app mark[data-result] {
@@ -25,19 +25,6 @@
 }
 .trace-source:focus-visible{outline:2px solid var(--dot);outline-offset:2px}
 #voices:has(.trace-source) .speaker p, .quote:has(.trace-source) p {line-height:1.78}
-.trace-wire {position:absolute;inset:0;pointer-events:none;direction:ltr;overflow:clip}
-.trace-wire svg {display:block;width:100%;height:100%;fill:none;stroke:var(--stroke);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.trace-wire circle {fill:var(--stroke)}
-.trace-wire b {
-  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border-radius:50%;
-  display:grid;place-items:center;width:2.68em;aspect-ratio:1;
-  border:1px solid var(--stroke);color:var(--dot);background:white;font:650 clamp(11px,.8vw,18px)/1 system-ui;
-}
-.trace-wire.stacked {inset:auto;overflow:visible}
-.trace-wire.stacked svg {display:none}
-.trace-wire.stacked b {left:0;top:0;width:auto;aspect-ratio:auto;display:flex;gap:.45em;padding:.4em .8em;border-radius:15px}
-.trace-wire.stacked b:after {content:"↓";font-size:1.1em}
-#example:has(.trace-wire.stacked), #examples article:has(.trace-wire.stacked) {row-gap:46px}
 #examples article .r1-app {pointer-events:none}
 .r1-app .quote-pdf{display:flex;align-items:center;gap:6px;background:#f2f6fc;color:#155bba;padding:.6em .9em;font-size:.92em;border-radius:5px;width:fit-content}
 .r1-app .quote-pdf svg{width:14px;height:14px}
@@ -52,3 +39,77 @@
 .r1-app .gm-subj {white-space:normal; overflow:visible; line-height:1.65}
 .r1-app .gm-chip {white-space:normal;overflow-wrap:anywhere}
 .r1-app .gm-chip i {flex-shrink:0}
+
+/* The sound wave and the document fields share the same active cue. */
+[data-signal="1"] {--wire-a:#ffb039;--wire-b:#f06528;--wire-light:#ffe196;--wire-rgb:249 128 39}
+[data-signal="2"] {--wire-a:#3dc4ff;--wire-b:#536cf4;--wire-light:#abf9ff;--wire-rgb:60 141 255}
+.signal {position:absolute;inset:0;pointer-events:none;direction:ltr;z-index:1;overflow:clip}
+.signal>svg {position:absolute;inset:0;width:100%;height:100%;display:block}
+.signal-packet {stroke-dasharray:12 128;stroke:var(--wire-b);stroke-width:2.75;opacity:0}
+.signal-core {
+  position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:30%;
+  display:grid;place-items:center;isolation:isolate;
+  background:linear-gradient(135deg,#fff 2%,#949695 23%,#fff 42%,#ababac 58%,#eae9e8 78%,#747575);
+  box-shadow:0 1px 1px #0005,0 5px 10px -4px #27110156,0 1px 22px -2px rgb(var(--wire-rgb)/.38);
+}
+.signal-core:before {
+  content:"";position:absolute;inset:5%;border-radius:28%;border:1px solid #1b1c21;
+  background:linear-gradient(150deg,#ffffff36,transparent 38%),radial-gradient(ellipse at 52% 110%,rgb(var(--wire-rgb)/.65),transparent 55%),linear-gradient(135deg,#343640,#0b0b11 60%);
+  box-shadow:inset 0 1px 1px #fff6,inset 0 -1px 1px #ffffff5c;
+}
+.signal-core span {position:absolute;inset:13%;display:flex;align-items:center;justify-content:center;gap:4%}
+.signal-core i {
+  width:7.3%;border-radius:99px;background:linear-gradient(var(--wire-a),var(--wire-light) 48%,white 55%,var(--wire-b));
+  box-shadow:0 0 4px rgb(var(--wire-rgb)/.9),0 0 9px rgb(var(--wire-rgb)/.55);
+}
+.signal-flight {
+  position:absolute;left:0;top:0;width:23px;height:5px;border-radius:90%;transform-origin:right;
+  background:linear-gradient(90deg,transparent,var(--wire-a) 60%,#fff 92%);
+  filter:drop-shadow(0 0 3px var(--wire-a)) drop-shadow(0 0 7px var(--wire-b));
+}
+@media(prefers-reduced-motion:no-preference) {
+ .signal.in-view .signal-packet {animation:transmit 2.18s ease-in-out infinite}
+ .signal.in-view .signal-core.sampling i {transform:scaleY(var(--peak));transition:transform .18s ease}
+ .signal.in-view .signal-core:not(.sampling) i {animation:meter .88s ease-in-out infinite alternate}
+ .signal-core {transition:left .32s ease,top .32s ease,box-shadow .35s ease}
+}
+@keyframes transmit {
+ 0% {stroke-dashoffset:15;opacity:0}
+ 10%,38% {opacity:.95}
+ 49%,100% {stroke-dashoffset:-103;opacity:0}
+}
+@keyframes meter {
+ 0% {transform:scaleY(.6)}
+ 31% {transform:scaleY(1.08)}
+ 68% {transform:scaleY(.82)}
+ 100% {transform:scaleY(1.22)}
+}
+#example, #examples article, #sync .sync-stage {position:relative;isolation:isolate}
+#example:has(.trace-source) {column-gap:8.5%}
+@media(min-width:1101px) {#examples article {column-gap:8%}}
+@media(max-width:1100px) {#examples article {row-gap:76px}}
+@media(max-width:1080px) {#example {row-gap:76px} #example .all-link {margin-top:-40px}}
+#sync .sync-stage {grid-template-columns:minmax(0,42fr) minmax(0,58fr);background:linear-gradient(110deg,#f3f2ef,#f7f6f4)}
+#sync .sync-scene {border-radius:1.15em;overflow:hidden}
+#sync .proposal {padding-inline-start:17.5%}
+#sync .sync-stage[data-signal="1"] [data-point="1"],
+#sync .sync-stage[data-signal="2"] [data-point="2"] {
+  box-shadow:inset 0 -1.5px var(--wire-b),0 0 13px rgb(var(--wire-rgb)/.23);
+}
+#sync .sync-stage[data-signal="1"] .sync-line[data-turn="0"] b,
+#sync .sync-stage[data-signal="2"] .sync-line[data-turn="1"] b {color:var(--wire-light)}
+#sync .sync-stage[data-signal="1"] .proposal [data-point="2"],
+#sync .sync-stage[data-signal="2"] .proposal [data-point="1"] {background:color-mix(in srgb,var(--tint) 45%,white)}
+#sync .sync-stage:has(.proposal[data-state="keep"]) .signal {visibility:hidden}
+#sync .sync-stage:has(.proposal[data-state="approve"]) .signal {display:none}
+#sync .sync-stage:has(.proposal:not([data-state="review"])) .meeting-paper {transform:translateX(-7%)}
+[dir=rtl] #sync .sync-stage:has(.proposal:not([data-state="review"])) .meeting-paper {transform:translateX(7%)}
+@media(max-width:890px) {
+ #sync .sync-stage {grid-template-columns:100%}
+ #sync .proposal {padding-inline-start:1em;padding-block-start:72px}
+ #sync .sync-stage:has(.proposal:not([data-state="review"])) .proposal {padding-block-start:1em}
+ #sync .sync-stage:has(.proposal:not([data-state="review"])) .meeting-paper {transform:none}
+}
+@media(max-width:520px){
+ #sync .proposal {padding-inline-start:.7em}
+}
