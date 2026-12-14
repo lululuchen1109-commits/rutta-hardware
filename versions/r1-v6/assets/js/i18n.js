@@ -16,7 +16,7 @@
   };
   const SUPPORTED = Object.keys(LOCALES);
   const SESSION_KEY = 'rutta_region';
-  const PACK_VER = 'v6f';
+  const PACK_VER = 'v6g';
 
   const EN_BASE = {
     'v5.pv.cap.mute': 'Top light off · Orange physical marker visible — mic circuit cut at hardware level.',
