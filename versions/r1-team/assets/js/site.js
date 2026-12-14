@@ -165,8 +165,9 @@
    const reviewing=state==='review', shared=state==='approve';
    $('.confirm',proposal).hidden=!reviewing;
    $('.undo',proposal).hidden=reviewing;
-   $('.sync-notion .sync-outcome',proposal).hidden=!shared;
-   window.ruttaSet($('.sync-slack .sync-outcome',proposal),shared?'sync.sentMessage':'sync.draftLabel');
+   $$('.msg-flag span',proposal).forEach(el=>window.ruttaSet(el,shared?'sync.sentMessage':reviewing?'sync.draftLabel':'meet.pending'));
+   window.ruttaSet($('.modal-state span',proposal),shared?'sync.sent':reviewing?'meet.change':'sync.cancelled');
+   window.ruttaSet($('.return-review span',proposal),reviewing?'meet.review':'meet.close');
    window.ruttaSet($('.scope',proposal),reviewing?'sync.private':shared?'sync.sent':'sync.cancelled');
    window.ruttaSet($('.undo span',proposal),shared?'sync.undo':'s.reset');
    $(reviewing?'.yes':'.undo',proposal).focus({preventScroll:true});
@@ -175,6 +176,29 @@
  $('.no',proposal).onclick=()=>decide('keep');
  $('.undo',proposal).onclick=()=>decide('review');
 
+ // Both previews show the same local decision. Closing them never writes to a workspace.
+ const docDialog=$('.meet-dialog',proposal);
+ function showDocument(id){
+   $$('[data-view]',docDialog).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===id)));
+   $$('[data-doc]',docDialog).forEach(el=>el.hidden=el.dataset.doc!==id);
+   $('.meet-body',docDialog).scrollTop=0;
+ }
+ $$('.meet-open',proposal).forEach(button=>button.onclick=()=>{
+   showDocument(button.dataset.open);
+   docDialog.showModal();
+   $('[data-view][aria-pressed=true]',docDialog).focus({preventScroll:true});
+ });
+ $$('[data-view]',docDialog).forEach(button=>button.onclick=()=>showDocument(button.dataset.view));
+ $('.meet-close',docDialog).onclick=()=>docDialog.close();
+ $('.return-review',docDialog).onclick=()=>{
+   docDialog.close();
+   $(proposal.dataset.state==='review'?'.yes':'.undo',proposal).focus();
+ };
+ docDialog.addEventListener('click',e=>{
+   const r=docDialog.getBoundingClientRect();
+   if(e.target===docDialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))docDialog.close();
+ });
+ const meetingClips={"en":{"src":"audio/meeting-en.mp3","duration":9.761,"turns":[{"speaker":"Maya","start":0,"end":5.831},{"speaker":"Sam","start":5.887,"end":7.868},{"speaker":"Maya","start":7.908,"end":9.761}],"waveform":[18,10,27,15,17,21,25,26,12,22,23,19,16,22,23,17,5,6,21,26,23,14,24,22,20,19,14,14,22,17,13,9,19,21,17,21,18,6,14,26,8,5,18,24,28,17,13,22,19,18,14,27,20,5,6,16,27,16,20,19,13,3]},"zh":{"src":"audio/meeting-zh.mp3","duration":8.861,"turns":[{"speaker":"Maya","start":0,"end":4.031},{"speaker":"Sam","start":4.087,"end":7.405},{"speaker":"Maya","start":7.445,"end":8.861}],"waveform":[9,18,16,16,19,17,15,20,20,16,12,3,5,8,17,19,13,23,21,9,24,20,19,19,14,25,17,21,7,18,24,26,3,4,4,4,3,16,19,24,28,20,16,15,20,20,17,5,9,15,24,12,21,12,4,5,23,24,15,19,7,3]}};
  const excerpt=$('#sync-audio'), listen=$('#sync-play'), range=$('.sync-track input');
  let clip;
  function updateClip(){
@@ -194,8 +218,8 @@
  }
  function setClip(){
    excerpt.pause();
-   clip=AUDIO_MANIFEST.notion[isZh()?'zh':'en'];
-   excerpt.src='assets/'+clip.src+'?v=desk2';
+   clip=meetingClips[isZh()?'zh':'en'];
+   excerpt.src='assets/'+clip.src+'?v=friday1';
    const peak=Math.max(...clip.waveform);
    $('.sync-wave').innerHTML=clip.waveform.map(h=>'<i style="height:'+Math.round(100*h/peak)+'%"></i>').join('');
    range.disabled=false;
