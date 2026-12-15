@@ -10,12 +10,13 @@
   <link rel="icon" href="assets/media/monogram.svg">
   <link rel="preload" href="assets/fonts/instrument.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="assets/css/app-cases.css?v=glow1">
-  <link rel="stylesheet" href="assets/css/site.css?v=meeting2">
+  <link rel="stylesheet" href="assets/css/site.css?v=cases1">
   <link rel="stylesheet" href="assets/css/device.css?v=meeting2">
   <link rel="stylesheet" href="assets/css/join.css?v=reply1">
   <link rel="stylesheet" href="assets/css/trace.css?v=meeting2">
-  <script defer src="assets/js/i18n.js?v=meeting2"></script>
-  <script defer src="assets/js/apps.js?v=glow1"></script>
+  <link rel="stylesheet" href="assets/css/language.css?v=cases1">
+  <script defer src="assets/js/i18n.js?v=cases1"></script>
+  <script defer src="assets/js/apps.js?v=cases1"></script>
   <script defer src="assets/js/signal.js?v=breath1"></script>
   <script defer src="assets/js/trace.js?v=breath1"></script>
   <script defer src="assets/js/site.js?v=meeting2"></script>
@@ -30,16 +31,8 @@
       <nav id="menu"><a href="#apps" data-i18n="nav.demo">App demos</a><a href="#privacy" data-i18n="device.tab">Privacy</a><a href="#team" data-i18n="nav.team">For teams</a><a href="#faq" data-i18n="faq.h2">Questions</a></nav>
       <div class="tools">
         <div data-locale-picker>
-          <button class="r1-locale-btn" aria-label="Language" aria-haspopup="menu" aria-expanded="false"><svg class="ico globe" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.5 12h19"/></svg><span data-locale-current>EN</span><svg class="ico chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="r1-locale-menu" role="menu" hidden><button role="menuitemradio" aria-checked="false" data-lang="en" lang="en">English</button>
-<button role="menuitemradio" aria-checked="false" data-lang="zh-CN" lang="zh-CN">简体中文</button>
-<button role="menuitemradio" aria-checked="false" data-lang="zh-TW" lang="zh-TW">繁體中文</button>
-<button role="menuitemradio" aria-checked="false" data-lang="ja" lang="ja">日本語</button>
-<button role="menuitemradio" aria-checked="false" data-lang="ko" lang="ko">한국어</button>
-<button role="menuitemradio" aria-checked="false" data-lang="de" lang="de">Deutsch</button>
-<button role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr">Français</button>
-<button role="menuitemradio" aria-checked="false" data-lang="es" lang="es">Español</button>
-<button role="menuitemradio" aria-checked="false" data-lang="ar" lang="ar">العربية</button></div>
+          <button class="r1-locale-btn" aria-controls="languages" aria-label="Choose language" aria-haspopup="menu" aria-expanded="false"><svg class="ico globe" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.5 12h19"/></svg><span data-locale-current>EN</span><svg class="ico chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div id="languages" class="r1-locale-menu" role="menu" aria-label="Languages" hidden></div>
         </div>
         <a class="primary" href="#contact"><span data-i18n="nav.join">Get in touch</span><span data-i18n="nav.short">Contact</span><svg class="ico dr" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="ico menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg><svg class="ico close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -101,7 +94,7 @@
       <div class="shell">
         <div class="editorial">
           <h2 id="app-title" data-i18n="d.head">From conversation to draft.</h2>
-          <p  data-i18n="d.sub">Play the conversation or select a highlighted phrase to see where it goes.</p>
+          <p  data-i18n="d.sub">Play a conversation or select a highlighted phrase to see where it appears in the app.</p>
         </div>
         <div class="examples" dir="ltr"></div>
       </div>
@@ -109,7 +102,7 @@
       <div class="example-story">
         <div class="app-context" dir="ltr"><span id="case-name"></span><span id="case-context" data-i18n="d.context">After a customer call</span></div>
         <h2 id="case-title" data-i18n="d.title">What’s holding up the deal?</h2>
-        <p class="lead" id="case-intro" data-i18n="d.intro">Sam spots a privacy concern. Maya suggests a demo. R1 puts both in the notes for the Acme deal.</p>
+        <p class="lead" id="case-intro" data-i18n="d.intro">R1 drafts a HubSpot note with the CTO’s privacy concern and the plan for Tuesday’s demo.</p>
         <div class="playback">
           <div class="transport">
             <button id="play"><svg class="ico play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.8Q6 3 7.6 3.9l12.1 7.2q1.4.9 0 1.8L7.6 20.1Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="pause"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button>

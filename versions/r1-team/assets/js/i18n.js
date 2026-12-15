@@ -4,19 +4,19 @@
 (() => {
   const ASSET_BASE = (document.documentElement.dataset.assetBase || 'assets/').replace(/\/?$/, '/');
   const LOCALES = {
-    'en':    { short: 'EN',    name: 'English',    dir: 'ltr', intl: 'en-US' },
-    'zh-CN': { short: '简中',  name: '中文（简体）', dir: 'ltr', intl: 'zh-CN' },
-    'zh-TW': { short: '繁中',  name: '中文（繁體）', dir: 'ltr', intl: 'zh-TW' },
-    'ja':    { short: '日本語', name: '日本語',      dir: 'ltr', intl: 'ja-JP' },
-    'ko':    { short: '한국어', name: '한국어',      dir: 'ltr', intl: 'ko-KR' },
-    'de':    { short: 'DE',    name: 'Deutsch',     dir: 'ltr', intl: 'de-DE' },
-    'fr':    { short: 'FR',    name: 'Français',    dir: 'ltr', intl: 'fr-FR' },
-    'es':    { short: 'ES',    name: 'Español',     dir: 'ltr', intl: 'es-ES' },
-    'ar':    { short: 'AR',    name: 'العربية',     dir: 'rtl', intl: 'ar-AE-u-nu-latn' }
+    'en':    { short: 'EN',    name: 'English', dir: 'ltr', intl: 'en-US' },
+    'zh-CN': { short: '简中',  name: '中文（简体）', english: 'Chinese (Simplified)', dir: 'ltr', intl: 'zh-CN' },
+    'zh-TW': { short: '繁中',  name: '中文（繁體）', english: 'Chinese (Traditional)', dir: 'ltr', intl: 'zh-TW' },
+    'ja':    { short: '日本語', name: '日本語', english: 'Japanese', dir: 'ltr', intl: 'ja-JP' },
+    'ko':    { short: '한국어', name: '한국어', english: 'Korean', dir: 'ltr', intl: 'ko-KR' },
+    'de':    { short: 'DE',    name: 'Deutsch', english: 'German', dir: 'ltr', intl: 'de-DE' },
+    'fr':    { short: 'FR',    name: 'Français', english: 'French', dir: 'ltr', intl: 'fr-FR' },
+    'es':    { short: 'ES',    name: 'Español', english: 'Spanish', dir: 'ltr', intl: 'es-ES' },
+    'ar':    { short: 'AR',    name: 'العربية', english: 'Arabic', dir: 'rtl', intl: 'ar-AE-u-nu-latn' }
   };
   const SUPPORTED = Object.keys(LOCALES);
   const SESSION_KEY = 'rutta_region';
-  const PACK_VER = 'meeting2';
+  const PACK_VER = 'cases1';
 
   const EN_BASE = {
     'sync.sent': 'Notion updated. Posted to #team in Slack.',
@@ -194,7 +194,10 @@
 
   function syncPickers() {
     const meta = LOCALES[lang] || LOCALES.en;
-    document.querySelectorAll('[data-locale-current]').forEach(el => { el.textContent = meta.short; });
+    document.querySelectorAll('[data-locale-current]').forEach(el => {
+      el.textContent = meta.short;
+      el.closest('button')?.setAttribute('aria-label', 'Choose language, ' + meta.name);
+    });
     document.querySelectorAll('[data-locale-name]').forEach(el => { el.textContent = meta.name; });
     document.querySelectorAll('[data-lang]').forEach(btn => {
       const match = btn.dataset.lang === lang;
@@ -268,8 +271,31 @@
     pickers.forEach(picker => {
       const trigger = picker.querySelector('.r1-locale-btn');
       const menu = picker.querySelector('.r1-locale-menu');
-      const items = [...picker.querySelectorAll('[data-lang]')];
       if (!trigger || !menu) return;
+      const items = SUPPORTED.map(code => {
+        const {name, english, dir} = LOCALES[code];
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.dataset.lang = code;
+        item.setAttribute('role', 'menuitemradio');
+        const label = document.createElement('span');
+        label.lang = code;
+        label.dir = dir;
+        label.textContent = name;
+        item.append(label);
+        if (english) {
+          const translation = document.createElement('small');
+          translation.lang = 'en';
+          translation.dir = 'ltr';
+          translation.textContent = english;
+          item.append(translation);
+        }
+        menu.append(item);
+        return item;
+      });
+      picker.addEventListener('focusout', e => {
+        if (e.relatedTarget && !picker.contains(e.relatedTarget)) closeAll();
+      });
 
       trigger.addEventListener('click', e => {
         e.stopPropagation();
@@ -280,7 +306,8 @@
         menu.hidden = !willOpen;
         if (willOpen) {
           const checked = items.find(i => i.dataset.lang === lang) || items[0];
-          checked?.focus();
+          checked.focus({preventScroll:true});
+          menu.scrollTop = checked.offsetTop - (menu.clientHeight - checked.offsetHeight) / 2;
         }
       });
 
@@ -293,6 +320,8 @@
         item.addEventListener('keydown', e => {
           if (e.key === 'ArrowDown') { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
           else if (e.key === 'ArrowUp') { e.preventDefault(); items[(idx + items.length - 1) % items.length].focus(); }
+          else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+          else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
           else if (e.key === 'Escape') { e.preventDefault(); closeAll(); trigger.focus(); }
         });
       });

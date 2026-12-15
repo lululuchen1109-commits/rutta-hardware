@@ -6,7 +6,7 @@
   };
   const menu = document.getElementById('shortcuts');
   const examples = document.getElementById('examples');
-  let currentAudio, currentLink;
+  let currentAudio, currentLink, firstRender = true;
   const detachTraces = [];
 
   function addPlayer(article, clip) {
@@ -20,7 +20,8 @@
       const playing = !audio.paused;
       label.textContent = ruttaT(playing ? 'd.pause' : audio.ended ? 'd.again' : 'd.play');
       btn.classList.toggle('playing', playing);
-      elapsed.textContent = timestamp(playing ? clip.duration - audio.currentTime : clip.duration);
+      const remaining = Math.max(0, clip.duration - audio.currentTime);
+      elapsed.textContent = timestamp(audio.ended ? clip.duration : remaining);
       lines.forEach((line, i) => {
         const turn = clip.turns[i];
         line.classList.toggle('speaking', !!(playing && turn && audio.currentTime >= turn.start && audio.currentTime < turn.end));
@@ -40,7 +41,9 @@
 
   function followScroll() {
     const articles = [...examples.children];
-    const active = articles.filter(a => a.getBoundingClientRect().top <= innerHeight * .34).pop() || articles[0];
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const active = atEnd ? articles.at(-1) :
+      articles.filter(a => a.getBoundingClientRect().top <= innerHeight * .34).pop() || articles[0];
     const link = active && menu.querySelector('[href="#' + active.id + '"]');
     if (!link || link === currentLink) return;
     currentLink?.removeAttribute('aria-current');
@@ -84,10 +87,14 @@
       addPlayer(article, clip);
       detachTraces.push(R1.attachTrace(article, id, clip));
     });
-    document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
+    if (firstRender) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
+      firstRender = false;
+    }
     followScroll();
   }
   window.addEventListener('scroll', followScroll, {passive:true});
+  window.addEventListener('resize', followScroll);
   window.addEventListener('pagehide', () => currentAudio?.pause());
   document.addEventListener('ruttalang', render);
 })();

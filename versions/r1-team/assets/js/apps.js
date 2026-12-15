@@ -311,7 +311,7 @@
                     <div class="gm-ev-empty"></div>
                   </div>
                 </div>
-                <div class="gm-cal-foot">${zh ? '已避开 14:00 冲突 · 待确认邀请' : 'No conflict · Ready to send invite'}</div>
+                <div class="gm-cal-foot">${zh ? '时间无冲突 · 邀请待确认' : 'No conflicts · Invite ready for review'}</div>
               </aside>
 
               <aside class="gm-rail" aria-hidden="true">
@@ -359,8 +359,8 @@
                 <aside class="an-list" aria-hidden="true">
                   <div class="an-list-sec">${zh ? '今天' : 'Today'}</div>
                   <div class="an-item is-sel">
-                    <strong>${zh ? '开盖唤醒 Wi-Fi 重传优化' : 'Lid-Wake Wi-Fi Retry Cap'}</strong>
-                    <span>09:42 ${zh ? '后台重传撞上 60s...' : 'Background retry hit...'}</span>
+                    <strong>${zh ? '唤醒后的重试间隔' : 'Retry intervals after wake'}</strong>
+                    <span>09:42 ${zh ? '唤醒后分步重试…' : 'Retry in stages after wake…'}</span>
                     <em>${UI.folder}${zh ? '仅存我的 Mac' : 'On My Mac'}</em>
                   </div>
                   <div class="an-list-sec">${zh ? '前 7 天' : 'Previous 7 Days'}</div>
@@ -375,14 +375,10 @@
                 </aside>
                 <div class="an-paper">
                   <div class="an-date">${zh ? '2026年12月7日 09:42' : 'December 7, 2026 at 09:42'}</div>
-                  <h4>${zh ? '开盖唤醒 Wi-Fi 重传优化' : 'Lid-Wake Wi-Fi Retry Cap'}</h4>
-                  <p>${zh ? '后台重传撞上 60s 固定退避窗口，导致休眠唤醒后短暂掉线。调整为阶梯重试上限：' : 'Background retry hit the 60s fixed backoff window on wake. Move to stepped backoff:'}</p>
+                  <h4>${zh ? '唤醒后的重试间隔' : 'Retry intervals after wake'}</h4>
+                  <p>${zh ? 'Mac 唤醒后，逐步延长重试间隔，最长 15 秒。' : 'After the Mac wakes up, increase the delay between retries to a maximum of 15 seconds.'}</p>
                   <div class="an-code">retryBackoff: <mark data-result="2">[3s, 7s, 15s]</mark></div>
-                  <ul class="an-checks">
-                    <li><i class="an-chk-empty"></i><span>${zh ? '下午跑完 20 次合盖唤醒压测后合并' : 'Run 20x lid-wake stress pass this afternoon'}</span></li>
-                    <li class="is-done"><i class="an-chk-done">✓</i><span>${zh ? '保持正常在线心跳策略不变' : 'Keep steady-state heartbeat unchanged'}</span></li>
-                  </ul>
-                  <div class="an-foot">${zh ? '仅存我的 Mac · 零云端同步' : 'On My Mac · Zero iCloud/cloud sync'}</div>
+                  <div class="an-foot">${zh ? '仅保存在我的 Mac 上' : 'Saved on this Mac only'}</div>
                 </div>
               </div>
             </div>
@@ -791,7 +787,7 @@
                   <div class="sl-comp-fmt">
                     <b>B</b><i>I</i><s>S</s><span class="sl-sep"></span>${UI.link}<span class="sl-code-tag">&lt;/&gt;</span>
                   </div>
-                  <div class="sl-comp-in"><strong>${zh ? '草稿 · #product' : 'Draft · #product'}</strong><p>${zh ? '和远程的同事说一声，我们定在' : 'Quick update for everyone working from home. We’re launching on '}<mark data-result="1">${zh ? '12 月 10 日上线' : 'December 10'}</mark>${zh ? '。这次' : ' so we can '}<mark data-result="2">${zh ? '不用再开同步会了' : 'skip the sync'}</mark>${zh ? '。' : '.'}</p></div>
+                  <div class="sl-comp-in"><strong>${zh ? '草稿 · #product' : 'Draft · #product'}</strong><p>${zh ? '大家好，项目定于 ' : 'Quick update for the team. We’re launching on '}<mark data-result="1">${zh ? '12 月 10 日上线' : 'December 10'}</mark>${zh ? '。这次' : '. We can '}<mark data-result="2">${zh ? '不用再开同步会了' : 'skip the meeting'}</mark>${zh ? '。' : '.'}</p></div>
                   <div class="sl-comp-foot">
                     <div class="sl-comp-l"><span>+</span><span>Aa</span><span>@</span></div>
                     <span class="sl-send-pill">${UI.send}</span>

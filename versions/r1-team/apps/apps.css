@@ -19,9 +19,6 @@ body>footer{justify-content:space-between;padding-block:32px}
 .back:hover,body>footer a:first-child:hover{color:var(--ink);text-decoration:underline}
 [data-locale-picker]{position:relative;margin-inline-start:auto}
 .r1-locale-btn{display:flex;align-items:center;gap:7px;min-height:40px}
-.r1-locale-menu{position:absolute;inset-inline-end:0;top:100%;background:#fff;box-shadow:0 8px 24px #28221d1a;border-radius:14px;width:164px;padding:8px}
-.r1-locale-menu button{display:block;width:100%;padding:9px 12px;text-align:start;border-radius:8px;font-size:14px}
-.r1-locale-menu button:hover,.r1-locale-menu button[aria-checked=true]{background:var(--paper)}
 .apply,.listen{display:inline-flex;align-items:center;justify-content:center;gap:11px;font-size:14px;font-weight:550;background:var(--ink);color:#fff;padding:11px 21px;border-radius:44px;transition:background .2s ease}
 .apply:hover,.listen:hover{background:#3c3b37}
 .intro{padding-block:clamp(44px,5vw,80px) 32px;text-align:center}
@@ -61,11 +58,9 @@ article:focus{outline:none}
 @media(max-width:720px){
   .shell{width:calc(100% - 40px)}
   body>header{gap:14px;padding-block:12px}
-  .wordmark{font-size:0;gap:0}
   .r1-locale-btn,.apply,.back{font-size:12px}
   .r1-locale-btn{gap:4px}
   .apply{padding:10px 13px}
-  .r1-locale-menu{inset-inline-end:-30px}
   .intro{padding:38px 0 20px}
   #shortcuts{width:100%;padding-inline:20px;gap:24px}
   #shortcuts a{padding-block:14px}
@@ -77,7 +72,7 @@ article:focus{outline:none}
 }
 @media(max-width:405px){
   body>header{gap:10px;flex-wrap:wrap}
-  .r1-locale-btn svg{display:none}
+  .r1-locale-btn svg:not(.chev){display:none}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .r1-ac-right-bg{transform:none}
@@ -133,7 +128,9 @@ article:focus{outline:none}
   h1 { font-size:3.35vw }
   h1:lang(ja) { font-size:2.65vw }
   .intro p:lang(ja) { font-size:max(15px,.85vw) }
-  .intro p { margin:0; line-height:1.5 }
+  .intro .tagline { grid-area:1 / 1; margin-bottom:.4em }
+  .intro h1 { grid-area:2 / 1 }
+  .intro p { grid-area:1 / 2 / 3 / 3; margin:0; line-height:1.55; max-width:32em; justify-self:end }
   article { padding-block:3.3svh }
   .intro-text { line-height:1.48; margin-block:.75em .9em }
   .quote { margin-block:.8em; line-height:1.45 }
@@ -156,3 +153,14 @@ body>footer .footer-tagline {font-weight:450;color:var(--muted);border-inline-st
   .wordmark {font-size:15px}
   .apply {padding-inline:10px}
 }
+
+/* The transcript stays first for reading, keyboard focus and stacked screens. */
+@media(min-width:1101px) {
+  #examples article:nth-child(even){grid-template-columns:minmax(0,62fr) minmax(0,33fr)}
+  #examples article:nth-child(even) .copy{grid-column:2;grid-row:1}
+  #examples article:nth-child(even) .screen{grid-column:1;grid-row:1}
+}
+#examples .quote>div{min-width:0}
+#examples .quote img{flex:none}
+#examples .trace-source{max-width:100%;text-wrap:pretty}
+#examples .listen time{font-variant-numeric:tabular-nums}
