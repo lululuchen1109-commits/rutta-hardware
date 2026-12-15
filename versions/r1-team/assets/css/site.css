@@ -221,9 +221,11 @@ html:has(dialog[open]){overflow:hidden}
 #desktop .hs-bullets{font-size:14px;line-height:1.6}
 #desktop .hs-card-type{font-size:12px}
 .end{background:#141413;color:#fffeff;padding-block:44px}
-.end .shell{gap:32px;color:#c2c2c1;font-size:14px}
-.end .wordmark{font-size:22px;color:white}
-.end a:last-child{margin-inline-start:auto;gap:8px}
+.end .shell{gap:24px;color:#c2c2c1;font-size:14px}
+.end .footer-tagline{color:#eeedea;line-height:1.3;padding-inline-start:1.45em;border-inline-start:1px solid #ffffff45;white-space:nowrap}
+.end .copyright{margin-inline-start:auto;color:#aeaeab}
+.end .wordmark{font-size:22px;color:white;white-space:nowrap}
+.end a:last-child{gap:8px;white-space:nowrap}
 .end .up{width:16px}
 #desktop .r1-ac-right{border-radius:12px;min-height:0}
 #desktop .r1-ac-right-inner{padding:clamp(26px,3.5vw,70px)}
@@ -311,7 +313,7 @@ html:has(dialog[open]){overflow:hidden}
  .cu-code{overflow:auto}
  .cu-ln{white-space:pre-wrap;overflow-wrap:anywhere}
  .cu-tabs span:not(.is-on){display:none}
- .end .shell{gap:12px;font-size:12px}.end .wordmark{font-size:0;gap:0}
+ .end .shell{gap:12px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -589,11 +591,8 @@ html:has(dialog[open]){overflow:hidden}
 .meeting-paper svg,.meet-dialog svg,.meet-status svg,.return-review svg{flex:none;width:1.18em;height:1.18em}
 .proposal i[data-brand]{display:inline-flex;flex:none}
 .proposal i[data-brand] svg{width:1.43em;height:1.43em}
-.nt-toolbar,.nt-path,.nt-go,.nt-fields>div,.sl-top,.meet-bar,.meet-bar button,.meet-bar>div,.meet-bottom,.return-review,.meet-status,.meet-document aside div{display:flex;align-items:center;gap:.52em}
+.nt-toolbar,.nt-go,.nt-fields>div,.sl-top,.meet-bar,.meet-bar button,.meet-bar>div,.meet-bottom,.return-review,.meet-status,.meet-document aside div{display:flex;align-items:center;gap:.52em}
 .nt-toolbar,.sl-top{font-size:.91em;padding:.7em 1em;min-height:3.15em;border-bottom:1px solid #eeedea}
-.nt-path{color:#74716e}
-.nt-path em{color:#c4c3bf;font-style:normal}
-.nt-toolbar .mi-doc{color:#83817c}
 .nt-go{margin-inline-start:auto;font-size:.92em;color:#565450;padding:.3em .5em;border-radius:.42em;white-space:nowrap}
 .nt-go svg{width:1.05em;height:1.05em}
 .nt-content{padding:1.05em 1.55em 1.2em}
@@ -608,18 +607,22 @@ html:has(dialog[open]){overflow:hidden}
 .nt-agenda strong{font-size:1.08em;font-weight:620}
 .nt-agenda div{display:flex;align-items:center;gap:.65em;line-height:1.4;margin-top:.38em;font-size:.94em}
 .nt-agenda div:before{content:"";width:.32em;height:.32em;border-radius:50%;background:#53514b;margin-inline-start:.35em}
-.sl-top strong{font-weight:680;font-size:1.12em}
-.msg-flag{color:#855122;font-size:.91em}
+.nt-toolbar strong,.sl-top strong{font-weight:680;font-size:1.12em}
+.page-flag,.msg-flag{
+  display:inline-flex;align-items:center;gap:.38em;line-height:1.35;
+  background:#fff2df;color:#82450f;font-size:.9em;font-weight:550;
+  border-radius:.46em;padding:.21em .56em
+}
 .sl-chat{display:flex;align-items:flex-start;gap:.72em;padding:.86em 1.17em 1em;color:#201f21;font-size:.96em}
 .sl-chat img{width:2.4em;height:2.4em;flex:none;object-fit:cover;border-radius:.42em}
 .sl-chat time{color:#737077;font-size:.8em;margin-inline-start:.32em}
 .sl-chat p{line-height:1.47;margin-top:.12em}
 .sl-chat b{font-weight:680}
 .meeting-paper .sl-history,.proposal:not([data-state=approve]) .sl-new time,.proposal:not([data-state=approve]) .meet-status .mi-check,.proposal[data-state=approve] :is(.mi-lock,.nt-diff del,.nt-diff .mi-forward),.proposal[data-state=keep] :is(.nt-diff mark,.nt-diff .mi-forward){display:none}
-.proposal[data-state=approve] .nt-diff mark{background:#dcf1e7;color:#215a41}
-.proposal[data-state=approve] :is(.meet-status,.msg-flag){color:#20563a}
 .proposal[data-state=keep] .nt-diff del{color:inherit;text-decoration:none}
 .proposal[data-state=keep] .sl-new{opacity:.58}
+.proposal[data-state=keep] .page-flag,.proposal:not([data-state=approve]) .sl-reply{display:none}
+.proposal[data-state=keep] .msg-flag{background:#efefee;color:#585750}
 .meet-status{font-size:.81em;color:#65625e;margin:.4em 0 1em}
 .meet-status small{font-size:.97em;margin-inline-start:auto;white-space:nowrap}
 #sync .confirm{display:flex;align-items:center;gap:1.15em}
@@ -672,9 +675,8 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media (max-width:520px){
  #sync .proposal{padding:.7em}
- .nt-fields{grid-template-columns:30% minmax(0,1fr);font-size:.94em;column-gap:.35em}
+ .nt-fields{grid-template-columns:max-content minmax(0,1fr);font-size:.94em;column-gap:.78em}
  .nt-fields>div{min-width:0;overflow-wrap:anywhere}
- .nt-toolbar .nt-path,.nt-toolbar .mi-doc{display:none}
  .nt-toolbar,.sl-top{font-size:.91em;padding:.65em .8em}
  .nt-title{font-size:1.34em}
  .nt-content{padding:.87em}
@@ -687,11 +689,8 @@ html:has(dialog[open]){overflow:hidden}
  .meeting-footer button{font-size:.85em}
  .meet-bottom .return-review{margin-inline-start:auto}
 }
-.meeting-paper .nt-toolbar>span:not(.nt-go),.meet-document .nt-toolbar>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meeting-paper .nt-toolbar>.nt-go{flex-shrink:0}
-.meeting-paper .nt-toolbar>.nt-path{min-width:0}
 @media(min-width:891px) and (max-width:1280px){
- .meeting-paper .nt-toolbar .nt-path,.meeting-paper .nt-toolbar .mi-doc{display:none}
  .meeting-paper .nt-toolbar .nt-go{white-space:normal}
 }
 @media(max-width:520px){
@@ -737,7 +736,6 @@ html:has(dialog[open]){overflow:hidden}
 #sync .meeting-paper .nt-content{padding-block:1.15em 1.35em}
 #sync .meeting-paper .nt-title{margin-bottom:.82em}
 #sync .proposal[data-state=keep] .nt-diff mark{display:none}
-#sync .proposal[data-state=approve] .nt-diff mark:after{content:'✓';font-size:.92em}
 @media(max-width:1140px){
   #sync .sync-scene figcaption{padding:1.4em}
   #sync .sync-line{font-size:.96em}
@@ -752,8 +750,7 @@ html:has(dialog[open]){overflow:hidden}
   #sync .sync-line b{font-size:.82em}
 }
 @media(max-width:480px){
-  #sync .meeting-paper .nt-toolbar>[data-i18n="meet.page"]{white-space:normal;line-height:1.25}
-  #sync .meeting-paper .nt-fields{grid-template-columns:25% minmax(0,1fr);row-gap:.68em}
+  #sync .meeting-paper .nt-fields{row-gap:.68em}
   #sync .meeting-paper .nt-content{padding-block:.94em 1em}
   #sync .sl-new p{font-size:1.01em}
   #sync .sync-line{font-size:.92em;grid-template-columns:2.98em minmax(0,1fr)}
@@ -763,8 +760,71 @@ html:has(dialog[open]){overflow:hidden}
 
 .hero-copy .model {white-space:nowrap}
 @media (max-width:720px) {
-  .end .shell {gap:14px;flex-wrap:wrap}
+  .end .shell {display:grid;grid-template-columns:1fr auto;gap:18px 10px}
+  .end .footer-tagline{grid-row:2;grid-column:1/-1;padding:0;border:0;font-size:13px;margin-top:-10px}
+  .end a:last-child{grid-column:2;grid-row:1;text-align:end;white-space:normal;line-height:1.3}
+  .end .copyright{grid-column:1/-1;margin:0}
   .end .wordmark {font-size:17px;gap:7px}
   .end .wordmark img {width:17px}
-  .end .shell>span {order:3;width:100%}
+}
+
+@media (min-width:721px) and (max-width:910px){
+  .end .shell {gap:15px;font-size:13px}
+  .end .wordmark {font-size:19px;gap:6px}
+  .end .wordmark img {width:20px}
+  .end .footer-tagline{padding-inline-start:1em}
+}
+/* The accepted meeting and the posted Slack thread replace the suggested edits. */
+#sync .proposal[data-state=approve] :is(.page-flag,.msg-flag){
+  background:#dff5e9;color:#11613f
+}
+#sync .proposal[data-state=approve] :is(.page-flag,.msg-flag):before{
+  content:"";width:.76em;height:.41em;transform:translateY(-.09em) rotate(-45deg);
+  border-left:.14em solid currentColor;border-bottom:.14em solid currentColor;flex:none
+}
+#sync .proposal[data-state=approve] [data-point]{
+  padding:0;margin:0;background:none;color:inherit;box-shadow:none;font-size:inherit;font-weight:640
+}
+#sync .proposal[data-state=approve] [data-point]:before{display:none}
+#sync .proposal[data-state=approve] .nt-diff mark{
+  background:#dff5e9;color:#11613f;padding:.12em .5em
+}
+#sync .proposal[data-state=approve] .sl-new p{line-height:1.5}
+#sync .proposal[data-state=approve] .meeting-paper .sl-new{padding-block:.73em .18em}
+#sync .proposal[data-state=approve] .meeting-paper .sl-reply{padding-block:.55em .81em}
+#sync .proposal[data-state=approve] .meet-document .sl-new{border-color:transparent;margin:0}
+#sync .proposal[data-state=approve] .meeting-paper{border-color:#c3dacf}
+#sync .proposal[data-state=approve] .meet-status{color:#105f3d}
+#sync .proposal[data-state=approve] .scope{font-weight:600;font-size:1.11em}
+#sync .proposal[data-state=approve] .mi-check{
+  padding:.17em;color:#fff;background:#188054;width:1.55em;height:1.55em;border-radius:50%;stroke-width:2.5
+}
+#sync .proposal:not([data-state=review]) .meeting-footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+#sync .proposal:not([data-state=review]) .meet-status{display:grid;grid-template-columns:auto 1fr;gap:.12em .6em;margin:0}
+#sync .proposal:not([data-state=review]) .meet-status small{grid-column:2;color:#65625e;margin:0}
+#sync .proposal:not([data-state=review]) .undo{font-size:.81em;line-height:1.35;text-align:start;flex:none;max-width:30%;gap:.45em}
+@media(max-width:560px),(min-width:891px) and (max-width:1140px){
+  #sync .meeting-paper .nt-go span{display:none}
+  #sync .meeting-paper :is(.nt-toolbar,.sl-top){overflow-wrap:anywhere}
+  #sync .proposal:not([data-state=review]) .meeting-footer{flex-wrap:wrap;gap:0}
+  #sync .proposal:not([data-state=review]) .undo{max-width:100%}
+}
+@media(max-width:520px) {
+  #sync .proposal:not([data-state=review]) .nt-diff>span{flex-basis:auto}
+  #sync .nt-diff del{white-space:nowrap}
+}
+@media(max-width:355px) {
+  #sync .nt-fields>div:nth-child(odd) svg{display:none}
+  #sync .nt-diff{gap:.25em}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes meeting-arrive {from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+  @keyframes meeting-save {from{box-shadow:0 0 0 2px #36b27888,0 0 1.4em #40c18344}to{box-shadow:0 3px 9px #231d1510}}
+  #sync .proposal[data-state=approve]>.meeting-paper{animation:meeting-save .86s ease-out}
+  #sync .proposal[data-state=approve]>.meeting-paper:nth-child(2){animation-delay:.24s}
+  #sync .proposal[data-state=approve]>.meeting-paper :is(.page-flag,.nt-diff mark,.msg-flag,.sl-new,.sl-reply){
+    animation:meeting-arrive .35s var(--ease) both
+  }
+  #sync .proposal[data-state=approve]>.meeting-paper :is(.msg-flag,.sl-new){animation-delay:.24s}
+  #sync .proposal[data-state=approve]>.meeting-paper .sl-reply{animation-delay:.64s}
 }

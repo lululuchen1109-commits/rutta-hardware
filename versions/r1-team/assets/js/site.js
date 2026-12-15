@@ -164,16 +164,22 @@
  const proposal=$('#sync .proposal');
  function decide(state){
    proposal.dataset.state=state;
-   if(state==='review')requestAnimationFrame(()=>projectTurn(Math.max(0,lastTurn),false));
    const reviewing=state==='review', shared=state==='approve';
    $('.confirm',proposal).hidden=!reviewing;
    $('.undo',proposal).hidden=reviewing;
+   $$('.page-flag span',proposal).forEach(el=>window.ruttaSet(el,shared?'sync.saved':'meet.change'));
    $$('.msg-flag span',proposal).forEach(el=>window.ruttaSet(el,shared?'sync.sentMessage':reviewing?'sync.draftLabel':'meet.pending'));
    window.ruttaSet($('.modal-state span',proposal),shared?'sync.sent':reviewing?'meet.change':'sync.cancelled');
    window.ruttaSet($('.return-review span',proposal),reviewing?'meet.review':'meet.close');
    window.ruttaSet($('.scope',proposal),reviewing?'sync.private':shared?'sync.sent':'sync.cancelled');
-   window.ruttaSet($('.undo span',proposal),shared?'sync.undo':'s.reset');
+   // Cancel any in-flight highlights and anchor the completed route to the new time.
+   projectTurn(reviewing ? Math.max(0,lastTurn) : 0,false);
    $(reviewing?'.yes':'.undo',proposal).focus({preventScroll:true});
+   // Reveal the result only if the added reply would push it underneath the email bar.
+   const bar=$('#quick-contact:not([hidden])');
+   const limit=bar ? bar.getBoundingClientRect().top : innerHeight;
+   const overflow=$('.meeting-footer',proposal).getBoundingClientRect().bottom+12-limit;
+   if(overflow>0)window.scrollBy({top:overflow,behavior:'instant'});
  }
  $('.yes',proposal).onclick=()=>decide('approve');
  $('.no',proposal).onclick=()=>decide('keep');
@@ -209,6 +215,7 @@
  const routes=R1.signal(meeting,$('.sync-scene',meeting),papers);
  let lastTurn=-1;
  function projectTurn(turn,animate=true){
+   if(animate && proposal.dataset.state!=='review')return;
    const n=turn===0?'1':'2';
    const source=$('[data-point]',lines[turn===0 ? 0 : 1]);
    const targets=papers.map(p=>p.querySelector('[data-point="'+n+'"]'));

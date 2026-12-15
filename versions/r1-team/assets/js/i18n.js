@@ -16,9 +16,14 @@
   };
   const SUPPORTED = Object.keys(LOCALES);
   const SESSION_KEY = 'rutta_region';
-  const PACK_VER = 'reply1';
+  const PACK_VER = 'meeting2';
 
   const EN_BASE = {
+    'sync.sent': 'Notion updated. Posted to #team in Slack.',
+    'sync.sentMessage': 'Sent',
+    'sync.saved': 'Updated',
+    'sync.cancelled': 'Time unchanged. No message sent.',
+    'meet.pending': 'Not sent',
     'v5.pv.cap.mute': 'Top light off · Orange physical marker visible — mic circuit cut at hardware level.',
     'v5.pv.cap.ready': 'Soft green breathing light on top · R1 is plugged in and ready.',
     'v5.pv.cap.input': 'Steady amber light on top · R1 is capturing enrolled teammates.',

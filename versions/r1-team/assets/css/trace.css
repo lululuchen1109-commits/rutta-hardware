@@ -106,17 +106,22 @@
 }
 #sync .sync-stage[data-signal="1"] .sync-line[data-turn="0"] b,
 #sync .sync-stage[data-signal="2"] .sync-line[data-turn="1"] b {color:var(--wire-light)}
-#sync .sync-stage[data-signal="1"] .proposal [data-point="2"],
-#sync .sync-stage[data-signal="2"] .proposal [data-point="1"] {background:color-mix(in srgb,var(--tint) 45%,white)}
+#sync .sync-stage[data-signal="1"] .proposal[data-state="review"] [data-point="2"],
+#sync .sync-stage[data-signal="2"] .proposal[data-state="review"] [data-point="1"] {background:color-mix(in srgb,var(--tint) 45%,white)}
+/* Leave the cards in place when the waveform turns into a completion check. */
+#sync .sync-stage:has(.proposal[data-state="approve"]) .signal {
+ --wire-a:#77ecba;--wire-b:#229867;--wire-rgb:31 175 116
+}
+#sync .sync-stage:has(.proposal[data-state="approve"]) .signal-core span {display:none}
+#sync .sync-stage:has(.proposal[data-state="approve"]) .signal-core:after {
+ content:"";position:absolute;width:42%;height:23%;transform:translateY(-12%) rotate(-45deg);
+ border-left:3px solid #79ffbc;border-bottom:3px solid #79ffbc;filter:drop-shadow(0 0 4px #38ffab)
+}
+#sync .sync-stage:has(.proposal[data-state="approve"]) .signal-packet {animation-iteration-count:1}
 #sync .sync-stage:has(.proposal[data-state="keep"]) .signal {visibility:hidden}
-#sync .sync-stage:has(.proposal[data-state="approve"]) .signal {display:none}
-#sync .sync-stage:has(.proposal:not([data-state="review"])) .meeting-paper {transform:translateX(-7%)}
-[dir=rtl] #sync .sync-stage:has(.proposal:not([data-state="review"])) .meeting-paper {transform:translateX(7%)}
 @media(max-width:890px) {
  #sync .sync-stage {grid-template-columns:100%}
  #sync .proposal {padding-inline-start:1em;padding-block-start:72px}
- #sync .sync-stage:has(.proposal:not([data-state="review"])) .proposal {padding-block-start:1em}
- #sync .sync-stage:has(.proposal:not([data-state="review"])) .meeting-paper {transform:none}
 }
 @media(max-width:520px){
  #sync .proposal {padding-inline-start:.7em}

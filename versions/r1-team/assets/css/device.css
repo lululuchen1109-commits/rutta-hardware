@@ -47,20 +47,24 @@
 .device-switch:focus-visible { outline:0 }
 .device-switch:focus-visible .device-hint { outline:2px solid #783b1e; outline-offset:4px }
 .device-macro {
-  /* Preserve the 2400 × 1200 photo geometry and the script’s 224 px throw. */
+  /* Slot center (1213, 729) in the 2400 × 1200 close-up. The grip travels
+     224 px right and 7 px up, so level both layers around that point. */
+  --slot-x:50.54%; --slot-y:60.75%; --level:skewY(1.79deg);
   position:absolute; display:block; width:100%; aspect-ratio:2;
-  top:22%; left:-29%; clip-path:ellipse(19.5% 39% at 50.64% 56%);
+  top:18.29%; left:-28.9%; clip-path:ellipse(17.85% 35.7% at var(--slot-x) var(--slot-y));
   background:#f8f7f4;
 }
 .device-macro::after {
-  content:""; position:absolute; width:39.3%; aspect-ratio:1; top:56%; left:50.64%;
+  content:""; position:absolute; width:36%; aspect-ratio:1; top:var(--slot-y); left:var(--slot-x);
   transform:translate(-50%,-50%); border-radius:50%;
   box-shadow:inset 0 0 0 clamp(3px,.36vw,16px) #f8f7f4; pointer-events:none;
 }
 .device-macro img { display:block; width:100%; height:auto; pointer-events:none }
+.device-macro img:first-child { transform-origin:var(--slot-x) var(--slot-y); transform:var(--level) }
 .device-macro .device-grip {
   position:absolute; width:21.79167%; left:35%; top:53.5%;
-  transform:translate(calc(var(--throw) * 42.83%),calc(var(--throw) * -3.846%));
+  transform-origin:71.32% center; /* Slot center in the 523 px grip layer. */
+  transform:translateX(calc(var(--throw) * 42.83%)) var(--level);
   filter:drop-shadow(0 2px 3px #0007);
   transition:transform .26s var(--ease);
 }

@@ -142,12 +142,14 @@ article:focus{outline:none}
 
 .tagline {font-size:16px;color:var(--muted);font-weight:550;letter-spacing:-.01em;margin-bottom:12px}
 body>footer {flex-wrap:wrap;gap:14px}
-body>footer strong {margin-inline-end:auto}
+body>footer strong {margin-inline-end:auto;display:flex;align-items:center;gap:1.25em;flex-wrap:wrap}
+body>footer .footer-tagline {font-weight:450;color:var(--muted);border-inline-start:1px solid #cccac6;padding-inline-start:1.25em;line-height:1.3}
 @media(max-width:720px){
   .wordmark {font-size:18px;gap:6px;white-space:nowrap}
   .wordmark img {width:17px;height:auto}
   body>header .back {display:none}
-  body>footer strong {width:100%}
+  body>footer strong {width:100%;flex-direction:column;align-items:flex-start;gap:.36em}
+  body>footer .footer-tagline {border:0;padding:0}
 }
 @media(max-width:370px){
   body>header.shell {width:calc(100% - 26px);gap:8px}
